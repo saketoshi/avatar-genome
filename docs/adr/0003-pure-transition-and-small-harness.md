@@ -9,7 +9,7 @@
 | Concordia | Apache-2.0 | 次点。部品の付け外しがしやすい。R1の最初に半日ほど試し、全プロンプトとトークン数を記録でき、群の差を部品の有無だけで表せるなら採用に切り替える |
 | Generative Agents | Apache-2.0 | 検索の式だけ参考にする。古い構成で保守しにくい |
 | genagents | MIT | 比較だけ。実在の人への面接が元 |
-| Letta | Apache-2.0 | 使わない。旧サーバーは引退済み。現行のletta-codeは自分の文脈を書き換えるため、群の条件をそろえられない |
+| Letta | Apache-2.0 | 使わない。旧サーバーは引退済み。現行のletta-codeは、余計な指示文の大部分を設定で外せる（[avatar-runtimeの調査](https://github.com/saketoshi/avatar-runtime/pull/1)）が、記憶欄の説明などが残り、群の差を足した部品だけに絞れない |
 | TinyTroupe | MIT | 人物のJSONと応答の保存方法を参考にする |
 | pyactr | GPL-3.0 | 組み込まない。必要な式は文献から書く |
 | Soar | BSD-2-Clause | 使わない。規則の手書きが要り、同じLLMでの比較から外れる |
