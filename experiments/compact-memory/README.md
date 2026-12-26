@@ -15,6 +15,7 @@ python experiments/compact-memory/report.py OUT.jsonl TOKENIZER.json E5_FOLDER
 | `DATA_FORMAT.md`, `validate.py` | Format, question types and the check |
 | `coverage.py` | Share of needed information that fits. No language model |
 | `coverage-dev.md`, `coverage-heldout.md` | Its full output for the development and the held-out histories |
+| `results/` | Every question, answer and mark of the local model |
 | `meaning.py`, `one_byte.py` | Embedding search on this machine, and the test of storing it in one byte per number |
 | `local_model.py`, `answer.py`, `report.py` | Answers from a small local model, and their score |
 
