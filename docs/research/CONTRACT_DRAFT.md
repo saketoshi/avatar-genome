@@ -101,7 +101,8 @@ In `outcome.status`, `left` means leaving partway of its own will, and `cancelle
 ## What was said and what was heard
 
 - "The user told me" is `kind: "stated"` with the user's participant id in `speaker`. It records who claimed something, not that it is true. Runtime fills in `speaker` from the event's issuer, never from the wording. The avatar's own utterances are `stated` with its own id.
-- When the avatar's voice is stopped, Runtime sends an `event` with `event_type: "utterance.ended"`. Its `payload` holds the `effect_id` of the utterance, `played_chars`, `total_chars`, `exact` (false when the range is an estimate) and `reason`. Memory keeps only the played part as said. The rest was planned, not told.
+- When an utterance ends, Runtime sends an `event` with `event_type: "utterance.ended"`, also when it was played to the end. Its `payload` holds the `effect_id` of the utterance, `played_chars` (null when unknown), `total_chars`, `precision` (`exact`, `estimated` or `unknown`), `ended_by` (`finished`, `user_stop`, `interrupted`, `error` or `app_closed`) and `shown_on_screen`. Runtime's ADR 0007 is the full version.
+- With voice only, memory keeps the played part as said, and the rest was planned, not told. When the full reply was also on the screen, the user may have read it, so memory keeps all of it with the note that it may not have been heard.
 
 ## Forgetting
 
