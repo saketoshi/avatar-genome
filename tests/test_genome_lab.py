@@ -7,6 +7,7 @@ import pytest
 from genome_lab import analyze, arms, transition
 from genome_lab.data import load
 from genome_lab.history import histories
+from genome_lab.leak import kind_leak, leak
 from genome_lab.mock import Mock
 from genome_lab.run import MATCHED, BudgetReached, Journal, parse_choice, prompts_for, run, shuffled
 
@@ -161,3 +162,15 @@ def test_interval_covers_the_truth():
 
 def test_t_quantile():
     assert abs(analyze.t_quantile(.975, 20) - 2.086) < .002 and abs(analyze.t_quantile(.975, 5) - 2.571) < .01
+
+
+def test_leaks_find_a_planted_giveaway():
+    kinds = ["social", "rest", "chore", "learn"]
+    scenes = [{"id": f"s{i}", "trait": "E", "options": [
+        {"option_id": str(j), "kind": kinds[(i + j) % 4], "title": "案", "description": "大勢で踊る" if kinds[(i + j) % 4] == "social" else "棚を直す"}
+        for j in range(4)]} for i in range(12)]
+    giveaway = {s["id"]: next(o["option_id"] for o in s["options"] if o["kind"] == "social") for s in scenes}
+    unrelated = {f"s{i}": str((i // 4) % 4) for i in range(12)}
+    texts = [("E", "職場で大勢で踊る", "職場で帳簿を見る")]
+    assert kind_leak(scenes, giveaway) == 1 and leak(scenes, giveaway, texts)["hit"] == 1
+    assert kind_leak(scenes, unrelated) < .5 and leak(scenes, unrelated, texts)["hit"] < .5

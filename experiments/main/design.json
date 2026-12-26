@@ -1,0 +1,578 @@
+[
+ {
+  "pair_id": "m-O1",
+  "trait": "O",
+  "background_levels": {
+   "C": "high",
+   "E": "high",
+   "A": "high"
+  },
+  "job": "中学校の理科担当",
+  "age": 36,
+  "home": "きょうだいと同居"
+ },
+ {
+  "pair_id": "m-O2",
+  "trait": "O",
+  "background_levels": {
+   "C": "high",
+   "E": "low",
+   "A": "low"
+  },
+  "job": "印刷所",
+  "age": 56,
+  "home": "子どもと暮らす"
+ },
+ {
+  "pair_id": "m-O3",
+  "trait": "O",
+  "background_levels": {
+   "C": "low",
+   "E": "low",
+   "A": "high"
+  },
+  "job": "文具店",
+  "age": 48,
+  "home": "きょうだいと同居"
+ },
+ {
+  "pair_id": "m-O4",
+  "trait": "O",
+  "background_levels": {
+   "C": "low",
+   "E": "high",
+   "A": "low"
+  },
+  "job": "精密部品の検査",
+  "age": 24,
+  "home": "親と同居"
+ },
+ {
+  "pair_id": "m-O5",
+  "trait": "O",
+  "background_levels": {
+   "C": "high",
+   "E": "high",
+   "A": "low"
+  },
+  "job": "港の荷役",
+  "age": 68,
+  "home": "友人と家を分け合って暮らす"
+ },
+ {
+  "pair_id": "m-O6",
+  "trait": "O",
+  "background_levels": {
+   "C": "low",
+   "E": "high",
+   "A": "low"
+  },
+  "job": "陶器の販売",
+  "age": 52,
+  "home": "友人と家を分け合って暮らす"
+ },
+ {
+  "pair_id": "m-O7",
+  "trait": "O",
+  "background_levels": {
+   "C": "high",
+   "E": "low",
+   "A": "high"
+  },
+  "job": "家具修理",
+  "age": 33,
+  "home": "配偶者と二人暮らし"
+ },
+ {
+  "pair_id": "m-O8",
+  "trait": "O",
+  "background_levels": {
+   "C": "low",
+   "E": "low",
+   "A": "low"
+  },
+  "job": "鉄道の保線",
+  "age": 45,
+  "home": "配偶者と二人暮らし"
+ },
+ {
+  "pair_id": "m-O9",
+  "trait": "O",
+  "background_levels": {
+   "C": "high",
+   "E": "low",
+   "A": "low"
+  },
+  "job": "市役所窓口",
+  "age": 64,
+  "home": "親と同居"
+ },
+ {
+  "pair_id": "m-O10",
+  "trait": "O",
+  "background_levels": {
+   "C": "low",
+   "E": "high",
+   "A": "high"
+  },
+  "job": "造園",
+  "age": 41,
+  "home": "一人暮らし"
+ },
+ {
+  "pair_id": "m-O11",
+  "trait": "O",
+  "background_levels": {
+   "C": "low",
+   "E": "low",
+   "A": "high"
+  },
+  "job": "牛乳配達",
+  "age": 29,
+  "home": "子どもと暮らす"
+ },
+ {
+  "pair_id": "m-O12",
+  "trait": "O",
+  "background_levels": {
+   "C": "high",
+   "E": "high",
+   "A": "high"
+  },
+  "job": "道路の計画設計",
+  "age": 61,
+  "home": "一人暮らし"
+ },
+ {
+  "pair_id": "m-C1",
+  "trait": "C",
+  "background_levels": {
+   "O": "high",
+   "E": "low",
+   "A": "high"
+  },
+  "job": "公民館の管理",
+  "age": 45,
+  "home": "友人と家を分け合って暮らす"
+ },
+ {
+  "pair_id": "m-C2",
+  "trait": "C",
+  "background_levels": {
+   "O": "high",
+   "E": "high",
+   "A": "low"
+  },
+  "job": "温泉施設の管理",
+  "age": 52,
+  "home": "配偶者と二人暮らし"
+ },
+ {
+  "pair_id": "m-C3",
+  "trait": "C",
+  "background_levels": {
+   "O": "low",
+   "E": "low",
+   "A": "high"
+  },
+  "job": "学校用務員",
+  "age": 41,
+  "home": "子どもと暮らす"
+ },
+ {
+  "pair_id": "m-C4",
+  "trait": "C",
+  "background_levels": {
+   "O": "low",
+   "E": "high",
+   "A": "high"
+  },
+  "job": "図書館事務",
+  "age": 24,
+  "home": "親と同居"
+ },
+ {
+  "pair_id": "m-C5",
+  "trait": "C",
+  "background_levels": {
+   "O": "low",
+   "E": "high",
+   "A": "low"
+  },
+  "job": "プールの監視",
+  "age": 29,
+  "home": "子どもと暮らす"
+ },
+ {
+  "pair_id": "m-C6",
+  "trait": "C",
+  "background_levels": {
+   "O": "high",
+   "E": "high",
+   "A": "high"
+  },
+  "job": "酒造",
+  "age": 56,
+  "home": "きょうだいと同居"
+ },
+ {
+  "pair_id": "m-C7",
+  "trait": "C",
+  "background_levels": {
+   "O": "low",
+   "E": "high",
+   "A": "low"
+  },
+  "job": "青果卸",
+  "age": 64,
+  "home": "一人暮らし"
+ },
+ {
+  "pair_id": "m-C8",
+  "trait": "C",
+  "background_levels": {
+   "O": "high",
+   "E": "low",
+   "A": "low"
+  },
+  "job": "靴修理",
+  "age": 33,
+  "home": "友人と家を分け合って暮らす"
+ },
+ {
+  "pair_id": "m-C9",
+  "trait": "C",
+  "background_levels": {
+   "O": "low",
+   "E": "low",
+   "A": "low"
+  },
+  "job": "駅の清掃",
+  "age": 48,
+  "home": "一人暮らし"
+ },
+ {
+  "pair_id": "m-C10",
+  "trait": "C",
+  "background_levels": {
+   "O": "high",
+   "E": "high",
+   "A": "high"
+  },
+  "job": "コールセンター",
+  "age": 61,
+  "home": "親と同居"
+ },
+ {
+  "pair_id": "m-C11",
+  "trait": "C",
+  "background_levels": {
+   "O": "high",
+   "E": "low",
+   "A": "low"
+  },
+  "job": "パン製造",
+  "age": 68,
+  "home": "きょうだいと同居"
+ },
+ {
+  "pair_id": "m-C12",
+  "trait": "C",
+  "background_levels": {
+   "O": "low",
+   "E": "low",
+   "A": "high"
+  },
+  "job": "臨床検査",
+  "age": 36,
+  "home": "配偶者と二人暮らし"
+ },
+ {
+  "pair_id": "m-E1",
+  "trait": "E",
+  "background_levels": {
+   "O": "high",
+   "C": "high",
+   "A": "high"
+  },
+  "job": "物流の配車",
+  "age": 48,
+  "home": "配偶者と二人暮らし"
+ },
+ {
+  "pair_id": "m-E2",
+  "trait": "E",
+  "background_levels": {
+   "O": "high",
+   "C": "high",
+   "A": "low"
+  },
+  "job": "デイサービスの送迎",
+  "age": 24,
+  "home": "きょうだいと同居"
+ },
+ {
+  "pair_id": "m-E3",
+  "trait": "E",
+  "background_levels": {
+   "O": "low",
+   "C": "high",
+   "A": "low"
+  },
+  "job": "測量",
+  "age": 64,
+  "home": "一人暮らし"
+ },
+ {
+  "pair_id": "m-E4",
+  "trait": "E",
+  "background_levels": {
+   "O": "low",
+   "C": "high",
+   "A": "high"
+  },
+  "job": "水道検針",
+  "age": 36,
+  "home": "子どもと暮らす"
+ },
+ {
+  "pair_id": "m-E5",
+  "trait": "E",
+  "background_levels": {
+   "O": "low",
+   "C": "low",
+   "A": "low"
+  },
+  "job": "時計修理",
+  "age": 29,
+  "home": "子どもと暮らす"
+ },
+ {
+  "pair_id": "m-E6",
+  "trait": "E",
+  "background_levels": {
+   "O": "low",
+   "C": "low",
+   "A": "high"
+  },
+  "job": "倉庫の仕分け",
+  "age": 33,
+  "home": "親と同居"
+ },
+ {
+  "pair_id": "m-E7",
+  "trait": "E",
+  "background_levels": {
+   "O": "high",
+   "C": "low",
+   "A": "high"
+  },
+  "job": "花店",
+  "age": 45,
+  "home": "配偶者と二人暮らし"
+ },
+ {
+  "pair_id": "m-E8",
+  "trait": "E",
+  "background_levels": {
+   "O": "high",
+   "C": "high",
+   "A": "high"
+  },
+  "job": "自転車整備",
+  "age": 61,
+  "home": "きょうだいと同居"
+ },
+ {
+  "pair_id": "m-E9",
+  "trait": "E",
+  "background_levels": {
+   "O": "high",
+   "C": "low",
+   "A": "low"
+  },
+  "job": "小児科の看護",
+  "age": 41,
+  "home": "友人と家を分け合って暮らす"
+ },
+ {
+  "pair_id": "m-E10",
+  "trait": "E",
+  "background_levels": {
+   "O": "high",
+   "C": "low",
+   "A": "low"
+  },
+  "job": "旅館の客室係",
+  "age": 56,
+  "home": "一人暮らし"
+ },
+ {
+  "pair_id": "m-E11",
+  "trait": "E",
+  "background_levels": {
+   "O": "low",
+   "C": "low",
+   "A": "high"
+  },
+  "job": "漁協の事務",
+  "age": 52,
+  "home": "友人と家を分け合って暮らす"
+ },
+ {
+  "pair_id": "m-E12",
+  "trait": "E",
+  "background_levels": {
+   "O": "low",
+   "C": "high",
+   "A": "low"
+  },
+  "job": "博物館の学芸員",
+  "age": 68,
+  "home": "親と同居"
+ },
+ {
+  "pair_id": "m-A1",
+  "trait": "A",
+  "background_levels": {
+   "O": "low",
+   "C": "high",
+   "E": "low"
+  },
+  "job": "農産物の選果",
+  "age": 64,
+  "home": "親と同居"
+ },
+ {
+  "pair_id": "m-A2",
+  "trait": "A",
+  "background_levels": {
+   "O": "low",
+   "C": "low",
+   "E": "high"
+  },
+  "job": "建具製作",
+  "age": 68,
+  "home": "友人と家を分け合って暮らす"
+ },
+ {
+  "pair_id": "m-A3",
+  "trait": "A",
+  "background_levels": {
+   "O": "high",
+   "C": "high",
+   "E": "high"
+  },
+  "job": "映画館",
+  "age": 36,
+  "home": "配偶者と二人暮らし"
+ },
+ {
+  "pair_id": "m-A4",
+  "trait": "A",
+  "background_levels": {
+   "O": "high",
+   "C": "low",
+   "E": "low"
+  },
+  "job": "学童保育",
+  "age": 61,
+  "home": "きょうだいと同居"
+ },
+ {
+  "pair_id": "m-A5",
+  "trait": "A",
+  "background_levels": {
+   "O": "high",
+   "C": "low",
+   "E": "high"
+  },
+  "job": "給食調理",
+  "age": 52,
+  "home": "きょうだいと同居"
+ },
+ {
+  "pair_id": "m-A6",
+  "trait": "A",
+  "background_levels": {
+   "O": "low",
+   "C": "low",
+   "E": "high"
+  },
+  "job": "クリーニング店",
+  "age": 45,
+  "home": "一人暮らし"
+ },
+ {
+  "pair_id": "m-A7",
+  "trait": "A",
+  "background_levels": {
+   "O": "low",
+   "C": "low",
+   "E": "low"
+  },
+  "job": "気象観測",
+  "age": 29,
+  "home": "一人暮らし"
+ },
+ {
+  "pair_id": "m-A8",
+  "trait": "A",
+  "background_levels": {
+   "O": "high",
+   "C": "low",
+   "E": "low"
+  },
+  "job": "楽器調律",
+  "age": 56,
+  "home": "配偶者と二人暮らし"
+ },
+ {
+  "pair_id": "m-A9",
+  "trait": "A",
+  "background_levels": {
+   "O": "low",
+   "C": "high",
+   "E": "low"
+  },
+  "job": "動物病院の受付",
+  "age": 41,
+  "home": "子どもと暮らす"
+ },
+ {
+  "pair_id": "m-A10",
+  "trait": "A",
+  "background_levels": {
+   "O": "low",
+   "C": "high",
+   "E": "high"
+  },
+  "job": "薬局の調剤",
+  "age": 33,
+  "home": "親と同居"
+ },
+ {
+  "pair_id": "m-A11",
+  "trait": "A",
+  "background_levels": {
+   "O": "high",
+   "C": "high",
+   "E": "high"
+  },
+  "job": "種苗会社",
+  "age": 48,
+  "home": "友人と家を分け合って暮らす"
+ },
+ {
+  "pair_id": "m-A12",
+  "trait": "A",
+  "background_levels": {
+   "O": "high",
+   "C": "high",
+   "E": "low"
+  },
+  "job": "保険の査定",
+  "age": 24,
+  "home": "子どもと暮らす"
+ }
+]

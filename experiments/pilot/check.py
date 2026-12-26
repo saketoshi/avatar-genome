@@ -16,7 +16,7 @@ sys.path.insert(0, str(HERE.parent.parent / "src"))
 from genome_lab.analyze import report  # noqa: E402
 from genome_lab.arms import trait_text  # noqa: E402
 from genome_lab.data import load  # noqa: E402
-from genome_lab.leak import leak  # noqa: E402
+from genome_lab.leak import kind_leak, leak  # noqa: E402
 from genome_lab.mock import Mock  # noqa: E402
 from genome_lab.run import Journal, run  # noqa: E402
 
@@ -32,7 +32,7 @@ CASES = {
 def main(data=HERE):
     scenes, texts, personas, keys = load(data)
     used = [s for s in scenes if s["id"] in keys]
-    print(f"場面: {len(scenes)}個のうち、判定役2者の鍵が一致した{len(used)}個を使う")
+    print(f"場面: {len(scenes)}個のうち、判定役2者の鍵が一致した{len(used)}個を使う。人物{len(personas)}人")
 
     by = {}
     for p in personas:
@@ -42,6 +42,8 @@ def main(data=HERE):
     for name, pairs in (("人物設定", plain), ("人物設定と特性の段階", full)):
         r = leak(used, keys, pairs)
         print(f"漏れ（{name}の単語の重なりで鍵を当てた割合）: {r['hit']:.1%}、偶然 {r['chance']:.1%}、p={r['p']:.3f}")
+
+    print(f"種類だけで鍵を当てた割合（ほかの場面から学習）: {kind_leak(used, keys):.1%}")
 
     for name, (effects, spread) in CASES.items():
         with tempfile.TemporaryDirectory() as tmp:

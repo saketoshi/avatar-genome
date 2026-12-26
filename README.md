@@ -13,6 +13,7 @@ Research into human-inspired personality, cognition, motivation, memory and evol
 - [データとイベントのI/F案 draft-0](docs/research/CONTRACT_DRAFT.md)
 - [設計判断の記録](docs/adr/)
 - [予備実験の準備](experiments/pilot/README.md)（実際のモデルでは未実施）
+- [本試験用の架空データ](experiments/main/README.md)
 
 ## 開発方針
 
