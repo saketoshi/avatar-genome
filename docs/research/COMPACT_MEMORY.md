@@ -1,12 +1,12 @@
 # Fitting a person and their memories into 4,000 to 8,000 tokens
 
-2026-12-27. Design, synthetic data and first results. The results in this version need no language model: they show what a model *could* answer from the block it is given, not what it does answer.
+2026-12-27. Design, synthetic data and first results: what a model *could* answer from the block it is given, and what one small local model did answer.
 
 ## Why
 
 The language model built into a phone reads about 4,000 to 8,000 tokens at once. The avatar's instructions, what it remembers, the current talk and the reply all have to fit. A method that works there should also work with a larger model, and moving to another model should then not change who the avatar is.
 
-## Main result so far
+## What fits in the block
 
 Thirty short conversations are 10,700 to 12,900 tokens, so they do not fit. We counted how often everything needed for a right answer is in the memory block (160 answerable questions, 4 invented users).
 
@@ -23,9 +23,29 @@ First number: the two histories used while building the methods. Second: two hel
 - **Search by meaning is the first candidate.** It used multilingual-e5-small, a 118 MB model that runs on this machine without a network call. Users ask in other words than they first used, and matching characters misses that.
 - **Small pieces beat whole conversations.** Searching for one exchange (a user turn and its reply) found more than searching for whole sessions at every size below 6,000. MemOps [1] reports the opposite for turns against sessions in English, with no such limit on length.
 - **Mixing the two searches did not help** up to 3,000 tokens.
+- **One byte per number is enough.** Storing each embedding in 384 bytes found the same number of answers as 4 bytes at 1,000, 1,500 and 2,000 tokens, and one fewer at 500 (80 questions, development histories). 10,000 exchanges then take about 4 MB.
 - Even with search by meaning, 7% of changed facts at 2,000 tokens came with the old value only. Such a block invites a wrong answer.
 
 This is an upper limit. A model can still misread the block, prefer the old value or make something up.
+
+## What a small model answers
+
+Qwen3.5-4B (4-bit) answered 120 questions per method on the two development histories, with 1,500 tokens of memory. Eighty of them have an answer.
+
+| Memory block | Needed information in the block | Right | Right when it was in the block | Changed facts answered wrongly |
+|---|---:|---:|---:|---:|
+| Nothing | 0% | 0% | - | 1 of 28 |
+| Newest turns | 15% | 14% | 9 of 12 | 11 of 28 |
+| Newest notes, written by the same model | 35% | 34% | 22 of 28 | 11 of 28 |
+| **Search by meaning** | **91%** | **64%** | **51 of 73** | **6 of 28** |
+
+- **The memory method decides most of the result.** Same model, same size of block: 14% to 64%.
+- **It is not good enough yet.** The model missed 30% of the answers that were in front of it. Another 9% named both the old and the new value. Some of those are fair ("it went from seven to nine"), so 64% is slightly too strict.
+- **It makes things up.** Of 24 questions about things never told, we read the 13 answers with search by meaning that did not clearly say so. Four state something false as a fact, such as the price of a bicycle. A 2% limit is far away.
+- **Nothing deleted came back** in 12 questions, because deleted turns never reach the model. But the model often did not say that it does not know. Twice it gave another name instead, which a user could take for a memory.
+- "Right" looks only for the needed word. Several right answers add a detail that belongs to someone else.
+
+So the next gains are in how the model is told to use the block, not only in the search. These are results on development histories with one small model and one wording of the instructions, with one answer per question. They do not predict a phone's own model. All answers: [results](../../experiments/compact-memory/results/qwen3.5-4b-dev.scored.jsonl).
 
 ## How much room is there
 
@@ -69,13 +89,13 @@ Four histories of 30 conversations over about 90 days, 550 to 644 turns each, wi
 
 Without a model: whether the needed turns or wording are in the block, whether only the old value is there, and whether deleted wording is left.
 
-With a model: right, wrong, right value next to the old one, "not told", invented answers to `never_told`, and forgotten things revealed. Marks come from word lists, so a sample is read by hand before a small difference is believed.
+With a model: right, wrong, right value next to the old one, "not told", invented answers to `never_told`, and forgotten things revealed. Marks come from word lists, so a sample is read by hand before a small difference is believed. Reading the first 48 answers changed three rules (spaces inside numbers, vague answers about forgotten things, more ways to say "not told"), before the other methods were run.
 
 **Forgetting.** Deleted turns leave the log before any method runs. Notes and summaries are rebuilt without them. Removing only the source is not enough: AfterDeleteBench [2] recovered 55 to 75% of secrets with one question from a controlled summary memory, and another benchmark [3] found that no memory system passed more than 1.5% of forget requests completely. Here the turns to delete come from the answer key. Finding them from a request in everyday words is a separate problem and is not solved.
 
 ## Next steps
 
-1. **Same comparison with a model of phone size.** Qwen3.5-4B runs on this machine at no cost. It is a stand-in, not the model of any phone.
+1. **Make the model use the block well.** Try, on the development histories: marking a fact as changed, putting the question's best match last, and a separate yes-or-no step for "was this ever told?". Then run the methods not yet answered (`summary`, `notes_and_search`, `by_exchange`, `full`).
 2. **Persona length.** Instructions of 1,400, 700 and 300 tokens for the same person; 20 exchanges with questions not used for tuning; raters who do not see the names choose the speaker from four. Compare the first and last ten exchanges, because fidelity falls as a talk goes on [4]. Then repeat the persona near the end of the prompt and see whether that helps. The cited study did not test this.
 3. **Choose the split** between persona and memory from 1 and 2, then measure once on the held-out histories.
 4. Repeat on a device with its own model, tokenizer and embedding model.

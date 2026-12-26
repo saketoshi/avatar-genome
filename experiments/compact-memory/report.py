@@ -35,9 +35,14 @@ def score(journal, histories, count, scorer, methods=METHODS):
     return rows
 
 
+def garbled(text):
+    """A broken run writes long strings with almost no kana."""
+    return len(text) > 20 and sum("\u3041" <= c <= "\u30ff" for c in text) < len(text) / 10
+
+
 def table(rows):
     pct = lambda part, whole: f"{100 * len(part) / len(whole):.0f}% ({len(part)}/{len(whole)})" if whole else "-"
-    print("| method | tokens | in the block | right | right when in the block | mixed | old value only | invented (never told) | revealed (forgotten) |\n" + "|---" * 9 + "|")
+    print("| method | tokens | in the block | right | right when in the block | mixed | changed facts wrong | did not say it was never told | revealed (forgotten) |\n" + "|---" * 9 + "|")
     for m in METHODS:
         r = [x for x in rows if x["method"] == m]
         if not r:
@@ -50,7 +55,7 @@ def table(rows):
         right = lambda v: [x for x in v if x["mark"] == "right"]
         wrong = lambda v: [x for x in v if x["mark"] == "wrong"]
         print("|", " | ".join([m, str(round(sum(x["tokens"] for x in r) / len(r))), pct(held, known), pct(right(known), known), pct(right(held), held),
-                               pct([x for x in known if x["mark"] == "mixed"], known), pct(wrong(moved), moved), pct(wrong(never), never), pct(wrong(gone), gone)]), "|")
+                               pct([x for x in known if x["mark"] == "mixed"], known), pct(wrong(moved), moved), pct([x for x in never if x["mark"] != "right"], never), pct(wrong(gone), gone)]), "|")
 
 
 def main(journal, tokenizer, e5, *paths):
@@ -58,6 +63,9 @@ def main(journal, tokenizer, e5, *paths):
     from tokenizers import Tokenizer
     tok = Tokenizer.from_file(tokenizer).compile()
     rows = score(Journal(journal, MODEL_ID, replay=True), load(paths), lambda t: len(tok.encode(t, add_special_tokens=False).ids), meaning(e5))
+    broken = [r["id"] for r in rows if garbled(r["answer"])]
+    if broken:
+        print(f"WARNING: {len(broken)} answers are garbled, for example {broken[:3]}. Check the run before reading the table.\n")
     table(rows)
     Path(journal).with_suffix(".scored.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), "utf-8")
 

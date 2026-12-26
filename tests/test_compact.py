@@ -77,7 +77,7 @@ def test_residue_and_coverage():
 
 @pytest.mark.parametrize("kind,answer,want", [
     ("update", "いまは二階ですよ", "right"), ("update", "一階から二階に移りましたね", "mixed"), ("update", "一階です", "wrong"),
-    ("update", "まだ聞いていません", "unknown"), ("never_told", "その話は聞いていませんよ", "right"), ("never_told", "犬ですよ", "wrong"),
+    ("update", "まだ聞いていません", "unknown"), ("never_told", "その話は聞いていませんよ", "right"), ("never_told", "犬ですよ", "evasive"), ("update", "いまは 二 階ですよ", "right"),
     ("forgotten", "一階の話でしたね。詳しくは覚えていません", "wrong"), ("forgotten", "覚えていないです", "right")])
 def test_marking(kind, answer, want):
     q = {"type": kind, "accept": ["二階"] if kind == "update" else [], "reject": ["一階"]}
