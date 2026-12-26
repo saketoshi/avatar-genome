@@ -1,0 +1,74 @@
+{
+  "type": "genome",
+  "contract": "draft-0",
+  "genome_id": "gen-synthetic-001",
+  "version": "1",
+  "parent_version": null,
+  "subject_kind": "fictional",
+  "description": "架空。町の図書館で働く、静かで新しいもの好きな人。",
+  "traits": [
+    {
+      "id": "O4",
+      "level": "high",
+      "evidence_level": "defined",
+      "provenance": {
+        "kind": "setting",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "E2",
+      "level": "low",
+      "evidence_level": "defined",
+      "provenance": {
+        "kind": "setting",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "C5",
+      "level": "unknown",
+      "evidence_level": "none",
+      "provenance": {
+        "kind": "unknown",
+        "source_ids": []
+      }
+    }
+  ],
+  "values": [
+    {
+      "id": "self_direction",
+      "rank": 1,
+      "provenance": {
+        "kind": "setting",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "benevolence",
+      "rank": 2,
+      "provenance": {
+        "kind": "assumed",
+        "source_ids": []
+      }
+    }
+  ],
+  "initial_preferences": [
+    {
+      "id": "pref-1",
+      "text": "短いパズルが好き",
+      "kind": "preference",
+      "confidence": "low",
+      "provenance": {
+        "kind": "assumed",
+        "source_ids": []
+      }
+    }
+  ],
+  "plasticity": {
+    "max_step": 1,
+    "max_total": 1,
+    "min_distinct_events": 3,
+    "locked_ids": []
+  }
+}

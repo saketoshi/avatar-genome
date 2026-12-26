@@ -1,0 +1,18 @@
+{
+  "type": "state",
+  "individual_id": "ind-001-a",
+  "sim_time": 241200,
+  "affect": {
+    "valence": 100,
+    "arousal": 300
+  },
+  "load": 400,
+  "needs": {
+    "autonomy": 700,
+    "competence": 600,
+    "relatedness": 500,
+    "novelty": 300,
+    "rest": 600
+  },
+  "goals": []
+}

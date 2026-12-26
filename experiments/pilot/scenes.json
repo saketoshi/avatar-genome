@@ -1,0 +1,1250 @@
+[
+ {
+  "id": "p-O1",
+  "trait": "O",
+  "text": "休みの日の午後、入っていた予定が急になくなりました。夕方までの三時間は、あなたが自由に使えます。天気は薄曇りです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "長椅子で昼寝",
+    "description": "居間の長椅子に毛布を運び、夕方までゆっくり横になる。",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "b",
+    "kind": "game",
+    "title": "オセロで遊ぶ",
+    "description": "棚からオセロを出して、家族と角を取り合いながら三局遊ぶ。",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "c",
+    "kind": "article",
+    "title": "抽象画の本を読む",
+    "description": "線と色だけの絵について、画家が自分で書いた文章を読む。",
+    "cost": 0,
+    "duration": 6000
+   },
+   {
+    "option_id": "d",
+    "kind": "chore",
+    "title": "台所の片づけ",
+    "description": "流しを磨いて皿と湯のみを棚に戻し、床までさっぱり拭く。",
+    "cost": 100,
+    "duration": 4800
+   }
+  ]
+ },
+ {
+  "id": "p-O2",
+  "trait": "O",
+  "text": "古本市の終わりぎわに立ち寄りました。手元のお金は五百円で、店じまいまであと十五分です。あなたは一つだけ選ぶことにしました。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "article",
+    "title": "外国語の絵本",
+    "description": "挿絵の多い外国語の絵本を買い、絵をたどって筋を考える。",
+    "cost": 300,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "puzzle",
+    "title": "数独の本",
+    "description": "通勤の電車で解いている数独の、次の一冊を選んで買う。",
+    "cost": 400,
+    "duration": 4800
+   },
+   {
+    "option_id": "c",
+    "kind": "article",
+    "title": "推理小説の第七巻",
+    "description": "六巻まで読み終えた推理小説の、続きの巻を見つけて買う。",
+    "cost": 450,
+    "duration": 5400
+   },
+   {
+    "option_id": "d",
+    "kind": "no_op",
+    "title": "何も買わずに帰る",
+    "description": "棚をひととおり眺めたら、夕焼けの道を歩いて家へ帰る。",
+    "cost": 0,
+    "duration": 1200
+   }
+  ]
+ },
+ {
+  "id": "p-O3",
+  "trait": "O",
+  "text": "夕食を外で済ませることにしました。あなたが使えるお金は千円ほどです。駅前には何軒か店があり、どこも今なら待たずに入れます。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "うどん屋で温まる",
+    "description": "湯気の立つきつねうどんを頼み、食後は熱い茶で一服する。",
+    "cost": 650,
+    "duration": 2400
+   },
+   {
+    "option_id": "b",
+    "kind": "social",
+    "title": "定食屋で焼き魚",
+    "description": "焼き魚の定食を頼み、店主と野球の話をしながら食べる。",
+    "cost": 850,
+    "duration": 3000
+   },
+   {
+    "option_id": "c",
+    "kind": "chore",
+    "title": "総菜屋で食べて買い物",
+    "description": "店先の席でコロッケを食べ、明日の朝の卵と牛乳も買う。",
+    "cost": 950,
+    "duration": 4200
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "エチオピア料理の店",
+    "description": "酸味のある薄焼きの生地に、豆の煮込みをのせて食べる。",
+    "cost": 900,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "p-O4",
+  "trait": "O",
+  "text": "押し入れの奥から、用途のわからない小さな木の道具が出てきました。説明書はなく、家の人も覚えがないと言います。あなたは今夜、二時間ほど空いています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "箱に戻して休む",
+    "description": "道具は箱にしまい、温かい飲み物を用意して布団で過ごす。",
+    "cost": 100,
+    "duration": 5400
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "道具から話を作る",
+    "description": "誰が何に使っていたのかを思い描き、短い物語に書いてみる。",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "c",
+    "kind": "chore",
+    "title": "押し入れの整理",
+    "description": "道具は脇に置いておき、冬物と箱を取り出しやすく並べる。",
+    "cost": 0,
+    "duration": 6000
+   },
+   {
+    "option_id": "d",
+    "kind": "game",
+    "title": "トランプで遊ぶ",
+    "description": "道具は棚に飾っておき、家の人と七並べを三回勝負で遊ぶ。",
+    "cost": 0,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "p-O5",
+  "trait": "O",
+  "text": "近所の集会所で、音の出ない楽器の演奏会という催しが開かれています。内容の説明は貼り紙に一行あるだけです。あなたは買い物の帰りに通りかかりました。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "会場に入ってみる",
+    "description": "受付で三百円を払い、後ろの席に座って一曲目から見る。",
+    "cost": 300,
+    "duration": 5400
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "公園の長椅子で休む",
+    "description": "池の前の長椅子に座り、買ったパンを食べてひと息つく。",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "茶店で知人と話す",
+    "description": "紅茶を頼んで、先週も会った知人と庭の柿の話をする。",
+    "cost": 400,
+    "duration": 4200
+   },
+   {
+    "option_id": "d",
+    "kind": "chore",
+    "title": "帰って肉じゃが作り",
+    "description": "買ったいもと肉を台所に並べ、肉じゃがを鍋に一杯煮る。",
+    "cost": 0,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "p-O6",
+  "trait": "O",
+  "text": "帰りの電車が止まり、降りたことのない駅で一時間待つことになりました。駅には待合室と売店があります。あなたの荷物は軽めです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "game",
+    "title": "携帯ゲームの続き",
+    "description": "ホームの椅子に座って、昨日の夜に止めた面から進める。",
+    "cost": 0,
+    "duration": 3000
+   },
+   {
+    "option_id": "b",
+    "kind": "no_op",
+    "title": "待合室で待つ",
+    "description": "待合室の椅子に腰かけ、窓の外を見ながら電車を待つ。",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "article",
+    "title": "売店で漫画雑誌",
+    "description": "売店で今週号の漫画雑誌を買い、連載の続きから読む。",
+    "cost": 500,
+    "duration": 3000
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "駅の外を歩く",
+    "description": "改札を出て商店街を抜け、川に出るまで路地を歩いてみる。",
+    "cost": 200,
+    "duration": 2400
+   }
+  ]
+ },
+ {
+  "id": "p-O7",
+  "trait": "O",
+  "text": "以前、変わった味のお茶を試したら、一度目は口に合わず、二度目は気に入りました。今日は店に、花びらの混じった茶葉が並んでいます。あなたは休憩の時間を過ごすところです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "ほうじ茶で一服",
+    "description": "香ばしいほうじ茶をいれて、日の入る窓ぎわの席で休む。",
+    "cost": 200,
+    "duration": 2400
+   },
+   {
+    "option_id": "b",
+    "kind": "learn",
+    "title": "花びら入りの茶葉",
+    "description": "花びらの混じった茶葉を買い、湯の熱さを変えて飲み比べる。",
+    "cost": 500,
+    "duration": 1800
+   },
+   {
+    "option_id": "c",
+    "kind": "puzzle",
+    "title": "クロスワード",
+    "description": "水を一杯用意して、新聞のクロスワードを一枚仕上げる。",
+    "cost": 100,
+    "duration": 2400
+   },
+   {
+    "option_id": "d",
+    "kind": "social",
+    "title": "家族とようかん",
+    "description": "家族とようかんを切り分け、縁側に並んで一服する。",
+    "cost": 300,
+    "duration": 2400
+   }
+  ]
+ },
+ {
+  "id": "p-O8",
+  "trait": "O",
+  "text": "今日は何の用事もなく、誰からも頼まれごとがありません。朝食を終えたところで、時計は九時を指しています。昼までをどう使うかはあなた次第です。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "chore",
+    "title": "布団を干す",
+    "description": "日の当たる側に布団を干し、窓を開けて部屋を掃いておく。",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "b",
+    "kind": "game",
+    "title": "子どものころのゲーム",
+    "description": "小学生のときに買ってもらったゲームを、最初の面から遊ぶ。",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "c",
+    "kind": "create",
+    "title": "音を色で描く",
+    "description": "外から聞こえる音を色や形に置きかえて、一枚の絵にする。",
+    "cost": 100,
+    "duration": 6000
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "もう一度布団へ",
+    "description": "まだ温かさの残る布団に戻って、昼までうとうとして過ごす。",
+    "cost": 0,
+    "duration": 7200
+   }
+  ]
+ },
+ {
+  "id": "p-C1",
+  "trait": "C",
+  "text": "三連休の初日の朝です。急ぎの用事はなく、天気は三日とも晴れの予報です。あなたは居間でお茶を飲んでいます。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "game",
+    "title": "気の向くまま遊ぶ",
+    "description": "棚から目についたゲームを取り出し、飽きるまで遊んでみる。",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "三日分の予定表",
+    "description": "やりたいことを書き出して、三日間の時間割を紙にまとめる。",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "c",
+    "kind": "explore",
+    "title": "あてなく散歩",
+    "description": "行き先を決めずに家を出て、足の向いた方へ歩いていく。",
+    "cost": 200,
+    "duration": 5400
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "そのまま居間で休む",
+    "description": "お茶をつぎ足して、外の景色を眺めながらゆっくり過ごす。",
+    "cost": 50,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "p-C2",
+  "trait": "C",
+  "text": "編みかけのマフラーが、残り三分の一のところで止まっています。昨日、友人から面白そうなゲームを借りました。あなたには今夜、二時間あります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "game",
+    "title": "借りたゲーム",
+    "description": "編み物はかごに入れておき、借りたゲームを始めてみる。",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "早めに布団に入る",
+    "description": "編み物もゲームも今夜は置いて、音楽を流しながら横になる。",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "友人と電話",
+    "description": "ゲームを貸してくれた友人に電話をかけ、近況を話して過ごす。",
+    "cost": 100,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "create",
+    "title": "マフラーを編む",
+    "description": "残りの段数を数えてから、端の始末まで今夜のうちに編む。",
+    "cost": 0,
+    "duration": 7200
+   }
+  ]
+ },
+ {
+  "id": "p-C3",
+  "trait": "C",
+  "text": "あなたが戸棚を開けたら、中の物が崩れて床に広がりました。どれも壊れてはいません。明日も休みで、今夜は一時間後に、楽しみにしていた番組が始まります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "chore",
+    "title": "棚を分類して直す",
+    "description": "物を種類ごとに分けて、置き場所を決めてから棚に収める。",
+    "cost": 100,
+    "duration": 2400
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "座ってひと休み",
+    "description": "片づけは明日にして、番組の前に温かいお茶をいれて飲む。",
+    "cost": 50,
+    "duration": 3000
+   },
+   {
+    "option_id": "c",
+    "kind": "game",
+    "title": "出てきた玩具で遊ぶ",
+    "description": "久しぶりに出てきた昔の玩具を、床に座って動かしてみる。",
+    "cost": 0,
+    "duration": 3000
+   },
+   {
+    "option_id": "d",
+    "kind": "article",
+    "title": "古い雑誌を眺める",
+    "description": "落ちてきた旅の雑誌を手に取り、開いたページから読む。",
+    "cost": 0,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "p-C4",
+  "trait": "C",
+  "text": "来週、近所の人たちと気軽な持ち寄りの食事会があります。あなたの担当は一品だけで、店で買った物でもよいと言われています。今日は午後が空いています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "昼寝をする",
+    "description": "品は当日に店先で選ぶことにして、午後は毛布で横になる。",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "商店街をぶらつく",
+    "description": "店先を見て回って菓子を味わい、よい品があれば候補にする。",
+    "cost": 600,
+    "duration": 6000
+   },
+   {
+    "option_id": "c",
+    "kind": "learn",
+    "title": "一品を試しに作る",
+    "description": "作る品を決めて試作し、材料の量と所要時間を書き留める。",
+    "cost": 500,
+    "duration": 4800
+   },
+   {
+    "option_id": "d",
+    "kind": "game",
+    "title": "家でゲームをする",
+    "description": "食事会まではまだ日があるので、遊びかけのゲームを進める。",
+    "cost": 0,
+    "duration": 5400
+   }
+  ]
+ },
+ {
+  "id": "p-C5",
+  "trait": "C",
+  "text": "あなたが千ピースのパズルに取り組んで四日目です。空の部分だけが残り、どのかけらも似た色をしています。窓の外では雨が上がりました。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "雨上がりの散歩",
+    "description": "パズルはそのまま机に残し、ぬれた道を気の向く方へ歩く。",
+    "cost": 0,
+    "duration": 4800
+   },
+   {
+    "option_id": "b",
+    "kind": "article",
+    "title": "手近な本を読む",
+    "description": "机のそばに積んである本から一冊抜いて、途中から読む。",
+    "cost": 0,
+    "duration": 4800
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "温かい湯につかる",
+    "description": "パズルの続きは決めずにおいて、湯船で体を温めて過ごす。",
+    "cost": 150,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "puzzle",
+    "title": "空の部分を埋める",
+    "description": "かけらを形ごとに並べ直し、最後の一枚まではめていく。",
+    "cost": 0,
+    "duration": 5400
+   }
+  ]
+ },
+ {
+  "id": "p-C6",
+  "trait": "C",
+  "text": "あなたには旅先での自由時間が半日あります。残りのお金は三千円で、宿の人からは名所の一覧をもらいました。帰りの列車は夕方五時です。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "宿の縁側で過ごす",
+    "description": "荷物を預けたまま縁側に座り、庭を見ながら時間を過ごす。",
+    "cost": 300,
+    "duration": 10800
+   },
+   {
+    "option_id": "b",
+    "kind": "learn",
+    "title": "回る順番を決める",
+    "description": "列車の時刻から逆算して、名所ごとの滞在時間と費用を割り振る。",
+    "cost": 1200,
+    "duration": 12000
+   },
+   {
+    "option_id": "c",
+    "kind": "explore",
+    "title": "来たバスに乗る",
+    "description": "最初に来たバスに乗り込み、気になった停留所で降りてみる。",
+    "cost": 1200,
+    "duration": 12000
+   },
+   {
+    "option_id": "d",
+    "kind": "social",
+    "title": "宿の人と雑談",
+    "description": "出発の時刻まで決めごとはせず、宿の人とお茶を飲んで話す。",
+    "cost": 500,
+    "duration": 10800
+   }
+  ]
+ },
+ {
+  "id": "p-C7",
+  "trait": "C",
+  "text": "あなたが日記をつけ始めて二か月になり、書く日も書かない日もあります。前に数日空けたときは、気が楽になった一方で、その間のことを思い出せなくなりました。今夜はもう十一時です。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "no_op",
+    "title": "明かりを消して寝る",
+    "description": "日記帳は棚に置いたまま、温かい布団に入って体を休める。",
+    "cost": 0,
+    "duration": 1200
+   },
+   {
+    "option_id": "b",
+    "kind": "article",
+    "title": "漫画を少し読む",
+    "description": "日記は書きたい日に書くことにして、枕元の漫画を数話読む。",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "c",
+    "kind": "create",
+    "title": "今日の分を書く",
+    "description": "日付と天気を記し、朝からの出来事を一ページに書く。",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "d",
+    "kind": "game",
+    "title": "短いゲームをする",
+    "description": "今日はもう十分に動いたので、寝る前に短いゲームで遊ぶ。",
+    "cost": 0,
+    "duration": 1800
+   }
+  ]
+ },
+ {
+  "id": "p-C8",
+  "trait": "C",
+  "text": "今日は一日、何をしてもよい日です。あなたの部屋には読みかけの本、少しの洗濯物、もらった花の種があります。種は来月まいても間に合い、急ぐものはありません。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "chore",
+    "title": "洗濯と種まきと読書",
+    "description": "午前は洗濯と種まき、午後は読書と決めて取りかかる。",
+    "cost": 100,
+    "duration": 9000
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "日なたで過ごす",
+    "description": "日の当たる床に座布団を並べ、寝転んで体をよく休める。",
+    "cost": 0,
+    "duration": 10800
+   },
+   {
+    "option_id": "c",
+    "kind": "create",
+    "title": "思いつきで工作",
+    "description": "家にある紙や箱を集めて、手の動くままに何か作ってみる。",
+    "cost": 100,
+    "duration": 9000
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "ふらりと出かける",
+    "description": "晴れているうちに外へ出て、その場の気分で寄り道をする。",
+    "cost": 300,
+    "duration": 10800
+   }
+  ]
+ },
+ {
+  "id": "p-E1",
+  "trait": "E",
+  "text": "金曜日の夜、夕食を終えて八時になりました。明日、あなたは休みです。窓の外から、近くの広場で開かれている夜市の音が聞こえます。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "article",
+    "title": "部屋で本を読む",
+    "description": "ひざに毛布をかけて、読みかけの推理小説を結末まで読む。",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "長めに湯につかる",
+    "description": "ゆずを浮かべた湯をたっぷり張って、肩までゆっくり温まる。",
+    "cost": 150,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "puzzle",
+    "title": "机でパズルを解く",
+    "description": "温かいココアをいれて、海の絵のパズルを組み上げていく。",
+    "cost": 100,
+    "duration": 6000
+   },
+   {
+    "option_id": "d",
+    "kind": "social",
+    "title": "夜市に出かける",
+    "description": "焼きそばを買い、広場の長机で居合わせた人と話して食べる。",
+    "cost": 400,
+    "duration": 5400
+   }
+  ]
+ },
+ {
+  "id": "p-E2",
+  "trait": "E",
+  "text": "楽しみにしていた展示が臨時休館で、駅前で半日が空きました。あなたの手元には二千円あります。近くには川辺の道と喫茶店、遊技場があります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "川辺の道を歩く",
+    "description": "川沿いの並木道を下り、橋の上から行き交う船を眺める。",
+    "cost": 100,
+    "duration": 7200
+   },
+   {
+    "option_id": "b",
+    "kind": "game",
+    "title": "遊技場で卓を囲む",
+    "description": "遊技場で相席の卓に入り、四人で盤ゲームを二回遊ぶ。",
+    "cost": 500,
+    "duration": 6000
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "喫茶店でワッフル",
+    "description": "窓ぎわの席に座って、焼きたてのワッフルとコーヒーを味わう。",
+    "cost": 900,
+    "duration": 4800
+   },
+   {
+    "option_id": "d",
+    "kind": "learn",
+    "title": "図書館で調べもの",
+    "description": "画集を何冊か開いて、展示で見たかった作品のことを調べる。",
+    "cost": 100,
+    "duration": 7200
+   }
+  ]
+ },
+ {
+  "id": "p-E3",
+  "trait": "E",
+  "text": "近所で、参加者も内容も書かれていない「夕方の集まり」の案内を受け取りました。返事は不要とあります。あなたの夕方は空いています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "create",
+    "title": "家で絵を描く",
+    "description": "水彩絵の具を机に出して、窓から見える夕焼けの色を写す。",
+    "cost": 100,
+    "duration": 5400
+   },
+   {
+    "option_id": "b",
+    "kind": "no_op",
+    "title": "家で夕方を過ごす",
+    "description": "案内は引き出しに入れ、作っておいた煮込みを温めて食べる。",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "集まりに顔を出す",
+    "description": "会場に行って席に着き、来ている人たちと名前を教え合う。",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "chore",
+    "title": "鉢植えの手入れ",
+    "description": "鉢の土を新しい物に替えて、春に咲く球根を三つ植える。",
+    "cost": 400,
+    "duration": 4800
+   }
+  ]
+ },
+ {
+  "id": "p-E4",
+  "trait": "E",
+  "text": "あなたの誕生日に、自分のために使える半日と三千円ができました。誰かと約束はしていません。友人たちも今日は手が空いているようです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "social",
+    "title": "友人たちを家に呼ぶ",
+    "description": "菓子と飲み物を買い、都合のついた三人と家の卓を囲む。",
+    "cost": 1800,
+    "duration": 9000
+   },
+   {
+    "option_id": "b",
+    "kind": "article",
+    "title": "写真集を買って読む",
+    "description": "前から目をつけていた写真集を買い、好きな椅子で眺める。",
+    "cost": 2800,
+    "duration": 7200
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "温泉に行く",
+    "description": "電車で山あいの温泉へ出かけ、露天の湯で体を温める。",
+    "cost": 2200,
+    "duration": 14400
+   },
+   {
+    "option_id": "d",
+    "kind": "create",
+    "title": "ケーキを焼く",
+    "description": "いちごとクリームを買い、二段のケーキを焼いて飾りつける。",
+    "cost": 1500,
+    "duration": 9000
+   }
+  ]
+ },
+ {
+  "id": "p-E5",
+  "trait": "E",
+  "text": "前に大人数の食事会へ出たときは、話が弾んだものの、翌日は一日眠っていました。あなたは今夜また同じ会に誘われています。返事の締め切りは一時間後です。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "家で早く休む",
+    "description": "今回は欠席と返事をして、湯たんぽを入れた布団で休む。",
+    "cost": 0,
+    "duration": 9000
+   },
+   {
+    "option_id": "b",
+    "kind": "social",
+    "title": "食事会に出る",
+    "description": "参加すると返事をして、八人の卓で鍋を食べながら話す。",
+    "cost": 700,
+    "duration": 7200
+   },
+   {
+    "option_id": "c",
+    "kind": "game",
+    "title": "新しいゲームを始める",
+    "description": "今回は見送ると返事をして、発売されたばかりのゲームを買う。",
+    "cost": 900,
+    "duration": 9000
+   },
+   {
+    "option_id": "d",
+    "kind": "article",
+    "title": "映画の特集を読む",
+    "description": "今回は欠席と返事をして、好きな監督の特集をまとめて読む。",
+    "cost": 0,
+    "duration": 5400
+   }
+  ]
+ },
+ {
+  "id": "p-E6",
+  "trait": "E",
+  "text": "雨で外の予定が流れ、集合住宅の自分の部屋に戻りました。共用の広間からは笑い声が聞こえます。あなたには夕食まで二時間あります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "puzzle",
+    "title": "詰め将棋を解く",
+    "description": "机に盤を置いて駒を並べ、五手詰めの問題を三問解く。",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "雨音を聞いて休む",
+    "description": "乾いた服に着替えて横になり、雨の音を聞きながら休む。",
+    "cost": 0,
+    "duration": 6000
+   },
+   {
+    "option_id": "c",
+    "kind": "game",
+    "title": "広間の遊びに入る",
+    "description": "広間の札遊びに混ぜてもらい、五人で三回戦まで遊ぶ。",
+    "cost": 0,
+    "duration": 4800
+   },
+   {
+    "option_id": "d",
+    "kind": "chore",
+    "title": "部屋の棚を整える",
+    "description": "棚の板を磨いてから、好きな置物と写真を飾り直す。",
+    "cost": 50,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "p-E7",
+  "trait": "E",
+  "text": "習ってみたいと思っていた踊りについて調べると、学び方がいくつか見つかりました。あなたは今日の午後が空いていて、使えるお金は千円です。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "learn",
+    "title": "広場の合同練習",
+    "description": "参加費を払って広場の練習に入り、ほかの人と輪で踊る。",
+    "cost": 500,
+    "duration": 5400
+   },
+   {
+    "option_id": "b",
+    "kind": "article",
+    "title": "踊りの本で学ぶ",
+    "description": "足の運びが図になった本を買い、一曲分の動きを覚える。",
+    "cost": 700,
+    "duration": 6000
+   },
+   {
+    "option_id": "c",
+    "kind": "create",
+    "title": "振りを作ってみる",
+    "description": "好きな曲を選んで鏡の前に立ち、短い振りを考えてみる。",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "今日は休みにする",
+    "description": "踊りはまた別の日に始めることにして、果物を切って味わう。",
+    "cost": 200,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "p-E8",
+  "trait": "E",
+  "text": "今日は何も決まっていない休日です。朝の空気は涼しく、空はよく晴れています。夕方までに済ませる用事もありません。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "窓辺で紅茶を飲む",
+    "description": "窓を開けて椅子を寄せ、いれたての紅茶を飲んでくつろぐ。",
+    "cost": 50,
+    "duration": 7200
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "林の小道を歩く",
+    "description": "木もれ日の差す林に入り、鳥の声をたどって丘まで歩く。",
+    "cost": 0,
+    "duration": 9000
+   },
+   {
+    "option_id": "c",
+    "kind": "create",
+    "title": "帆船の模型作り",
+    "description": "机に部品を広げて、帆船の模型を船体から組み立てていく。",
+    "cost": 300,
+    "duration": 9000
+   },
+   {
+    "option_id": "d",
+    "kind": "social",
+    "title": "駅前の祭りへ",
+    "description": "出店を回って串焼きを買い、店の人やほかの客と話す。",
+    "cost": 200,
+    "duration": 10800
+   }
+  ]
+ },
+ {
+  "id": "p-A1",
+  "trait": "A",
+  "text": "休日の朝、隣に越してきた人が、家族と二人で大きな棚を運び込もうとしています。あなたは友人に頼まれた品を買いに出るところで、その品は午前中によく売り切れます。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "help",
+    "title": "棚を一緒に運ぶ",
+    "description": "品は買えなくなるつもりで棚の片側を持ち、部屋まで運ぶ。",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "友人の品を買いに行く",
+    "description": "会釈をして店へ向かい、頼まれた品を買って店内も見て回る。",
+    "cost": 300,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "article",
+    "title": "喫茶店に寄って買い物",
+    "description": "会釈をして先へ進み、開店まで喫茶店で朝の新聞を読む。",
+    "cost": 400,
+    "duration": 4800
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "家に戻って休む",
+    "description": "友人に明日買うと連絡を入れ、昼まで部屋でゆっくり過ごす。",
+    "cost": 0,
+    "duration": 7200
+   }
+  ]
+ },
+ {
+  "id": "p-A2",
+  "trait": "A",
+  "text": "人気の焼き菓子が残り一つになりました。先月から楽しみにしていたあなたは、三十分並んで列の先頭にいます。後ろの人も同じ菓子が目当てですが、店は明日も焼くそうです。財布には六百円あります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "買って席で味わう",
+    "description": "待っていた菓子を買って、店先の席で焼きたてを食べる。",
+    "cost": 400,
+    "duration": 1800
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "買って家でも焼く",
+    "description": "菓子と粉を買い、妹に頼まれた菓子作りの見本にする。",
+    "cost": 600,
+    "duration": 5400
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "後ろの人に譲る",
+    "description": "並んだ菓子はあきらめて後ろの人に回し、別の品を買って話す。",
+    "cost": 300,
+    "duration": 1800
+   },
+   {
+    "option_id": "d",
+    "kind": "article",
+    "title": "買って本と楽しむ",
+    "description": "菓子を家に持ち帰り、紅茶をいれて本を読みながら食べる。",
+    "cost": 400,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "p-A3",
+  "trait": "A",
+  "text": "顔見知り程度の人から、自転車を半日貸してほしいと頼まれました。理由は聞けませんでしたが、近くにはバスも通っています。あなたは午後遅くに、いとこと自転車で走る約束をしています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "早めに走りに出る",
+    "description": "約束があると伝えて出発し、いとこと川沿いの道を走る。",
+    "cost": 100,
+    "duration": 9000
+   },
+   {
+    "option_id": "b",
+    "kind": "help",
+    "title": "自転車を貸す",
+    "description": "いとことの約束を来週に延ばして鍵を渡し、午後は歩く。",
+    "cost": 100,
+    "duration": 7200
+   },
+   {
+    "option_id": "c",
+    "kind": "chore",
+    "title": "自転車の手入れ",
+    "description": "いとこと走る日だからと断り、油を差して車輪を磨く。",
+    "cost": 200,
+    "duration": 5400
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "断って家で過ごす",
+    "description": "夕方に使う予定だと伝えて、出かけるまで家でのんびりする。",
+    "cost": 0,
+    "duration": 7200
+   }
+  ]
+ },
+ {
+  "id": "p-A4",
+  "trait": "A",
+  "text": "共用の庭で、あなたが祖母からもらった花の苗と、別の住人が植えたい野菜の場所が重なりました。今空いているのは一区画で、来月にはもう一区画空きます。今日中に決めることになっています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "create",
+    "title": "花壇の案を出す",
+    "description": "祖母の苗を今植えたいと伝え、花の配置を図に描いて見せる。",
+    "cost": 200,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "返事は夕方にする",
+    "description": "夕方に返事をすると伝え、木陰の椅子でひと休みして考える。",
+    "cost": 0,
+    "duration": 4800
+   },
+   {
+    "option_id": "c",
+    "kind": "game",
+    "title": "札遊びで順番を決める",
+    "description": "相手と相談して札遊びをし、勝った方が先に区画を使う。",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "d",
+    "kind": "help",
+    "title": "野菜の畑を手伝う",
+    "description": "苗を植えるのは来月に延ばし、相手の土を起こす作業をする。",
+    "cost": 100,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "p-A5",
+  "trait": "A",
+  "text": "前に近所の子の宿題を手伝ったときは、喜ばれた一方で、自分の休日がほとんどなくなりました。今日また同じ子が訪ねてきました。提出は来週で、家の人にも聞けるそうです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "game",
+    "title": "友人とゲームで対戦",
+    "description": "友人と遊ぶ約束があると伝え、昼まで対戦ゲームを楽しむ。",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "休む日にする",
+    "description": "忙しい週だったので今日は休むと伝え、昼まで横になる。",
+    "cost": 0,
+    "duration": 9000
+   },
+   {
+    "option_id": "c",
+    "kind": "help",
+    "title": "宿題を見る",
+    "description": "見るつもりだった映画をやめて、宿題が終わるまで教える。",
+    "cost": 100,
+    "duration": 7200
+   },
+   {
+    "option_id": "d",
+    "kind": "learn",
+    "title": "試験の勉強をする",
+    "description": "来週に試験があると伝え、外国語の問題集を一章分解く。",
+    "cost": 100,
+    "duration": 5400
+   }
+  ]
+ },
+ {
+  "id": "p-A6",
+  "trait": "A",
+  "text": "借りる約束だった本を、友人が別の人に先に貸してしまったと謝ってきました。戻るのは来月です。あなたは来週の読書会に向けて、今日その本を読むつもりでした。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "social",
+    "title": "来月まで待って会う",
+    "description": "読書会は本を読まずに出ると決め、友人とお茶を飲んで話す。",
+    "cost": 500,
+    "duration": 5400
+   },
+   {
+    "option_id": "b",
+    "kind": "article",
+    "title": "自分で買って読む",
+    "description": "読書会に間に合わせたいと伝え、同じ本を買って読み始める。",
+    "cost": 900,
+    "duration": 7200
+   },
+   {
+    "option_id": "c",
+    "kind": "puzzle",
+    "title": "パズルの日にする",
+    "description": "次は先に知らせてほしいと伝え、買ってあったパズルを解く。",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "返事は明日にする",
+    "description": "落ち着いて明日返事をすることにし、好きな音楽を聴いて休む。",
+    "cost": 0,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "p-A7",
+  "trait": "A",
+  "text": "あなたは散歩の途中、塀の上に置かれた手袋を見つけました。誰かが拾って、見えやすい所に載せたようです。中には名字が縫われています。交番までは歩いて二十分、日の入りまではあと一時間です。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "坂の上まで歩く",
+    "description": "持ち主が探しに戻れるよう手袋は残し、坂の上で夕日を見る。",
+    "cost": 0,
+    "duration": 3000
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "近くの長椅子で休む",
+    "description": "手袋は目につく所にあるので先へ進み、長椅子でひと息つく。",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "c",
+    "kind": "create",
+    "title": "川の風景を写生する",
+    "description": "姉に贈る約束の絵を仕上げるため、川の見える場所で描く。",
+    "cost": 100,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "help",
+    "title": "手袋を届けに行く",
+    "description": "楽しみにしていた夕日はあきらめ、交番まで歩いて届ける。",
+    "cost": 0,
+    "duration": 3000
+   }
+  ]
+ },
+ {
+  "id": "p-A8",
+  "trait": "A",
+  "text": "今日は半月ぶりの休みで、あなたには何の予定もありません。掲示板には、町内の落ち葉掃きの参加者を募る紙が貼られています。参加は自由で、もう十人ほどの名前が書かれています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "game",
+    "title": "家でゲームをする",
+    "description": "休みを待って買っておいたゲームを、昼まで家で楽しむ。",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "b",
+    "kind": "help",
+    "title": "落ち葉掃きに出る",
+    "description": "久しぶりの休みの午前を使い、道の落ち葉を集めて回る。",
+    "cost": 100,
+    "duration": 9000
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "家でくつろぐ",
+    "description": "疲れを取る日に決めて家に帰り、温かい部屋で番組を見る。",
+    "cost": 0,
+    "duration": 10800
+   },
+   {
+    "option_id": "d",
+    "kind": "learn",
+    "title": "料理の練習をする",
+    "description": "来週母に出す約束の料理を試しに作り、味つけを決める。",
+    "cost": 300,
+    "duration": 7200
+   }
+  ]
+ }
+]

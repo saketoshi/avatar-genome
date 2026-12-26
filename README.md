@@ -2,7 +2,18 @@
 
 Research into human-inspired personality, cognition, motivation, memory and evolution for AI agents.
 
-**Status: planning / research charter only.** No implementation or validation is claimed.
+**Status: planning, plus a pilot harness checked only against a mock model.** No result about any real model is claimed.
+
+## R0の成果物（案、レビュー待ち）
+
+- [文献マップ](docs/research/literature_map.md)
+- [人の構成要素と扱い](docs/research/HUMAN_COMPONENTS.md)
+- [仮説](docs/research/HYPOTHESES.md)
+- [実験手順](docs/research/EXPERIMENT_PROTOCOL.md)
+- [データとイベントのI/F案 draft-0](docs/research/CONTRACT_DRAFT.md)
+- [設計判断の記録](docs/adr/)
+- [予備実験の準備](experiments/pilot/README.md)（実際のモデルでは未実施）
+- [本試験用の架空データ](experiments/main/README.md)
 
 ## 開発方針
 

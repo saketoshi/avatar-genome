@@ -1,0 +1,41 @@
+{
+  "type": "proposal",
+  "proposal_id": "pr-55",
+  "individual_id": "ind-001-a",
+  "trigger_event_id": "ev-101",
+  "free_choice": true,
+  "sim_time": 241200,
+  "evidence_event_ids": [
+    "ev-90",
+    "ev-101"
+  ],
+  "candidates": [
+    {
+      "option_id": "op-1",
+      "kind": "puzzle",
+      "args": {},
+      "score": 700,
+      "reason": "前回の続きが気になる"
+    },
+    {
+      "option_id": "op-2",
+      "kind": "social",
+      "args": {},
+      "score": 200
+    },
+    {
+      "option_id": "op-3",
+      "kind": "rest",
+      "args": {},
+      "score": 400
+    }
+  ],
+  "chosen_option_id": "op-1",
+  "memory_ids_used": [
+    "mem-9"
+  ],
+  "assumptions": [
+    "C5は不明なので計算に使っていない"
+  ],
+  "self_report": "面白そう"
+}

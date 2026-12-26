@@ -1,0 +1,7 @@
+{
+  "type": "effect",
+  "effect_id": "ef-1",
+  "individual_id": "ind-001-a",
+  "kind": "wake_at",
+  "wake_at": 288000
+}

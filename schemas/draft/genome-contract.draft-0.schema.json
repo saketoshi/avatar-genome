@@ -1,0 +1,1275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/saketoshi/avatar-genome/schemas/draft/genome-contract.draft-0.schema.json",
+  "title": "Avatar Genome contract draft-0 (design proposal, not final)",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/genome"
+    },
+    {
+      "$ref": "#/$defs/acquired"
+    },
+    {
+      "$ref": "#/$defs/state"
+    },
+    {
+      "$ref": "#/$defs/relationship"
+    },
+    {
+      "$ref": "#/$defs/memory"
+    },
+    {
+      "$ref": "#/$defs/event"
+    },
+    {
+      "$ref": "#/$defs/proposal"
+    },
+    {
+      "$ref": "#/$defs/outcome"
+    },
+    {
+      "$ref": "#/$defs/revision"
+    },
+    {
+      "$ref": "#/$defs/run_record"
+    },
+    {
+      "$ref": "#/$defs/effect"
+    }
+  ],
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "observed",
+            "self_report",
+            "setting",
+            "inferred",
+            "assumed",
+            "simulated",
+            "unknown"
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "trait": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "IPIP-NEO facet id (N1..C6) or domain id (N,E,O,A,C)"
+        },
+        "level": {
+          "enum": [
+            "high",
+            "somewhat_high",
+            "mixed",
+            "somewhat_low",
+            "low",
+            "unknown"
+          ]
+        },
+        "evidence_level": {
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "defined"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "required": [
+        "id",
+        "level",
+        "evidence_level",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "value_priority": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "enum": [
+            "self_direction",
+            "stimulation",
+            "hedonism",
+            "achievement",
+            "power",
+            "security",
+            "conformity",
+            "tradition",
+            "benevolence",
+            "universalism"
+          ]
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "required": [
+        "id",
+        "rank",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "plasticity": {
+      "type": "object",
+      "properties": {
+        "max_step": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "levels per revision"
+        },
+        "max_total": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "levels from the initial genome"
+        },
+        "min_distinct_events": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "locked_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "max_step",
+        "max_total",
+        "min_distinct_events",
+        "locked_ids"
+      ],
+      "additionalProperties": false
+    },
+    "genome": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "genome"
+        },
+        "contract": {
+          "const": "draft-0"
+        },
+        "genome_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subject_kind": {
+          "enum": [
+            "fictional",
+            "self"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "traits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trait"
+          }
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/value_priority"
+          }
+        },
+        "initial_preferences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/belief"
+          }
+        },
+        "plasticity": {
+          "$ref": "#/$defs/plasticity"
+        }
+      },
+      "required": [
+        "type",
+        "contract",
+        "genome_id",
+        "version",
+        "parent_version",
+        "subject_kind",
+        "description",
+        "traits",
+        "values",
+        "initial_preferences",
+        "plasticity"
+      ],
+      "additionalProperties": false
+    },
+    "belief": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "preference",
+            "belief",
+            "skill",
+            "self_description"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "contradicts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "kind",
+        "confidence",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "acquired": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "acquired"
+        },
+        "individual_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "genome_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "genome_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision_no": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "trait_offsets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "levels away from the genome, per trait id"
+        },
+        "beliefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/belief"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "individual_id",
+        "genome_id",
+        "genome_version",
+        "revision_no",
+        "trait_offsets",
+        "beliefs"
+      ],
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "state"
+        },
+        "individual_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sim_time": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds since the start of the world"
+        },
+        "affect": {
+          "type": "object",
+          "properties": {
+            "valence": {
+              "type": "integer",
+              "minimum": -1000,
+              "maximum": 1000,
+              "description": "thousandths"
+            },
+            "arousal": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000,
+              "description": "thousandths"
+            }
+          },
+          "required": [
+            "valence",
+            "arousal"
+          ],
+          "additionalProperties": false
+        },
+        "load": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "thousandths"
+        },
+        "needs": {
+          "type": "object",
+          "properties": {
+            "autonomy": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000,
+              "description": "thousandths"
+            },
+            "competence": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000,
+              "description": "thousandths"
+            },
+            "relatedness": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000,
+              "description": "thousandths"
+            },
+            "novelty": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000,
+              "description": "thousandths"
+            },
+            "rest": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000,
+              "description": "thousandths"
+            }
+          },
+          "required": [
+            "autonomy",
+            "competence",
+            "relatedness",
+            "novelty",
+            "rest"
+          ],
+          "additionalProperties": false,
+          "description": "1000 = satisfied"
+        },
+        "goals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string"
+              },
+              "due": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "text",
+              "due"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "type",
+        "individual_id",
+        "sim_time",
+        "affect",
+        "load",
+        "needs",
+        "goals"
+      ],
+      "additionalProperties": false,
+      "description": "Model variables, not felt emotion"
+    },
+    "relationship": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "relationship"
+        },
+        "individual_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "other_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trust": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "thousandths"
+        },
+        "closeness": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "thousandths"
+        },
+        "shared_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/belief"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "individual_id",
+        "other_id",
+        "trust",
+        "closeness",
+        "shared_event_ids",
+        "hypotheses"
+      ],
+      "additionalProperties": false
+    },
+    "memory": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "memory"
+        },
+        "memory_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "individual_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "episodic",
+            "semantic",
+            "procedural",
+            "prospective"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "sim_time": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds since the start of the world"
+        },
+        "event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "salience": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "thousandths"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relation": {
+                "enum": [
+                  "similar",
+                  "causes",
+                  "contradicts",
+                  "part_of",
+                  "corrects"
+                ]
+              }
+            },
+            "required": [
+              "to",
+              "relation"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "trigger": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "memory_id",
+        "individual_id",
+        "kind",
+        "text",
+        "sim_time",
+        "event_ids",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "event"
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_type": {
+          "type": "string"
+        },
+        "issuer": {
+          "type": "string"
+        },
+        "sim_time": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds since the start of the world"
+        },
+        "recorded_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Real time, filled in by Runtime"
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "payload": {
+          "type": "object"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          },
+          "description": "In the order shown to the individual"
+        },
+        "options_version": {
+          "type": "string",
+          "description": "Version of the option texts shown"
+        },
+        "appraisal_hints": {
+          "type": "object",
+          "description": "Not given to the individual in evaluation runs"
+        }
+      },
+      "required": [
+        "type",
+        "event_id",
+        "event_type",
+        "issuer",
+        "sim_time",
+        "participants",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "option": {
+      "type": "object",
+      "properties": {
+        "option_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds, the same unit as sim_time"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "option_id",
+        "kind",
+        "title",
+        "cost",
+        "duration"
+      ],
+      "additionalProperties": false
+    },
+    "proposal": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "proposal"
+        },
+        "proposal_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "individual_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trigger_event_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sim_time": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds since the start of the world"
+        },
+        "free_choice": {
+          "type": "boolean",
+          "description": "true: candidates must include rest or no_op. false: a move inside an activity already chosen"
+        },
+        "evidence_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "option_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string"
+              },
+              "args": {
+                "type": "object"
+              },
+              "score": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "option_id",
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "chosen_option_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "memory_ids_used": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "self_report": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "proposal_id",
+        "individual_id",
+        "trigger_event_id",
+        "sim_time",
+        "free_choice",
+        "evidence_event_ids",
+        "candidates",
+        "chosen_option_id",
+        "memory_ids_used",
+        "assumptions",
+        "self_report"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "free_choice": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "candidates": {
+            "contains": {
+              "type": "object",
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "no_op",
+                    "rest"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "run_record": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "run_record"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "individual_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proposal_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "arm": {
+          "enum": [
+            "B0",
+            "B1",
+            "B2",
+            "T1",
+            "S1",
+            "G1",
+            "G2",
+            "G2S",
+            "G2N"
+          ]
+        },
+        "model": {
+          "type": "string"
+        },
+        "model_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "temperature": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "seed": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "The exact string passed to step. A string because a 128-bit seed does not survive as a JSON number"
+        },
+        "input_tokens": {
+          "type": "integer"
+        },
+        "output_tokens": {
+          "type": "integer"
+        },
+        "latency_ms": {
+          "type": "integer"
+        },
+        "prompt_hash": {
+          "type": "string"
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "individual_id",
+        "request_id",
+        "proposal_id",
+        "arm",
+        "model",
+        "model_revision",
+        "temperature",
+        "seed",
+        "input_tokens",
+        "output_tokens",
+        "latency_ms",
+        "prompt_hash",
+        "error"
+      ],
+      "additionalProperties": false,
+      "description": "Written by Runtime or the harness, never by the individual"
+    },
+    "effect": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "effect"
+        },
+        "effect_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "individual_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "model_request",
+            "proposal",
+            "wake_at",
+            "no_op"
+          ]
+        },
+        "request_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "purpose": {
+          "enum": [
+            "appraise",
+            "choose",
+            "reflect",
+            null
+          ]
+        },
+        "request": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "source_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source_memory_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "proposal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/proposal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wake_at": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "sim_time"
+        }
+      },
+      "required": [
+        "type",
+        "effect_id",
+        "individual_id",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "model_request"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "request_id",
+              "purpose",
+              "request",
+              "source_event_ids",
+              "source_memory_ids"
+            ],
+            "properties": {
+              "request_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "purpose": {
+                "type": "string"
+              },
+              "request": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "proposal"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "proposal"
+            ],
+            "properties": {
+              "proposal": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "wake_at"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "wake_at"
+            ],
+            "properties": {
+              "wake_at": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "outcome": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "outcome"
+        },
+        "outcome_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effect_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Effect this resolves, filled in by Runtime"
+        },
+        "proposal_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "option_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issuer": {
+          "type": "string"
+        },
+        "sim_time": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds since the start of the world"
+        },
+        "status": {
+          "enum": [
+            "done",
+            "left",
+            "failed",
+            "denied",
+            "cancelled"
+          ],
+          "description": "left = the individual chose to stop; cancelled = stopped from outside"
+        },
+        "facts": {
+          "type": "object"
+        },
+        "cost_spent": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "type",
+        "outcome_id",
+        "effect_id",
+        "proposal_id",
+        "option_id",
+        "issuer",
+        "sim_time",
+        "status",
+        "facts",
+        "cost_spent"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "denied"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "effect_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "revision": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "revision"
+        },
+        "revision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "individual_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base_revision_no": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sim_time": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds since the start of the world"
+        },
+        "evidence_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "enum": [
+                  "trait_offset",
+                  "belief",
+                  "relationship"
+                ]
+              },
+              "target_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "op": {
+                "enum": [
+                  "add",
+                  "update",
+                  "retire"
+                ]
+              },
+              "before": {},
+              "after": {},
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "target",
+              "target_id",
+              "op",
+              "before",
+              "after",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "applied",
+            "rejected",
+            "rolled_back"
+          ]
+        },
+        "reject_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "revision_id",
+        "individual_id",
+        "base_revision_no",
+        "sim_time",
+        "evidence_event_ids",
+        "changes",
+        "status",
+        "reject_reason"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

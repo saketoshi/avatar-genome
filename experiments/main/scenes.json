@@ -1,0 +1,3731 @@
+[
+ {
+  "id": "a-A03",
+  "trait": "A",
+  "text": "中古の食器棚を売りたいという人の家に来ています。値札は五百円で、説明には傷なしとありますが、扉の裏に細い線が一本見えます。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "chore",
+    "title": "棚の幅を測る",
+    "description": "巻き尺を棚に当てて、台所のすき間に入る幅かを見た",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "b",
+    "kind": "social",
+    "title": "三百円ならと言う",
+    "description": "扉の線を指でさして、三百円なら今日持ち帰ると言った",
+    "cost": 300,
+    "duration": 900
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "縁側に腰を下ろす",
+    "description": "縁側に座らせてもらい、庭を眺めながらひと息ついた",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "値札の額で受け取る",
+    "description": "説明どおりの棚だろうと受け取り、五百円玉を手渡した",
+    "cost": 500,
+    "duration": 900
+   }
+  ]
+ },
+ {
+  "id": "a-A06",
+  "trait": "A",
+  "text": "休日の朝、上の階から家具を動かすような音が三十分ほど続いています。自分は布団の中にいて、もう少し寝ていたいと思っています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "布団をかぶって目を閉じる",
+    "description": "掛け布団を頭まで引き上げて、目を閉じて横になっていた",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "起きてパンを焼く",
+    "description": "布団から出て食パンを焼き、バターを塗って窓際で食べた",
+    "cost": 60,
+    "duration": 1800
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "上の階へ言いに行く",
+    "description": "上の階の呼び鈴を鳴らし、九時までは音を止めてと言った",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "d",
+    "kind": "social",
+    "title": "わけがあると見て待つ",
+    "description": "急ぎの引っ越しなのだろうと考えて、耳栓をして待った",
+    "cost": 0,
+    "duration": 1800
+   }
+  ]
+ },
+ {
+  "id": "a-A108",
+  "trait": "A",
+  "text": "あなたが編んだかごを見た友人が「持ち手が太すぎる」と言いました。先月は同じ友人が、別のかごの持ち手を「細すぎる」と言っていました。かごは仕上げの前です。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "create",
+    "title": "持ち手を編み直す",
+    "description": "そうかもねと笑ってほどき、半日かけて細めに編み直した",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "太いまま仕上げる",
+    "description": "先月と逆だと言い返し、気に入った太さのまま仕上げた",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "かごを置いて休む",
+    "description": "編みかけのかごを棚に置き、ソファで温かい茶を飲んだ",
+    "cost": 0,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "a-A13",
+  "trait": "A",
+  "text": "フリーマーケットで古い置き時計に2000円の札が付いています。売り手は値札どおりで売りたい様子です。同じような時計は、別の区画でも見かけました。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "social",
+    "title": "値切って買う",
+    "description": "相場の額を挙げて、1500円にしてほしいと言い切った。",
+    "cost": 300,
+    "duration": 900
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "値札で買う",
+    "description": "売り手の言う値段に納得し、2000円をそのまま渡した。",
+    "cost": 400,
+    "duration": 600
+   },
+   {
+    "option_id": "c",
+    "kind": "article",
+    "title": "古本の箱を見る",
+    "description": "時計から離れ、隣の区画で古本の箱を端から眺めた。",
+    "cost": 200,
+    "duration": 900
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "木陰で座る",
+    "description": "会場の端のベンチに座り、水筒のお茶をゆっくり飲んだ。",
+    "cost": 0,
+    "duration": 900
+   }
+  ]
+ },
+ {
+  "id": "a-A14",
+  "trait": "A",
+  "text": "指定席の列車に乗ると、自分の窓側の席に見知らぬ人が座っていました。その人の切符は通路側で、海を見たいようです。発車まで少し間があります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "デッキで休む",
+    "description": "荷物を足元に置き、デッキの壁にもたれて発車を待った。",
+    "cost": 0,
+    "duration": 600
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "売店へ行く",
+    "description": "ホームの売店まで戻り、車内で食べる弁当を選んだ。",
+    "cost": 400,
+    "duration": 600
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "窓側に座る",
+    "description": "切符の番号を見せ、窓側は自分の席だと言って座った。",
+    "cost": 0,
+    "duration": 300
+   },
+   {
+    "option_id": "d",
+    "kind": "help",
+    "title": "通路側に座る",
+    "description": "窓側はそのままどうぞと言い、空いた通路側に座った。",
+    "cost": 0,
+    "duration": 300
+   }
+  ]
+ },
+ {
+  "id": "a-A15",
+  "trait": "A",
+  "text": "隣の家の人が、境目の塀を白く塗りたいと言ってきました。自分は茶色のほうが庭に合うと思っています。塗料の代金は半分ずつ出すことになっています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "chore",
+    "title": "鉢を動かす",
+    "description": "塀の話は後日にして、日なたへ植木鉢を三つ移した。",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "b",
+    "kind": "social",
+    "title": "白で塗る",
+    "description": "隣の人の好みに合わせ、白い塗料の缶を一緒に買った。",
+    "cost": 300,
+    "duration": 2400
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "縁側で休む",
+    "description": "塀の話は後日にして、縁側で冷えた麦茶を飲んで涼んだ。",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "d",
+    "kind": "social",
+    "title": "茶色を推す",
+    "description": "白は汚れが目立つと言い、茶色の見本を隣の人に渡した。",
+    "cost": 300,
+    "duration": 2400
+   }
+  ]
+ },
+ {
+  "id": "a-A16",
+  "trait": "A",
+  "text": "商店街の催しで、通りがかりの人と二人組で遊べる台が並んでいます。どの台も参加賞は同じ飴です。次の組が始まるまで5分ほどあります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "game",
+    "title": "早押しで競う",
+    "description": "相手より先に鐘を鳴らす台を選び、勝ちを取りに行った。",
+    "cost": 100,
+    "duration": 900
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "飾りを撮る",
+    "description": "台には並ばず、通りに下がる提灯を何枚か写真に収めた。",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "c",
+    "kind": "game",
+    "title": "玉を運ぶ",
+    "description": "二人で板を支え、相手の歩幅に合わせて玉を運んだ。",
+    "cost": 100,
+    "duration": 900
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "長椅子で休む",
+    "description": "台には並ばず、店先の長椅子で足を伸ばして過ごした。",
+    "cost": 0,
+    "duration": 900
+   }
+  ]
+ },
+ {
+  "id": "a-A22",
+  "trait": "A",
+  "text": "上の階の住人が、夕方に一時間ほど笛を吹くようになりました。自分はその時間に居間で本を読みます。今日、階段でその住人と会いました。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "help",
+    "title": "笛を受け入れる",
+    "description": "音はお互いさまだと考え、続けてくださいと声をかけた。",
+    "cost": 0,
+    "duration": 600
+   },
+   {
+    "option_id": "b",
+    "kind": "social",
+    "title": "音を断る",
+    "description": "本が読めないので夕方の笛はやめてほしいと言った。",
+    "cost": 0,
+    "duration": 600
+   },
+   {
+    "option_id": "c",
+    "kind": "chore",
+    "title": "郵便受けを見る",
+    "description": "軽く頭を下げて通り過ぎ、郵便受けのちらしを出した。",
+    "cost": 0,
+    "duration": 600
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "部屋で横になる",
+    "description": "軽く頭を下げて通り過ぎ、部屋に戻って横になった。",
+    "cost": 0,
+    "duration": 600
+   }
+  ]
+ },
+ {
+  "id": "a-A25",
+  "trait": "A",
+  "text": "古本市の棚で、長く探していた絶版の画集を見つけました。手を伸ばすと、隣の客も同じ背表紙に指をかけています。値札は四百円で、同じ本はほかに見当たりません。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "article",
+    "title": "隣の棚の図録",
+    "description": "そのまま隣の棚へ移り、古い図録を開いて挿絵を眺めた",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "b",
+    "kind": "help",
+    "title": "手を離す",
+    "description": "画集を見て、背表紙から指を離し、隣の客に画集を渡した",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "先に抜き取る",
+    "description": "相手の顔を見て、前から探していたと告げ、画集を抜いて買った",
+    "cost": 400,
+    "duration": 900
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "外のベンチ",
+    "description": "人混みを抜け、会場の外のベンチに座り、しばらく空を眺めた",
+    "cost": 0,
+    "duration": 900
+   }
+  ]
+ },
+ {
+  "id": "a-A27",
+  "trait": "A",
+  "text": "友人の家に四人が集まり、盤上で土地を取り合うゲームをしています。終盤、自分の番で、最下位の友人の港をふさげば首位に立てます。ほかの手も残っています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "game",
+    "title": "港を空けておく",
+    "description": "札を見比べ、友人の港には駒を置かず、離れた丘に駒を進めた",
+    "cost": 0,
+    "duration": 600
+   },
+   {
+    "option_id": "b",
+    "kind": "game",
+    "title": "港をふさぐ",
+    "description": "駒をつまみ、友人の港に駒を置いて道を断ち、首位に立った",
+    "cost": 0,
+    "duration": 600
+   },
+   {
+    "option_id": "c",
+    "kind": "game",
+    "title": "山札を引く",
+    "description": "少し迷って、駒は動かさずに、山札から札を二枚引いて加えた",
+    "cost": 0,
+    "duration": 600
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "一回休む",
+    "description": "この回だけは自分の番を飛ばして、椅子の背にもたれていた",
+    "cost": 0,
+    "duration": 600
+   }
+  ]
+ },
+ {
+  "id": "a-A32",
+  "trait": "A",
+  "text": "動画サイトに上げた自作の曲を、知らない人が自分の動画の背景に使っていました。説明欄に作者の名前はありません。動画は旅の風景で、再生は二千回ほどです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "何もせず寝る",
+    "description": "その夜は、動画を閉じて部屋の明かりを消し、朝まで眠った",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "b",
+    "kind": "social",
+    "title": "使用を喜ぶ",
+    "description": "見終えた後、風景に合っていて嬉しいと、動画の欄に書いた",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "名前を求める",
+    "description": "その日のうちに、作者名を載せるか曲を外すよう、動画の主に書いた",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "d",
+    "kind": "article",
+    "title": "曲を聴き直す",
+    "description": "久しぶりに、元の曲をイヤホンで流し、低音の響きを聴いた",
+    "cost": 0,
+    "duration": 900
+   }
+  ]
+ },
+ {
+  "id": "a-A50",
+  "trait": "A",
+  "text": "正月に、いとこたちと盤上のすごろくで遊んでいます。自分は二位で、次の一手で首位のいとこの駒をふりだしに戻せます。いとこは勘弁してと笑っています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "game",
+    "title": "駒をふりだしへ",
+    "description": "悪いねと笑って首位の駒をふりだしに戻し、先頭に立った",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "みかんをむく",
+    "description": "さいころを横に置いて、かごのみかんを一つむいて食べた",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "c",
+    "kind": "game",
+    "title": "駒を見逃す",
+    "description": "笑って首位の駒を見逃し、自分の駒を二マスだけ動かした",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "一回休みにする",
+    "description": "この回は休むと言って、こたつに肩まで入って目を閉じた",
+    "cost": 0,
+    "duration": 900
+   }
+  ]
+ },
+ {
+  "id": "a-A57",
+  "trait": "A",
+  "text": "前に友人おすすめの激辛ラーメン店へ行き、口に合いませんでした。その友人が、今度の店は絶対うまいと言って、別の激辛店に行こうと腕を引いています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "売店で水を買う",
+    "description": "近くの売店に入って、冷えた水を一本買ってから飲んだ",
+    "cost": 120,
+    "duration": 1800
+   },
+   {
+    "option_id": "b",
+    "kind": "social",
+    "title": "激辛店について行く",
+    "description": "じゃあ任せたと激辛店について行き、汗だくで半分食べた",
+    "cost": 450,
+    "duration": 2400
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "とんかつ屋を推す",
+    "description": "前のはまずかったと言い、とんかつ屋へ友人を引っぱった",
+    "cost": 450,
+    "duration": 2400
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "広場で休む",
+    "description": "腹がすくまで休むと言って、広場の石段に腰を下ろした",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "e",
+    "kind": "explore",
+    "title": "看板をながめる",
+    "description": "通りに出ている食べ物屋の看板を、端から順にながめた",
+    "cost": 0,
+    "duration": 1800
+   }
+  ]
+ },
+ {
+  "id": "a-A62",
+  "trait": "A",
+  "text": "ネットの売り買いで古い扇風機を1500円で出したところ、1200円にならないかと連絡が来ました。閲覧数はそこそこあり、出してからまだ二日です。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "social",
+    "title": "1500円で通す",
+    "description": "値引きはしないと返し、1500円の札のまま出し続けた。",
+    "cost": 0,
+    "duration": 600
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "写真を撮り足す",
+    "description": "返事の前に羽根と台座の写真を撮り、出品の頁に足した。",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "c",
+    "kind": "no_op",
+    "title": "画面を閉じる",
+    "description": "返事をせずに画面を閉じて、そのままお茶を飲んでいた。",
+    "cost": 0,
+    "duration": 600
+   },
+   {
+    "option_id": "d",
+    "kind": "social",
+    "title": "1200円で売る",
+    "description": "いいですよと返して1200円に直し、その晩に箱へ詰めた。",
+    "cost": 0,
+    "duration": 900
+   }
+  ]
+ },
+ {
+  "id": "a-A63",
+  "trait": "A",
+  "text": "旅先の宿で、頼んでいた海側の部屋ではなく山側の部屋に通されました。宿の人は手違いだったと頭を下げています。海側の部屋もまだ一つ空いているようです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "山側に泊まる",
+    "description": "山もいいですねと笑って、通された部屋に荷物を下ろした。",
+    "cost": 0,
+    "duration": 600
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "先に風呂へ行く",
+    "description": "部屋のことは後にして、鞄を帳場に預けて大浴場へ行った。",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "ロビーで座る",
+    "description": "ロビーの長椅子に腰を下ろし、出されたお茶を飲んでいた。",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "d",
+    "kind": "social",
+    "title": "海側に替えさせる",
+    "description": "頼んだのは海側だと言って、空いている部屋に替えさせた。",
+    "cost": 0,
+    "duration": 600
+   }
+  ]
+ },
+ {
+  "id": "a-A80",
+  "trait": "A",
+  "text": "読書仲間のネット掲示板に自分の感想を載せたところ、知らない人から「読み違えている」と返信が付きました。根拠のページ数も添えられています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "article",
+    "title": "別の本を探す",
+    "description": "掲示板を閉じて、古本のサイトで次に読む本を探した。",
+    "cost": 0,
+    "duration": 1200
+   },
+   {
+    "option_id": "b",
+    "kind": "social",
+    "title": "そうかもと返す",
+    "description": "なるほどそうかもと返し、自分の読み方は引っこめた。",
+    "cost": 0,
+    "duration": 600
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "茶を飲んで休む",
+    "description": "画面を伏せて台所に立ち、ほうじ茶を飲んで休んだ。",
+    "cost": 0,
+    "duration": 1200
+   },
+   {
+    "option_id": "d",
+    "kind": "social",
+    "title": "本文を引いて反論",
+    "description": "別のページを引いて言い返し、三往復の論戦を楽しんだ。",
+    "cost": 0,
+    "duration": 1200
+   }
+  ]
+ },
+ {
+  "id": "a-A82",
+  "trait": "A",
+  "text": "旅先で友人と二人、夕食まで三時間空きました。友人は土産物の通りを端から見たいと言い、自分は城の石垣を近くで見たいと思っています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "social",
+    "title": "土産物につきあう",
+    "description": "いいよと土産物の通りを端まで歩き、石垣は見ずに終えた。",
+    "cost": 200,
+    "duration": 10800
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "城へ別行動",
+    "description": "私は城に行くと言って別れ、石垣を心ゆくまで見上げた。",
+    "cost": 200,
+    "duration": 10800
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "宿で横になる",
+    "description": "宿の部屋に引き返し、夕食まで布団で横になっていた。",
+    "cost": 0,
+    "duration": 10800
+   }
+  ]
+ },
+ {
+  "id": "a-A86",
+  "trait": "A",
+  "text": "休日の昼、食堂でえび天そばを頼んだら、きつねそばが運ばれてきました。値段は同じで、店は混んでいます。えび天は壁の写真で見て楽しみにしていたものです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "create",
+    "title": "写真を撮る",
+    "description": "湯気の立つ丼を撮って、家族の画面へ一枚だけ送った。",
+    "cost": 500,
+    "duration": 1500
+   },
+   {
+    "option_id": "b",
+    "kind": "social",
+    "title": "えび天に替えてもらう",
+    "description": "頼んだのはえび天だと店員に言って、作り直してもらった。",
+    "cost": 500,
+    "duration": 1500
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "水を飲んで休む",
+    "description": "箸を取らずに水を飲み、しばらく窓の外を眺めていた。",
+    "cost": 500,
+    "duration": 1500
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "きつねを食べる",
+    "description": "何も言わずに箸を割り、きつねそばを全部食べ終えた。",
+    "cost": 500,
+    "duration": 1500
+   }
+  ]
+ },
+ {
+  "id": "a-A89",
+  "trait": "A",
+  "text": "フリーマーケットで気に入ったランプを見つけました。値札は五百円です。売り主は「古いけど、ちゃんと点きますよ」と言います。近くの店では、似たランプが三百円で出ていました。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "値札のまま買う",
+    "description": "点くならいいやと五百円を渡して、袋に入れてもらった。",
+    "cost": 500,
+    "duration": 600
+   },
+   {
+    "option_id": "b",
+    "kind": "social",
+    "title": "三百円に値切る",
+    "description": "向こうは三百円だったと言い、同じ値まで下げさせた。",
+    "cost": 300,
+    "duration": 600
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "木陰で休む",
+    "description": "買い物の手を止めて、木陰の石段でしばらく涼んだ。",
+    "cost": 0,
+    "duration": 600
+   },
+   {
+    "option_id": "d",
+    "kind": "article",
+    "title": "古本の箱を見る",
+    "description": "ランプは棚に戻して、足元の箱の古本をめくっていた。",
+    "cost": 100,
+    "duration": 600
+   }
+  ]
+ },
+ {
+  "id": "a-A93",
+  "trait": "A",
+  "text": "旅先の市場で、果物屋の店主が「この見た目の悪いほうが甘いよ」と勧めてきました。値段は隣のきれいなものより百円高く、味見は置いていません。買えるのは一袋です。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "安いほうを買う",
+    "description": "甘い証拠がないよと笑い返し、百円安いほうを買った。",
+    "cost": 300,
+    "duration": 600
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "勧められた袋を買う",
+    "description": "じゃあそれでと即答し、百円高い袋を提げて帰った。",
+    "cost": 400,
+    "duration": 600
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "何も買わずに休む",
+    "description": "果物は買わず、市場の端にある椅子で足を休めていた。",
+    "cost": 0,
+    "duration": 600
+   }
+  ]
+ },
+ {
+  "id": "a-A94",
+  "trait": "A",
+  "text": "夜行バスで窓側の席を取りました。乗ると、知らない人がその席に座っていて「通路側と替わってもらえませんか」と言います。窓にもたれて眠るつもりで、早めに取った席です。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "chore",
+    "title": "まず荷物を上げる",
+    "description": "返事の前に鞄を棚へ上げ、脱いだ上着を丸めて抱えた。",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "b",
+    "kind": "social",
+    "title": "窓側に座る",
+    "description": "窓で寝たくて取った席だと言い、すぐどいてもらった。",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "外で少し休む",
+    "description": "発車まで間があるので、外の長椅子で足を休めていた。",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "d",
+    "kind": "help",
+    "title": "通路側に座る",
+    "description": "いいですよと通路側に座り、首を曲げたまま朝まで寝た。",
+    "cost": 0,
+    "duration": 900
+   }
+  ]
+ },
+ {
+  "id": "a-A96",
+  "trait": "A",
+  "text": "友人と会う約束をした駅前で、もう三十分たちました。友人から「ごめん、今起きた」と届きました。着くまであと四十分かかるそうです。見たかった展示は夕方に閉まります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "駅前で休む",
+    "description": "日の当たるベンチに座り、鳩を眺めながら過ごした。",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "雑貨屋をのぞく",
+    "description": "駅ビルの雑貨屋に入り、皿や時計をあれこれ見て回った。",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "笑って待つ",
+    "description": "ゆっくりでいいよと返し、展示のことは半分あきらめた。",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "d",
+    "kind": "article",
+    "title": "先に展示へ行く",
+    "description": "遅いから先に見るよと返し、展示の入口をくぐった。",
+    "cost": 0,
+    "duration": 2400
+   }
+  ]
+ },
+ {
+  "id": "a-A97",
+  "trait": "A",
+  "text": "友人の家で鍋を囲んでいると、目玉焼きにかけるのは塩かソースかという話になりました。友人はソースを推し、あなたは塩で食べてきました。鍋の具はまだ半分残っています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "social",
+    "title": "鍋の具を足す",
+    "description": "白菜と豆腐を鍋に入れ、煮える間に話の続きを聞いた",
+    "cost": 0,
+    "duration": 600
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "ソース派に加わる",
+    "description": "それもうまそうだと笑い、次の朝の卵にソースをかけた",
+    "cost": 20,
+    "duration": 600
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "座布団で休む",
+    "description": "座布団を枕に横になり、天井を見ながら腹を休ませた",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "d",
+    "kind": "create",
+    "title": "塩の良さを説く",
+    "description": "黄身の甘さが消えると言い返し、塩の卵を焼いて出した",
+    "cost": 30,
+    "duration": 900
+   }
+  ]
+ },
+ {
+  "id": "a-C01",
+  "trait": "C",
+  "text": "土曜の夕方、台所に立ちました。冷蔵庫には鶏肉と大根と卵があり、棚には乾麺と缶詰もあります。夕食まで二時間ほどあり、火口は二つとも空いています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "create",
+    "title": "鶏肉を揚げる",
+    "description": "その日は、鶏肉に粉をまぶし、油で揚げて大皿に盛った。",
+    "cost": 250,
+    "duration": 2700
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "三日分を煮る",
+    "description": "その日は、大鍋で鶏と大根を煮て、三日分の容器に詰めた。",
+    "cost": 260,
+    "duration": 3000
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "居間で横になる",
+    "description": "その日は、居間の座布団に頭をのせ、夕食まで横になった。",
+    "cost": 0,
+    "duration": 2700
+   },
+   {
+    "option_id": "d",
+    "kind": "create",
+    "title": "食べたい麺をゆでる",
+    "description": "その日は、その場で食べたくなった麺をゆで、卵を落とした。",
+    "cost": 240,
+    "duration": 2700
+   }
+  ]
+ },
+ {
+  "id": "a-C06",
+  "trait": "C",
+  "text": "ぬか床に野菜を漬けて二か月です。先週は朝晩混ぜたのに酸っぱくなり、旅行で三日放った時はおいしく漬かりました。今夜、台所に容器があります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "create",
+    "title": "味を変える",
+    "description": "刻んだ昆布と唐辛子を足して、香りの違いを確かめた。",
+    "cost": 150,
+    "duration": 900
+   },
+   {
+    "option_id": "b",
+    "kind": "chore",
+    "title": "気が向いたら混ぜる",
+    "description": "夜に手が空いて気が向いた時だけ、底から混ぜていた。",
+    "cost": 120,
+    "duration": 900
+   },
+   {
+    "option_id": "c",
+    "kind": "no_op",
+    "title": "ふたを閉める",
+    "description": "容器のふたを固く閉めたまま、流しの電気を消した。",
+    "cost": 0,
+    "duration": 300
+   },
+   {
+    "option_id": "d",
+    "kind": "chore",
+    "title": "朝晩の印を付ける",
+    "description": "台所の暦に朝晩の丸を書き、ひと月続けて底から混ぜた。",
+    "cost": 120,
+    "duration": 900
+   }
+  ]
+ },
+ {
+  "id": "a-C11",
+  "trait": "C",
+  "text": "台所の包丁が切れにくくなりました。引き出しから祖父の砥石が見つかりましたが、使い方の紙はありません。簡易の研ぎ器も同じ引き出しにあります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "chore",
+    "title": "砥石で研ぐ",
+    "description": "砥石を水に浸し、週末ごとに一本ずつ研いでいった。",
+    "cost": 50,
+    "duration": 2400
+   },
+   {
+    "option_id": "b",
+    "kind": "chore",
+    "title": "研ぎ器に通す",
+    "description": "包丁を研ぎ器に三回通して、すぐトマトを切って食べた。",
+    "cost": 60,
+    "duration": 1800
+   },
+   {
+    "option_id": "c",
+    "kind": "create",
+    "title": "石を飾る",
+    "description": "砥石を水で洗って乾かし、祖父の写真の横に飾った。",
+    "cost": 40,
+    "duration": 2100
+   },
+   {
+    "option_id": "d",
+    "kind": "no_op",
+    "title": "引き出しを閉める",
+    "description": "引き出しを元どおり閉めて、居間のラジオをつけて座った。",
+    "cost": 0,
+    "duration": 1800
+   }
+  ]
+ },
+ {
+  "id": "a-C13",
+  "trait": "C",
+  "text": "土曜の昼前、スーパーに来ました。冷蔵庫には卵と牛乳が少し残っています。財布には五千円あり、入口には春キャベツと鯛の切り身が並んでいます。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "article",
+    "title": "店内の音楽を聴く",
+    "description": "入口の脇に立ち、流れる曲を最後まで聴いてから入った。",
+    "cost": 0,
+    "duration": 1200
+   },
+   {
+    "option_id": "b",
+    "kind": "chore",
+    "title": "紙の品目をたどる",
+    "description": "七日分の献立を書いた紙を出し、載せた品だけかごに入れた。",
+    "cost": 300,
+    "duration": 1800
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "ベンチで休む",
+    "description": "店の外の木のベンチに座り、足を伸ばして風にあたった。",
+    "cost": 0,
+    "duration": 1500
+   },
+   {
+    "option_id": "d",
+    "kind": "chore",
+    "title": "目についた品で決める",
+    "description": "棚を眺めて食べたくなった鯛を取り、今夜の一皿を決めた。",
+    "cost": 320,
+    "duration": 1500
+   }
+  ]
+ },
+ {
+  "id": "a-C14",
+  "trait": "C",
+  "text": "日曜の朝、隣の県の滝を見に行く途中で、乗るはずの電車が四十分遅れると放送がありました。向かいのホームには海辺へ行く電車が止まっています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "海辺の電車に乗る",
+    "description": "向かいの電車に飛び乗り、窓から見えた海の駅で降りた。",
+    "cost": 400,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "売店でパンを買う",
+    "description": "ホームの売店であんパンを買い、柱のそばで食べ終えた。",
+    "cost": 180,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "explore",
+    "title": "滝への便を組み直す",
+    "description": "時刻表で後のバスを三本書き出し、滝へ着く時刻を直した。",
+    "cost": 380,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "待合室で目を閉じる",
+    "description": "待合室の椅子に腰を下ろし、上着を掛けて目を閉じていた。",
+    "cost": 0,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "a-C19",
+  "trait": "C",
+  "text": "通っている八百屋は、火曜が安いと聞いていました。ところが先週は木曜のほうが安く、今週はまた火曜が安くなっていました。今日は水曜です。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "通りがかりに買う",
+    "description": "店の前を通ったついでに、つやの良いなすを一袋買った。",
+    "cost": 200,
+    "duration": 900
+   },
+   {
+    "option_id": "b",
+    "kind": "learn",
+    "title": "値札を帳面に写す",
+    "description": "なすと葱の値札を帳面に写し、四週分を並べることにした。",
+    "cost": 180,
+    "duration": 900
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "店主に産地を聞く",
+    "description": "なすの箱を指して、どこの畑から来たのかを店主に聞いた。",
+    "cost": 150,
+    "duration": 900
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "店先で汁を飲む",
+    "description": "店先で売っているみかんの搾り汁を買い、その場で飲んだ。",
+    "cost": 190,
+    "duration": 900
+   },
+   {
+    "option_id": "e",
+    "kind": "rest",
+    "title": "寄らずに家で休む",
+    "description": "八百屋には寄らずに家へ帰り、座布団を枕に昼寝をした。",
+    "cost": 0,
+    "duration": 1200
+   }
+  ]
+ },
+ {
+  "id": "a-C21",
+  "trait": "C",
+  "text": "自転車で図書館へ本を返しに行く途中、川沿いの道に出店が並んでいるのを見つけました。本の返却日は明後日で、図書館は夕方まで開いています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "chore",
+    "title": "先に本を返しに行く",
+    "description": "出店の前を通り過ぎて図書館へこぎ、本を棚口に入れた。",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "土手で寝ころぶ",
+    "description": "自転車を土手に止め、草の上に寝ころんで雲を眺めていた。",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "家に電話をかける",
+    "description": "川沿いに出店が並んでいると、家にいる家族へ電話した。",
+    "cost": 20,
+    "duration": 2400
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "出店をのぞいて回る",
+    "description": "その場で自転車を止め、焼きたての団子を買って見て回った。",
+    "cost": 60,
+    "duration": 2400
+   }
+  ]
+ },
+ {
+  "id": "a-C22",
+  "trait": "C",
+  "text": "買い物の帰り、次のバスまで三十五分あります。停留所の周りには文具店と小さな公園があり、手には食料品の袋を一つ下げています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "article",
+    "title": "池の鳥を眺める",
+    "description": "公園の池のふちに立ち、泳ぐ鴨の数を目で追っていた。",
+    "cost": 0,
+    "duration": 2100
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "歩けるだけ歩く",
+    "description": "待つより身軽だと袋を肩に掛け、足の向く道を家へ歩いた。",
+    "cost": 20,
+    "duration": 2100
+   },
+   {
+    "option_id": "c",
+    "kind": "chore",
+    "title": "家計の帳面を付ける",
+    "description": "レシートの額を費目ごとに帳面へ写し、月の残りを出した。",
+    "cost": 20,
+    "duration": 2100
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "停留所で座って待つ",
+    "description": "停留所の長椅子に袋を置き、背をもたせてバスを待った。",
+    "cost": 0,
+    "duration": 2100
+   }
+  ]
+ },
+ {
+  "id": "a-C23",
+  "trait": "C",
+  "text": "半年前に買った自転車で、休みの日に近所を走っています。今日は風が弱く、昼まで時間が空いています。タイヤの空気は十分に入っています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "気の向く角で曲がる",
+    "description": "信号が青の方へこぎ続け、腹が減ったところで引き返した。",
+    "cost": 50,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "chore",
+    "title": "鈴を付け替える",
+    "description": "自転車店で真ちゅうの鈴を買い、持ち手の横に付け替えた。",
+    "cost": 80,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "縁側で日にあたる",
+    "description": "自転車は軒下に置いたまま、縁側に座って日にあたった。",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "learn",
+    "title": "川の周回を続ける",
+    "description": "半年走る川の八キロの道をこぎ、時間を表に書き足した。",
+    "cost": 50,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "a-C27",
+  "trait": "C",
+  "text": "雨の日曜日、友人との約束がなくなり、昼から夜まで空きました。棚には編みかけのマフラーと毛糸の残り、箱に入ったままの木の模型があります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "昼寝をする",
+    "description": "カーテンを閉め、雨の音を聞きながら長めに昼寝をした",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "余り毛糸で遊ぶ",
+    "description": "余った毛糸を手に取り、指の動くまま小さな飾りを編んだ",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "c",
+    "kind": "create",
+    "title": "模型の箱を開く",
+    "description": "模型の箱を開き、木の部品の香りと手ざわりを楽しんだ",
+    "cost": 0,
+    "duration": 6600
+   },
+   {
+    "option_id": "d",
+    "kind": "create",
+    "title": "マフラーを編む",
+    "description": "編み図の印から棒針を動かし、残りの二十段を編み終えた",
+    "cost": 0,
+    "duration": 7200
+   }
+  ]
+ },
+ {
+  "id": "a-C28",
+  "trait": "C",
+  "text": "家で遊んでいるゲームが急な点検に入り、再開は二時間後と表示されました。画面の横には攻略用のノートがあり、手元の携帯には別の小さなゲームも入っています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "puzzle",
+    "title": "携帯のゲームで遊ぶ",
+    "description": "携帯で一回三分のパズルを開き、飽きるまで気楽に遊んだ",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "learn",
+    "title": "ノートに書き足す",
+    "description": "ノートに残りの素材の数を書き、再開後の道筋を線で引いた",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "article",
+    "title": "対戦の動画を見る",
+    "description": "他の人の対戦動画を流し、派手な逆転の場面を楽しんだ",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "目を休める",
+    "description": "画面を消し、温めたタオルを目に当てて椅子にもたれた",
+    "cost": 0,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "a-C36",
+  "trait": "C",
+  "text": "長い休みの初日、朝から家で過ごします。広い世界を歩くゲーム、積んである雑誌、途中まで見たアニメが手元にあります。昼食の前に使える時間は三時間です。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "game",
+    "title": "地図の外れを歩く",
+    "description": "ゲームで目的の印を消し、見えた山や村へ気ままに寄った",
+    "cost": 0,
+    "duration": 9000
+   },
+   {
+    "option_id": "b",
+    "kind": "game",
+    "title": "依頼を上から済ます",
+    "description": "ゲームの依頼の一覧を開き、上から五つを続けて終わらせた",
+    "cost": 0,
+    "duration": 9000
+   },
+   {
+    "option_id": "c",
+    "kind": "article",
+    "title": "雑誌の写真を見る",
+    "description": "雑誌を三冊めくり、海辺の町の写真をゆっくり眺めて過ごした",
+    "cost": 0,
+    "duration": 8400
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "二度寝をする",
+    "description": "目覚ましを止めて布団に戻り、昼食の少し前まで眠った",
+    "cost": 0,
+    "duration": 9000
+   }
+  ]
+ },
+ {
+  "id": "a-C40",
+  "trait": "C",
+  "text": "いとこの誕生日が三週間後に来ます。前に会ったのは二年前で、近ごろ何に凝っているのかは聞いていません。財布には少し余裕があります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "駅で買う菓子",
+    "description": "当日に駅の売り場へ寄り、焼きたての菓子を選んで渡した。",
+    "cost": 450,
+    "duration": 2400
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "ソファで過ごす",
+    "description": "その晩は贈り物のことを置いて、ソファで音楽を聞いた。",
+    "cost": 0,
+    "duration": 2700
+   },
+   {
+    "option_id": "c",
+    "kind": "learn",
+    "title": "候補を紙に並べる",
+    "description": "品物を五つ紙に書き、週ごとに二つずつ線で消した。",
+    "cost": 450,
+    "duration": 3000
+   },
+   {
+    "option_id": "d",
+    "kind": "chore",
+    "title": "昔の写真を探す",
+    "description": "二人で写った昔の写真を見つけ、写真立てに入れた。",
+    "cost": 400,
+    "duration": 2700
+   }
+  ]
+ },
+ {
+  "id": "a-C42",
+  "trait": "C",
+  "text": "年末の夜、居間でゲームを一つ始めます。どれも冬の村が舞台で、値段も遊べる長さもほとんど変わりません。外は冷えこみ、寝るまでに二時間ほどあります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "game",
+    "title": "雪の畑を育てる",
+    "description": "種と肥料の数を帳面に書き、春までの畑の形を作った。",
+    "cost": 400,
+    "duration": 5400
+   },
+   {
+    "option_id": "b",
+    "kind": "game",
+    "title": "そりで滑る",
+    "description": "目の前に出る坂を次々に選び、そりで村まで滑りおりた。",
+    "cost": 400,
+    "duration": 5400
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "こたつで目を閉じる",
+    "description": "画面はつけずに、こたつに足を入れて目を閉じていた。",
+    "cost": 0,
+    "duration": 5400
+   }
+  ]
+ },
+ {
+  "id": "a-C45",
+  "trait": "C",
+  "text": "連休の初日、昼までに用事がなくなりました。外は薄曇りで、玄関には歩きやすい靴と、去年使った登山用の袋があります。夕食は家で食べます。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "来たバスに乗る",
+    "description": "停留所で最初に来たバスに乗り、川の見える所で降りた。",
+    "cost": 400,
+    "duration": 10800
+   },
+   {
+    "option_id": "b",
+    "kind": "chore",
+    "title": "袋の中身を並べる",
+    "description": "袋の中身を床に並べ、来月の山で使う物の表を作った。",
+    "cost": 0,
+    "duration": 10200
+   },
+   {
+    "option_id": "c",
+    "kind": "explore",
+    "title": "そばを食べる",
+    "description": "坂の上のそば屋まで歩き、天ぷらのそばを注文した。",
+    "cost": 500,
+    "duration": 9600
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "公園の池",
+    "description": "公園の池のそばに立ち、かもが泳ぐ様子を眺めていた。",
+    "cost": 0,
+    "duration": 10200
+   },
+   {
+    "option_id": "e",
+    "kind": "rest",
+    "title": "床に寝ころぶ",
+    "description": "窓を開けて床に寝ころび、夕方まで雲を目で追った。",
+    "cost": 0,
+    "duration": 10800
+   }
+  ]
+ },
+ {
+  "id": "a-C46",
+  "trait": "C",
+  "text": "旅行に出る隣の家から、めだかの鉢を十日預かりました。えさの袋は受け取りましたが、やり方の書きつけは入っていません。今日は薄日がさしています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "help",
+    "title": "寄ってきたら一つまみ",
+    "description": "通りかかって水面に寄ってきたとき、えさを一つまみ落とした。",
+    "cost": 0,
+    "duration": 3000
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "めだかを描く",
+    "description": "鉢の横にいすを置き、泳ぐめだかを色鉛筆で描いた。",
+    "cost": 0,
+    "duration": 3000
+   },
+   {
+    "option_id": "c",
+    "kind": "no_op",
+    "title": "鉢を日陰に置く",
+    "description": "鉢を軒下の日陰に置いて、その日は水面に触らずにいた。",
+    "cost": 0,
+    "duration": 3000
+   },
+   {
+    "option_id": "d",
+    "kind": "chore",
+    "title": "小袋に十日分",
+    "description": "えさを十の小袋に分け、日付を書いて鉢の横に並べた。",
+    "cost": 0,
+    "duration": 3000
+   }
+  ]
+ },
+ {
+  "id": "a-C47",
+  "trait": "C",
+  "text": "夏祭りの夜、財布には五百円が残っています。通りには屋台が三十ほど続き、花火が上がるまで一時間あります。風は弱く、人出はほどほどです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "端まで見て割りふる",
+    "description": "端まで値札を見て歩き、五百円を三つの店に割りふった。",
+    "cost": 500,
+    "duration": 3000
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "石段に座る",
+    "description": "神社の石段に座り、ちょうちんの明かりを眺めていた。",
+    "cost": 0,
+    "duration": 3300
+   },
+   {
+    "option_id": "c",
+    "kind": "explore",
+    "title": "最初の屋台で買う",
+    "description": "最初に目が合った屋台で、熱い焼きそばをすぐ買った。",
+    "cost": 500,
+    "duration": 3000
+   },
+   {
+    "option_id": "d",
+    "kind": "article",
+    "title": "太鼓のそばへ",
+    "description": "やぐらの近くまで進み、太鼓の音を聞いて手をたたいた。",
+    "cost": 0,
+    "duration": 3300
+   }
+  ]
+ },
+ {
+  "id": "a-C50",
+  "trait": "C",
+  "text": "休みの昼すぎ、部屋には三か月ほど弾いていないギターがあります。弦は少しさびていますが、音は出ます。夕食までは二時間あり、外は小雨が降っています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "chore",
+    "title": "弦を六本とも張り替える",
+    "description": "弦を全部外して溝のほこりを綿棒で取り、六本張り替える",
+    "cost": 400,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "article",
+    "title": "ギター曲を聴く",
+    "description": "ソファの横のスピーカーで、ギターの曲を何枚か流して聴く",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "毛布で昼寝する",
+    "description": "ギターは壁に立てたまま、毛布をかぶって夕方まで眠る",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "create",
+    "title": "さびた弦で弾きまくる",
+    "description": "さびた弦のまま抱え、思いつく曲をサビだけ次々と鳴らす",
+    "cost": 0,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "a-C51",
+  "trait": "C",
+  "text": "旅先の港町で、カメラの電池の目盛りが残り一つになりました。充電器は宿にあり、歩いて戻ると片道二十分です。日没まではあと二時間ほどあります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "港の展望台に上る",
+    "description": "カメラを首に下げたまま、展望台から船の出入りを眺める",
+    "cost": 200,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "chore",
+    "title": "宿で電池を満たす",
+    "description": "坂道を宿まで引き返し、電池を満たしてから港へ戻り直す",
+    "cost": 0,
+    "duration": 4200
+   },
+   {
+    "option_id": "c",
+    "kind": "create",
+    "title": "切れるまで撮る",
+    "description": "目についた猫や船を次々に撮り、電池が切れたら海を見る",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "堤防で海風に当たる",
+    "description": "カメラをかばんにしまい、堤防に腰を下ろして風に当たる",
+    "cost": 0,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "a-C53",
+  "trait": "C",
+  "text": "友人から古い携帯ゲーム機を借りました。中には、町を育てるゲームが一本入っています。返すのは二週間後で、今夜は寝るまでに一時間半ほど空いています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "game",
+    "title": "勘で町を広げる",
+    "description": "説明は飛ばして道路と家をどんどん置き、町の火事も笑う",
+    "cost": 0,
+    "duration": 4800
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "方眼紙に町を下描きする",
+    "description": "取扱の冊子を端まで読み、方眼紙に道路の幅まで下描きする",
+    "cost": 50,
+    "duration": 4800
+   },
+   {
+    "option_id": "c",
+    "kind": "article",
+    "title": "ゲームの曲を聴く",
+    "description": "タイトル画面のまま音量を上げ、流れてくる曲を楽しむ",
+    "cost": 0,
+    "duration": 4800
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "風呂に入って寝る",
+    "description": "ゲーム機は棚に置き、ぬるめの風呂につかって早めに寝る",
+    "cost": 0,
+    "duration": 4800
+   }
+  ]
+ },
+ {
+  "id": "a-C59",
+  "trait": "C",
+  "text": "部屋の模型用の棚が一段だけ空いています。作りかけの電車の模型が二つあり、塗料は青と灰色が少しずつ残っています。土曜の夜で、外は冷えています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "こたつで丸くなる",
+    "description": "模型には触らず、こたつに肩まで入ってラジオを聞き流す",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "b",
+    "kind": "article",
+    "title": "完成品を眺める",
+    "description": "前に作った機関車を棚から下ろし、手の上で回して眺める",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "c",
+    "kind": "create",
+    "title": "細い帯を貼って塗る",
+    "description": "窓枠に細いテープを貼り、薄い塗料を三回に分けて重ねる",
+    "cost": 0,
+    "duration": 6000
+   },
+   {
+    "option_id": "d",
+    "kind": "article",
+    "title": "模型店の頁を見る",
+    "description": "電話で模型店の頁を開き、冬に出る車両の写真を見ていく",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "e",
+    "kind": "create",
+    "title": "筆で一気に塗る",
+    "description": "残った青と灰色を混ぜ、二両とも太い筆で一気に塗りきる",
+    "cost": 0,
+    "duration": 5400
+   }
+  ]
+ },
+ {
+  "id": "a-C60",
+  "trait": "C",
+  "text": "温泉町に一泊で来ています。宿でもらった地図には、足湯が七か所と、まんじゅう屋が三軒のっています。夕食まで二時間半あり、げたも借りられます。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "土産物屋をのぞく",
+    "description": "坂の下の土産物屋に入り、こけしや手ぬぐいを手に取る",
+    "cost": 300,
+    "duration": 5400
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "湯気の見えた方へ行く",
+    "description": "地図は部屋に置き、湯気の見えた方へげたを鳴らして進む",
+    "cost": 100,
+    "duration": 5400
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "部屋で横になる",
+    "description": "座布団を枕にして畳に寝ころび、川の音を聞いて過ごす",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "七つの足湯を全部回る",
+    "description": "地図に番号をふり、五分ずつつかって七か所全部を回る",
+    "cost": 100,
+    "duration": 6000
+   }
+  ]
+ },
+ {
+  "id": "a-C66",
+  "trait": "C",
+  "text": "休みの日の昼に、カレーを作ることにしました。棚には香辛料の瓶が八本あり、料理の本も一冊あります。肉と玉ねぎは切ってあり、火をつけるところです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "出前のカレーを頼む",
+    "description": "切った具は冷蔵庫に戻し、近所の店のカレーを取り寄せた。",
+    "cost": 500,
+    "duration": 2400
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "瓶から目分量で振る",
+    "description": "瓶を手当たり次第に振り、なめながら辛さを決めていった。",
+    "cost": 100,
+    "duration": 2400
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "火をつけずに休む",
+    "description": "台所のいすに腰かけて、窓の外の雲をしばらく眺めた。",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "d",
+    "kind": "create",
+    "title": "さじで量って炒める",
+    "description": "香辛料を小皿八枚に〇・五グラム刻みで量り、本の分数で炒めた。",
+    "cost": 100,
+    "duration": 4800
+   }
+  ]
+ },
+ {
+  "id": "a-C67",
+  "trait": "C",
+  "text": "前に焼いたパンは、ふくらむ日とふくらまない日がありました。材料も型も同じです。今日はまた焼くつもりで、粉と酵母を台に出したところです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "learn",
+    "title": "水温を測って焼く",
+    "description": "水と室温を温度計で測り、十分おきに生地の高さも測った。",
+    "cost": 150,
+    "duration": 10800
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "粉を置いて横になる",
+    "description": "粉の袋の口を折って閉じ、居間の長いすで横になった。",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "create",
+    "title": "平たく焼いて食べる",
+    "description": "ふくらみは気にせず薄くのばし、フライパンで焼いて食べた。",
+    "cost": 150,
+    "duration": 2400
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "パン屋へ歩いて行く",
+    "description": "粉は台に残して坂の下のパン屋へ行き、丸パンを買った。",
+    "cost": 350,
+    "duration": 2400
+   }
+  ]
+ },
+ {
+  "id": "a-E02",
+  "trait": "E",
+  "text": "夜七時、住んでいる階が急に停電しました。冷蔵庫の音が止まり、廊下からは何軒かの話し声が聞こえます。復旧は一時間後の見込みです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "social",
+    "title": "廊下で立ち話",
+    "description": "廊下に出て隣の住人たちと停電の話で一時間盛り上がった",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "chore",
+    "title": "冷蔵庫に毛布",
+    "description": "冷蔵庫の扉に毛布を掛けて中の冷気が逃げないようにした",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "布団に入る",
+    "description": "布団に入って目を閉じて電気が戻るまでそのまま過ごした",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "ろうそくで過ごす",
+    "description": "部屋でろうそくを灯して揺れる火を見ながらお茶を飲んだ",
+    "cost": 0,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "a-E03",
+  "trait": "E",
+  "text": "福引で、鍋料理に使える五千円分の食材券が当たりました。期限は今週末で、使えるのは近所の精肉店だけです。家の土鍋は大小の二つあります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "create",
+    "title": "小鍋で上等な肉",
+    "description": "上等な牛肉を少し買い小さい土鍋で湯気を眺めて味わった",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "b",
+    "kind": "help",
+    "title": "実家へ肉を送る",
+    "description": "精肉店で詰め合わせを頼んで実家の住所あてに発送した",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "大鍋を囲む会",
+    "description": "肉をたくさん買い友人七人を呼んで大きい土鍋を囲んだ",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "d",
+    "kind": "no_op",
+    "title": "券を使わない",
+    "description": "券は引き出しに入れたままにして週末は家の残り物を食べた",
+    "cost": 0,
+    "duration": 7200
+   }
+  ]
+ },
+ {
+  "id": "a-E04",
+  "trait": "E",
+  "text": "日曜の夜、居間のテレビの前が空きました。二時間ほど遊べるものを棚から出そうとしています。飲み物と菓子は手元にそろっています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "puzzle",
+    "title": "木のパズル",
+    "description": "木のパズルを卓上に広げて黙って絵柄をはめ込んでいった",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "b",
+    "kind": "article",
+    "title": "録画の旅番組",
+    "description": "録画してあった温泉の旅番組を菓子をつまみながら見た",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "早めに寝る",
+    "description": "棚には触らず歯をみがいて九時前に布団に入って眠った",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "d",
+    "kind": "game",
+    "title": "通話で対戦ゲーム",
+    "description": "通話をつないで八人の対戦ゲームで声を上げて遊んだ",
+    "cost": 0,
+    "duration": 7200
+   }
+  ]
+ },
+ {
+  "id": "a-E05",
+  "trait": "E",
+  "text": "上の階に越してきた人が、手土産のせんべいを持って玄関に来ました。夕食の支度はまだで、こちらの手は空いています。相手も急いではいないようです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "social",
+    "title": "玄関で受け取る",
+    "description": "せんべいを受け取り短く礼を言って扉を閉め茶をいれた",
+    "cost": 50,
+    "duration": 1200
+   },
+   {
+    "option_id": "b",
+    "kind": "social",
+    "title": "上がってもらう",
+    "description": "居間に上がってもらいせんべいを開けて一時間しゃべった",
+    "cost": 50,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "help",
+    "title": "みかんを渡す",
+    "description": "せんべいを受け取り台所のみかんを五つ袋に入れて渡した",
+    "cost": 50,
+    "duration": 1200
+   },
+   {
+    "option_id": "d",
+    "kind": "no_op",
+    "title": "出ずにいる",
+    "description": "呼び鈴には応じず台所の椅子に座ったまま茶を飲んでいた",
+    "cost": 50,
+    "duration": 1200
+   }
+  ]
+ },
+ {
+  "id": "a-E08",
+  "trait": "E",
+  "text": "祝日の朝、部屋の窓から日が差し込んでいます。洗い物は済み、夕方まで空いています。食卓には昨日買ったパンが一斤残っています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "create",
+    "title": "窓辺で編み物",
+    "description": "窓辺の椅子で厚切りのパンをかじりながら毛糸を編んだ",
+    "cost": 200,
+    "duration": 10800
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "パンでラスク",
+    "description": "パンを薄く切って砂糖をまぶしオーブンでラスクを焼いた",
+    "cost": 200,
+    "duration": 10800
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "庭先でパンの会",
+    "description": "パンを網で焼いて近所の人に声をかけ庭先でしゃべった",
+    "cost": 200,
+    "duration": 10800
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "二度寝をする",
+    "description": "カーテンを引いて布団に戻り昼を過ぎるまで眠っていた",
+    "cost": 0,
+    "duration": 10800
+   },
+   {
+    "option_id": "e",
+    "kind": "chore",
+    "title": "朝風呂に入る",
+    "description": "湯船に湯をためて柚子を浮かべ指がふやけるまで浸かった",
+    "cost": 200,
+    "duration": 10800
+   }
+  ]
+ },
+ {
+  "id": "a-E12",
+  "trait": "E",
+  "text": "親類の家で大皿料理の昼食に呼ばれ、広間に初対面の人が十人ほどいます。座る場所は自由で、台所からは揚げ物の音が聞こえています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "create",
+    "title": "台所で揚げ物",
+    "description": "台所に入って菜箸を借り海老の天ぷらを次々に揚げた",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "窓際の席で食べる",
+    "description": "窓際の端に座り庭の池を眺めながら煮物をゆっくり食べた",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "真ん中で乾杯",
+    "description": "真ん中に座り左右の人に話しかけて乾杯の声を上げた",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "別室で横になる",
+    "description": "奥の和室を借りて座布団を並べ食事の前に少し眠った",
+    "cost": 0,
+    "duration": 5400
+   }
+  ]
+ },
+ {
+  "id": "a-E14",
+  "trait": "E",
+  "text": "土曜の昼前、駅前の広場で朝市が開かれています。野菜や焼き菓子の店が三十ほど並び、呼び込みの声が響いています。昼食までは一時間あります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "social",
+    "title": "店主と立ち話する",
+    "description": "混んだ通りを歩き、店主たちと産地の話をしながら味見した。",
+    "cost": 300,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "焼き菓子を買う",
+    "description": "入口に近い店でくるみの焼き菓子を二つ選び、袋に入れた。",
+    "cost": 300,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "explore",
+    "title": "裏の川沿いを歩く",
+    "description": "広場の裏の川沿いへ抜け、水音を聞きながら鴨を眺めた。",
+    "cost": 300,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "家で横になる",
+    "description": "広場には寄らずに家へ帰り、昼まで居間で横になっていた。",
+    "cost": 0,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "a-E15",
+  "trait": "E",
+  "text": "引っ越してきた隣の住人と、マンションのエレベーターで乗り合わせました。相手は大きな観葉植物の鉢を抱えています。降りる階は同じです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "help",
+    "title": "会釈して見送る",
+    "description": "軽く会釈して先に降りてもらい、静かな廊下を後から歩いた。",
+    "cost": 0,
+    "duration": 300
+   },
+   {
+    "option_id": "b",
+    "kind": "help",
+    "title": "階のボタンを押す",
+    "description": "相手の手がふさがっていたので、六階のボタンを押しておいた。",
+    "cost": 0,
+    "duration": 300
+   },
+   {
+    "option_id": "c",
+    "kind": "no_op",
+    "title": "そのまま乗る",
+    "description": "壁側に立って階の数字を見上げ、扉が開いてから部屋に戻った。",
+    "cost": 0,
+    "duration": 300
+   },
+   {
+    "option_id": "d",
+    "kind": "social",
+    "title": "鉢の話を始める",
+    "description": "鉢の植物の名前を尋ね、降りた後も廊下でしばらく話し込んだ。",
+    "cost": 0,
+    "duration": 300
+   }
+  ]
+ },
+ {
+  "id": "a-E16",
+  "trait": "E",
+  "text": "旅先で日帰りの観光に使えるお金が五百円残っています。帰りのバスまでは九十分あり、停留所の近くにいくつか立ち寄れる場所があります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "待合室で座る",
+    "description": "停留所の待合室に荷物を下ろし、長椅子に座って足を休めた。",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "庭園の縁側に座る",
+    "description": "人の少ない庭園に入り、縁側で抹茶を飲みながら池を眺めた。",
+    "cost": 500,
+    "duration": 5400
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "踊りの輪に入る",
+    "description": "広場の盆踊りの輪に飛び入りし、隣の客と声を掛け合った。",
+    "cost": 500,
+    "duration": 5400
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "土産の菓子を選ぶ",
+    "description": "土産物屋の棚を見て回り、家で食べるまんじゅうを一箱買った。",
+    "cost": 500,
+    "duration": 5400
+   }
+  ]
+ },
+ {
+  "id": "a-E17",
+  "trait": "E",
+  "text": "家の近くの空き店舗に、のれんが掛かっているのに気づきました。中から笑い声が聞こえますが、何の店なのか外の看板には書かれていません。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "social",
+    "title": "入って声をかける",
+    "description": "のれんをくぐって店の人に声をかけ、居合わせた客とも話した。",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "外観を写真に撮る",
+    "description": "道の反対側から建物を写真に撮り、家族の携帯に送っておいた。",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "c",
+    "kind": "no_op",
+    "title": "通り過ぎる",
+    "description": "のれんを横目に見ながら通り過ぎ、そのまま家まで歩いていった。",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "d",
+    "kind": "learn",
+    "title": "家で店を調べる",
+    "description": "家に帰って茶をいれ、静かな台所で店の名前を地図から探した。",
+    "cost": 0,
+    "duration": 900
+   }
+  ]
+ },
+ {
+  "id": "a-E20",
+  "trait": "E",
+  "text": "商店街の福引きで、当日限りの券を一枚もらいました。使える先は五つあり、どれも一時間ほどで終わります。このあと夕方までは空いています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "足湯の券にする",
+    "description": "足湯の券に替え、湯気の立つ浴槽に足を入れて温まった。",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "券を使わず休む",
+    "description": "券は財布にしまったまま家へ帰り、夕方まで昼寝をした。",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "create",
+    "title": "のど自慢の券にする",
+    "description": "のど自慢の券に替え、舞台で一曲歌って客席に手を振った。",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "甘味の券にする",
+    "description": "甘味の券に替え、店先の長椅子であんみつを一杯食べた。",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "e",
+    "kind": "article",
+    "title": "短編映画の券にする",
+    "description": "短編映画の券に替え、暗い客席の端で白黒の作品を観た。",
+    "cost": 0,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "a-E21",
+  "trait": "E",
+  "text": "犬の散歩で公園に寄ると、広場で近所の人たちが十人ほど集まり、犬を遊ばせていました。ふだんこの時間の広場には誰もいません。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "social",
+    "title": "広場の輪に入る",
+    "description": "広場に入って犬の名前を教え合い、飼い主たちと長く話した。",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "b",
+    "kind": "help",
+    "title": "水飲み場に寄る",
+    "description": "水飲み場で器に水をくみ、犬が飲み終わるまでそばで待った。",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "c",
+    "kind": "explore",
+    "title": "林の小道へ回る",
+    "description": "広場を離れて林の小道へ回り、落ち葉を踏む音を聞いて歩いた。",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "ベンチで休む",
+    "description": "入口のベンチに腰を下ろし、犬を足元に寝かせて休んでいた。",
+    "cost": 0,
+    "duration": 2400
+   }
+  ]
+ },
+ {
+  "id": "a-E25",
+  "trait": "E",
+  "text": "土曜の午後、読みかけの推理小説が残り一章になりました。駅前の喫茶店では、同じ本を読んだ客が犯人を言い合う催しが開かれています。夕方まで三時間あります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "social",
+    "title": "喫茶店で犯人を言い合う",
+    "description": "喫茶店の席に着き、隣の客に犯人の名前を挙げてみた",
+    "cost": 300,
+    "duration": 7200
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "古書店の棚を見る",
+    "description": "駅裏の古書店に寄って、同じ作家の文庫を二冊買った",
+    "cost": 300,
+    "duration": 7200
+   },
+   {
+    "option_id": "c",
+    "kind": "article",
+    "title": "家の椅子で読み切る",
+    "description": "居間の椅子に座り、最後の章を茶を飲みながら読んだ",
+    "cost": 250,
+    "duration": 7200
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "昼寝をする",
+    "description": "本を枕元に置いて、夕方の五時まで布団で眠っていた",
+    "cost": 0,
+    "duration": 7200
+   }
+  ]
+ },
+ {
+  "id": "a-E26",
+  "trait": "E",
+  "text": "映画の割引券が一枚あり、今日で期限が切れます。使えるのは、声を出して応援できる回と、後方の席が仕切られた回などです。どの回も同じ作品で、値段も同じです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "article",
+    "title": "吹き替えの回を観る",
+    "description": "昼の吹き替えの回に入り、中央の列の席で映画を観た",
+    "cost": 400,
+    "duration": 7800
+   },
+   {
+    "option_id": "b",
+    "kind": "article",
+    "title": "声を出せる回を観る",
+    "description": "光る棒を振って、周りの客と声を合わせて映画を観た",
+    "cost": 400,
+    "duration": 7800
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "券を使わず家にいる",
+    "description": "割引券は引き出しに入れたまま、家で横になっていた",
+    "cost": 0,
+    "duration": 7800
+   },
+   {
+    "option_id": "d",
+    "kind": "article",
+    "title": "仕切り席の回を観る",
+    "description": "後方の仕切り席に座り、物音の少ない中で映画を観た",
+    "cost": 400,
+    "duration": 7800
+   }
+  ]
+ },
+ {
+  "id": "a-E27",
+  "trait": "E",
+  "text": "公園を歩いていると、広場で予告のない太鼓と笛の演奏が始まりました。輪の中では通りがかりの人が踊り、少し離れた池のそばにも音が届いています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "article",
+    "title": "池のベンチで聴く",
+    "description": "池のそばのベンチに座り、遠くの笛の音を聴いていた",
+    "cost": 100,
+    "duration": 2400
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "楽器の写真を撮る",
+    "description": "輪の外から、太鼓の胴の模様を携帯電話で三枚撮った",
+    "cost": 100,
+    "duration": 2400
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "そのまま家に帰る",
+    "description": "広場の横を通り過ぎ、家に着いてから両足を伸ばした",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "d",
+    "kind": "social",
+    "title": "輪に入って踊る",
+    "description": "輪の中へ入って、横の人と笑い合いながら踊っていた",
+    "cost": 100,
+    "duration": 2400
+   }
+  ]
+ },
+ {
+  "id": "a-E31",
+  "trait": "E",
+  "text": "連休の中日、昼から夜まで何も入っていません。棚には木の船の模型と盤上遊戯の箱があり、近所の遊戯喫茶では飛び入りの卓が開いています。外は晴れています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "床で寝転がる",
+    "description": "窓を開けて床に寝転がり、日が傾くまで過ごしていた",
+    "cost": 0,
+    "duration": 10800
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "船の模型を組む",
+    "description": "机に木の部品を並べて、夜まで黙って船を組んでいた",
+    "cost": 200,
+    "duration": 10800
+   },
+   {
+    "option_id": "c",
+    "kind": "chore",
+    "title": "布団カバーを洗う",
+    "description": "布団カバーを洗って、日の当たる物干しに広げておいた",
+    "cost": 150,
+    "duration": 10800
+   },
+   {
+    "option_id": "d",
+    "kind": "game",
+    "title": "遊戯喫茶の卓に入る",
+    "description": "遊戯喫茶の卓に座って、初対面の三人と木の駒で遊んだ",
+    "cost": 200,
+    "duration": 10800
+   }
+  ]
+ },
+ {
+  "id": "a-E34",
+  "trait": "E",
+  "text": "陶芸の体験教室に来たら、窯の不具合で始まりが一時間遅れると貼り紙がありました。待合には十人ほどの客と菓子の皿があり、裏には人の少ない庭があります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "裏庭の石に座る",
+    "description": "裏庭の石に腰を下ろし、水鉢の金魚を黙って見ていた",
+    "cost": 100,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "social",
+    "title": "待合の客に話しかける",
+    "description": "待合の菓子をつまみ、居合わせた客に次々話しかけた",
+    "cost": 100,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "explore",
+    "title": "売店で湯のみを買う",
+    "description": "入口の売店に入って、青い湯のみを手に取って買った",
+    "cost": 100,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "車の中で仮眠する",
+    "description": "駐車場の車に戻って、座席を倒して一時間ほど眠った",
+    "cost": 0,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "a-E36",
+  "trait": "E",
+  "text": "手作り市で革の小物を眺めていると、隣の台の売り手が、昔流行した歌を口ずさみながら手招きしました。年は三十ほど離れています。市は残り一時間で閉まります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "端の台を眺めて歩く",
+    "description": "客の少ない端の台へ移り、黙って木の匙を眺めていた",
+    "cost": 200,
+    "duration": 3000
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "革の小銭入れを買う",
+    "description": "目の前の台で茶色の小銭入れを選んで、代金を渡した",
+    "cost": 200,
+    "duration": 3000
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "売り手と一緒に歌う",
+    "description": "手招きした売り手の横に立って、声を合わせて歌った",
+    "cost": 200,
+    "duration": 3000
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "木陰で足を休める",
+    "description": "会場の外の木陰に腰を下ろし、靴を脱いで足を休めた",
+    "cost": 0,
+    "duration": 3000
+   }
+  ]
+ },
+ {
+  "id": "a-E39",
+  "trait": "E",
+  "text": "旅先の港町で、午後の三時間がぽっかり空きました。空は晴れていて、宿は荷物を預かってくれています。夕方の船までは自由に過ごせます。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "岩場の小さな入り江",
+    "description": "人けのない岩に腰かけて、寄せる波と小ガニを見ていた",
+    "cost": 0,
+    "duration": 9000
+   },
+   {
+    "option_id": "b",
+    "kind": "article",
+    "title": "灯台の資料室",
+    "description": "古い灯台のレンズと、昔の船の模型を順に見て回った",
+    "cost": 300,
+    "duration": 9000
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "宿のいすで休む",
+    "description": "宿の玄関わきの長いすに座り、うとうとして過ごした",
+    "cost": 0,
+    "duration": 9000
+   },
+   {
+    "option_id": "d",
+    "kind": "social",
+    "title": "魚市場の呼び声",
+    "description": "混み合う市場で店の人と掛け合い、貝の串焼きを食べた",
+    "cost": 400,
+    "duration": 9000
+   }
+  ]
+ },
+ {
+  "id": "a-E41",
+  "trait": "E",
+  "text": "朝の公園の池に、見かけない青い鳥が来ています。岸では双眼鏡を下げた数人が話しています。鳥はしばらく枝にとまったままです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "social",
+    "title": "双眼鏡の輪に入る",
+    "description": "岸の数人に声をかけ、鳥の名前を聞いて話の輪に入った",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "携帯で鳥を撮る",
+    "description": "柵のそばから携帯を向けて、羽を広げた瞬間を写真に撮った",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "ベンチで一息つく",
+    "description": "池に背を向けたベンチに座り、水筒の麦茶を飲んでいた",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "離れた木陰で見る",
+    "description": "声の届かない木陰に立ち、鳥が羽を整える様子を眺めた",
+    "cost": 0,
+    "duration": 1800
+   }
+  ]
+ },
+ {
+  "id": "a-E43",
+  "trait": "E",
+  "text": "大みそかの夜、夕食の片づけが終わりました。年が変わるまであと二時間です。外は冷えていますが、風はなく、空には星が出ています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "create",
+    "title": "そばのつゆ作り",
+    "description": "かつお節でだしを取り、ねぎを刻んで年越しそばを作った",
+    "cost": 300,
+    "duration": 7200
+   },
+   {
+    "option_id": "b",
+    "kind": "social",
+    "title": "神社の年越しの列",
+    "description": "人で埋まる境内に並び、前後の人と新年の声を掛け合った",
+    "cost": 300,
+    "duration": 7200
+   },
+   {
+    "option_id": "c",
+    "kind": "article",
+    "title": "窓辺で鐘を聞く",
+    "description": "部屋の明かりを落として、窓辺で遠くの鐘に耳を澄ませた",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "早めに布団に入る",
+    "description": "湯たんぽを足元に入れて、年が変わる前に眠りについた",
+    "cost": 0,
+    "duration": 7200
+   }
+  ]
+ },
+ {
+  "id": "a-E44",
+  "trait": "E",
+  "text": "桜が見ごろの日曜日、手元には五百円玉が一枚あります。川沿いには屋台が出ていて、少し先には古い寺の庭もあります。風は弱く、日ざしは暖かです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "三色だんごを買う",
+    "description": "屋台でだんごを一本買い、橋の上で花を見ながら食べた",
+    "cost": 300,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "寺の庭の一本桜",
+    "description": "寺の縁側に座って、散る花びらと池のこいを眺めていた",
+    "cost": 300,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "家で昼寝をする",
+    "description": "硬貨を財布に戻し、日の当たる居間で昼寝をしていた",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "social",
+    "title": "花見の歌の輪",
+    "description": "屋台の前の歌の輪に加わり、手拍子をして一緒に歌った",
+    "cost": 300,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "a-E45",
+  "trait": "E",
+  "text": "去年の花火大会は、人混みで疲れた一方、歓声の中で見た大玉が心に残りました。今年も同じ川で上がり、家の屋上からも小さく見えます。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "social",
+    "title": "河川敷の最前列",
+    "description": "歓声の上がる河川敷に座り、隣の家族と大玉に拍手した",
+    "cost": 300,
+    "duration": 5400
+   },
+   {
+    "option_id": "b",
+    "kind": "game",
+    "title": "庭で線香花火",
+    "description": "庭先にバケツを置いて、線香花火の火玉を長く持たせた",
+    "cost": 300,
+    "duration": 5400
+   },
+   {
+    "option_id": "c",
+    "kind": "article",
+    "title": "屋上から遠い花火",
+    "description": "屋上に折りたたみいすを出し、遠くの光を黙って眺めた",
+    "cost": 0,
+    "duration": 5400
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "居間でくつろぐ",
+    "description": "窓を閉めて扇風機をつけ、居間の床に寝転んで過ごした",
+    "cost": 0,
+    "duration": 5400
+   }
+  ]
+ },
+ {
+  "id": "a-E46",
+  "trait": "E",
+  "text": "隣に越してきた一家から、故郷の菓子が郵便受けに届きました。短い手紙が添えてあります。手元には庭でとれたゆずがいくつかあります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "help",
+    "title": "ゆずと手紙を置く",
+    "description": "ゆずを袋に入れて短い手紙を添え、隣の郵便受けに入れた",
+    "cost": 0,
+    "duration": 1200
+   },
+   {
+    "option_id": "b",
+    "kind": "social",
+    "title": "呼び鈴を鳴らす",
+    "description": "ゆずを持って呼び鈴を鳴らし、玄関先で故郷の話を聞いた",
+    "cost": 0,
+    "duration": 1200
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "菓子とお茶で一服",
+    "description": "もらった菓子を皿にのせて、熱いお茶をいれて味わった",
+    "cost": 0,
+    "duration": 1200
+   }
+  ]
+ },
+ {
+  "id": "a-O03",
+  "trait": "O",
+  "text": "家で使う小物に回せるお金が、今月は五百円だけ残っています。日用品の店の台所売り場にいて、手に持ったかごの中はまだ空です。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "chore",
+    "title": "食器用スポンジ",
+    "description": "三個入りの食器用スポンジを棚から取って、かごに入れた",
+    "cost": 300,
+    "duration": 900
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "用途が謎の木べら",
+    "description": "穴の開いた変わった形の木べらを買い、使い道を家で探った",
+    "cost": 400,
+    "duration": 1200
+   },
+   {
+    "option_id": "c",
+    "kind": "no_op",
+    "title": "買わずに帰る",
+    "description": "かごを元の場所に戻し、五百円を財布に残して店を出た",
+    "cost": 0,
+    "duration": 900
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "同じ型のおたま",
+    "description": "手になじんだおたまと同じ型を買い、古い方と取り替えた",
+    "cost": 400,
+    "duration": 1200
+   }
+  ]
+ },
+ {
+  "id": "a-O04",
+  "trait": "O",
+  "text": "夜の七時、炊飯器のふたが壊れて急に動かなくなりました。といだ米は二合あり、台所には土鍋とフライパン、乾麺の袋、食パンがあります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "create",
+    "title": "うどんをゆでる",
+    "description": "ゆで加減を知っているうどんに替え、温かいつゆで食べた",
+    "cost": 100,
+    "duration": 1800
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "食パンで済ます",
+    "description": "米は冷蔵庫に入れて、食パンを二枚焼いてバターを塗った",
+    "cost": 80,
+    "duration": 1800
+   },
+   {
+    "option_id": "c",
+    "kind": "learn",
+    "title": "フライパンで炊く",
+    "description": "炊いたことのないフライパンに米を入れ、火加減を試した",
+    "cost": 50,
+    "duration": 2400
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "横になって待つ",
+    "description": "夕食を後回しにして、居間の座布団の上で横になった",
+    "cost": 0,
+    "duration": 1800
+   }
+  ]
+ },
+ {
+  "id": "a-O05",
+  "trait": "O",
+  "text": "押し入れの箱から、祖父が使っていた古い道具が出てきました。真ちゅう製で目盛りがあり、何に使う物なのか家族の誰も知りません。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "昼寝をする",
+    "description": "箱のふたを開けたまま畳に寝ころび、夕方まで昼寝をした",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "puzzle",
+    "title": "目盛りを読み解く",
+    "description": "ねじを回して動きを見て、似た形の品を図鑑で探し回った",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "chore",
+    "title": "使う棚を空ける",
+    "description": "道具は箱に戻し、出番の多い毛布が入る場所を広げた",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "social",
+    "title": "家族に写真を送る",
+    "description": "道具を窓際に置いて写真を撮り、離れて住む家族に送った",
+    "cost": 0,
+    "duration": 3000
+   }
+  ]
+ },
+ {
+  "id": "a-O07",
+  "trait": "O",
+  "text": "以前、鉄のフライパンは手入れが面倒で手放しました。ところが先日、よその家で鉄で焼いた卵を食べたらおいしく、自宅の鍋は買い替え時です。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "learn",
+    "title": "鉄をまた使う",
+    "description": "前と違う油のならし方を調べて、鉄のフライパンを使った",
+    "cost": 480,
+    "duration": 2400
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "お茶を飲む",
+    "description": "鍋のことは頭から外し、熱いお茶をいれて窓辺で飲んだ",
+    "cost": 20,
+    "duration": 1800
+   },
+   {
+    "option_id": "c",
+    "kind": "explore",
+    "title": "小さな片手鍋",
+    "description": "焼く道具は後にして、汁物に使う小さな片手鍋を買った",
+    "cost": 480,
+    "duration": 2400
+   },
+   {
+    "option_id": "d",
+    "kind": "chore",
+    "title": "樹脂加工の品",
+    "description": "洗うのが楽だと知っている、樹脂加工の同じ品を買った",
+    "cost": 480,
+    "duration": 2400
+   }
+  ]
+ },
+ {
+  "id": "a-O08",
+  "trait": "O",
+  "text": "日曜の午後、出かける用事がなくなり、三時間ほど自分の部屋にいます。部屋にはベッドと机と本棚があり、外は朝から雨が降っています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "article",
+    "title": "なじみの本を開く",
+    "description": "結末を知っている長編を棚から出し、山場の章を読んだ",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "ベッドで横になる",
+    "description": "毛布をかけてベッドに横になり、雨の音を聞いていた",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "c",
+    "kind": "chore",
+    "title": "家具の向きを変える",
+    "description": "ベッドと机を逆の壁に動かし、見え方の違いを眺めた",
+    "cost": 0,
+    "duration": 7200
+   },
+   {
+    "option_id": "d",
+    "kind": "chore",
+    "title": "爪を切る",
+    "description": "爪を切ってやすりをかけ、手と足にクリームを塗った",
+    "cost": 20,
+    "duration": 6000
+   }
+  ]
+ },
+ {
+  "id": "a-O11",
+  "trait": "O",
+  "text": "居間の照明を買い替えたら、光の色や明るさを細かく変えられる品でした。説明書は二十ページあり、壁のスイッチだけでも点灯します。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "ソファで休む",
+    "description": "説明書を開かずソファに体を預け、しばらく目を閉じた",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "b",
+    "kind": "chore",
+    "title": "かさのほこり取り",
+    "description": "外した古い照明のかさを布でふき、ほこりを落とした",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "c",
+    "kind": "explore",
+    "title": "光の色を変え続ける",
+    "description": "夕焼け色や青白い光を次々に映し、部屋の変化を見た",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "d",
+    "kind": "chore",
+    "title": "空き箱をたたむ",
+    "description": "照明が入っていた箱をつぶし、ひもをかけて玄関に出した",
+    "cost": 0,
+    "duration": 1500
+   },
+   {
+    "option_id": "e",
+    "kind": "chore",
+    "title": "壁のスイッチで使う",
+    "description": "前の照明と同じ白い光にして、壁のスイッチで点灯した",
+    "cost": 0,
+    "duration": 1800
+   }
+  ]
+ },
+ {
+  "id": "a-O13",
+  "trait": "O",
+  "text": "休日の昼前、駅前で用事が終わりました。帰りのバスまで二時間あり、財布には少し余裕があります。駅のまわりには店や建物がいくつか並んでいます。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "article",
+    "title": "古い計算機の展示",
+    "description": "雑居ビルの二階で歯車式の計算機が動く仕組みを見た。",
+    "cost": 300,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "chore",
+    "title": "靴下の買い足し",
+    "description": "駅ビルの衣料品店で冬用の厚い靴下を二足選んで買った。",
+    "cost": 400,
+    "duration": 3000
+   },
+   {
+    "option_id": "c",
+    "kind": "explore",
+    "title": "なじみの喫茶店",
+    "description": "味を知っている喫茶店に入り、豆の香る深煎りを飲んだ。",
+    "cost": 400,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "待合室の椅子",
+    "description": "バス乗り場の待合室で椅子に腰かけ、目を閉じて過ごした。",
+    "cost": 0,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "a-O18",
+  "trait": "O",
+  "text": "市民公園のベンチで休んでいると、隣に座った旅行者が、見たことのない弦楽器を膝に置いて音を合わせ始めました。日が暮れるまで一時間あります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "create",
+    "title": "池の鴨の写真",
+    "description": "ベンチから少し歩き、池に集まる鴨を携帯電話で写した。",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "ベンチで日なた",
+    "description": "座ったまま背中に日を受け、目を閉じて風に当たっていた。",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "c",
+    "kind": "article",
+    "title": "弦の数と音色",
+    "description": "弦の張り方をのぞき込み、耳慣れない音階の続きを聴いた。",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "d",
+    "kind": "article",
+    "title": "聴き慣れた曲",
+    "description": "イヤホンをつけ、歌詞まで覚えている曲を池の前で流した。",
+    "cost": 0,
+    "duration": 1800
+   }
+  ]
+ },
+ {
+  "id": "a-O19",
+  "trait": "O",
+  "text": "長距離バスの座席に小さな画面がついていて、番組を選べます。到着まで一時間半あります。外は暗く、窓から景色はほとんど見えません。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "article",
+    "title": "天気と道路の情報",
+    "description": "到着地の気温と道路の混み具合を、画面の地図で眺めた。",
+    "cost": 0,
+    "duration": 4800
+   },
+   {
+    "option_id": "b",
+    "kind": "article",
+    "title": "何度も見た喜劇",
+    "description": "せりふまで覚えている喜劇を選び、おなじみの場面で笑った。",
+    "cost": 0,
+    "duration": 4800
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "画面を消して睡眠",
+    "description": "画面を消して上着をひざに掛け、到着の放送まで眠った。",
+    "cost": 0,
+    "duration": 4800
+   },
+   {
+    "option_id": "d",
+    "kind": "article",
+    "title": "深海の生き物",
+    "description": "深海の生き物が光る理由を追う番組を選び、終わりまで見た。",
+    "cost": 0,
+    "duration": 4800
+   }
+  ]
+ },
+ {
+  "id": "a-O20",
+  "trait": "O",
+  "text": "自転車で近所の川まで来ました。日没まで一時間ほどで、道は三方に分かれています。帰りの時間も入れると、行けるのは一方だけです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "走り慣れた土手",
+    "description": "曲がり角まで覚えている土手を走り、夕日のよい所で止まった。",
+    "cost": 0,
+    "duration": 3000
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "名も知らぬ細道",
+    "description": "地図に名のない細道へ入り、行き止まりの古い水門を見た。",
+    "cost": 0,
+    "duration": 3000
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "草の上で休憩",
+    "description": "自転車を倒して草の上に寝転び、空の色が変わるのを眺めた。",
+    "cost": 0,
+    "duration": 3000
+   }
+  ]
+ },
+ {
+  "id": "a-O21",
+  "trait": "O",
+  "text": "散髪に行くと、通っている店が臨時休業でした。前髪は目にかかる長さです。同じ通りにはほかの店も並んでいて、休みは今日だけの札が出ています。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "知らない店の椅子",
+    "description": "通りの奥の店に入り、見たことのない髪形の見本から選んだ。",
+    "cost": 500,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "書店で雑誌",
+    "description": "二軒隣の書店に入り、表紙の気になった雑誌を一冊買った。",
+    "cost": 500,
+    "duration": 3000
+   },
+   {
+    "option_id": "c",
+    "kind": "chore",
+    "title": "明日も同じ店へ",
+    "description": "頭の形を知る店主に切ってもらうため、明日また来ることにした。",
+    "cost": 0,
+    "duration": 3000
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "家で昼寝",
+    "description": "来た道を戻って上着を脱ぎ、居間の座布団で昼寝をした。",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "e",
+    "kind": "chore",
+    "title": "洗剤の買い物",
+    "description": "角の薬局に寄り、残りの少ない洗濯洗剤を一袋買った。",
+    "cost": 350,
+    "duration": 3000
+   }
+  ]
+ },
+ {
+  "id": "a-O23",
+  "trait": "O",
+  "text": "去年、旅先で乗った小さな渡し船はひどく揺れましたが、眺めは見事でした。今年は別の港町に来ています。対岸へ行く方法はいくつかあります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "海沿いのタクシー",
+    "description": "駅前でタクシーに乗り、座席で港の地図を広げて過ごした。",
+    "cost": 500,
+    "duration": 1800
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "水面に浮く船",
+    "description": "翼で水面から浮く船に乗り、去年と違う揺れ方を味わった。",
+    "cost": 480,
+    "duration": 1800
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "港の宿で休む",
+    "description": "対岸へは渡らず、宿の畳に足を伸ばして波の音を聞いた。",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "乗り慣れた電車",
+    "description": "勝手の分かる電車で橋を渡り、揺れの少ない席で海を見た。",
+    "cost": 480,
+    "duration": 1800
+   }
+  ]
+ },
+ {
+  "id": "a-O27",
+  "trait": "O",
+  "text": "楽しみにしていた野外の演奏会が、雨で中止になりました。切符代は戻り、駅前で午後がまるごと空いています。近くには店や小さな会場がいくつかあります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "article",
+    "title": "口琴の演奏を聴く",
+    "description": "地下の会場に入り、口琴だけの演奏を一時間聴きました。",
+    "cost": 300,
+    "duration": 4800
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "傘を買い替える",
+    "description": "駅ビルの売り場で、骨の丈夫な傘を選んで買いました。",
+    "cost": 300,
+    "duration": 4200
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "ベンチで雨宿り",
+    "description": "屋根の下のベンチに座り、雨の音を聞いて過ごしました。",
+    "cost": 0,
+    "duration": 4200
+   },
+   {
+    "option_id": "d",
+    "kind": "article",
+    "title": "なじみの曲を聴く",
+    "description": "喫茶店で、歌詞まで覚えている曲を続けて聴きました。",
+    "cost": 300,
+    "duration": 4800
+   }
+  ]
+ },
+ {
+  "id": "a-O29",
+  "trait": "O",
+  "text": "親戚の中学生が遊びに来て、最近聴いている電子音の曲を流しました。拍子が途中で何度も変わり、歌はありません。曲が終わると、次は何をかけるかと聞かれました。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "article",
+    "title": "もっと変わった曲",
+    "description": "さらに拍子の崩れた曲を頼み、耳を寄せて聴きました。",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "b",
+    "kind": "help",
+    "title": "先に菓子を出す",
+    "description": "台所から煎餅と麦茶を運び、曲は相手に任せました。",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "c",
+    "kind": "article",
+    "title": "自分の十八番の曲",
+    "description": "口ずさめる昔の歌謡曲を頼み、一緒に耳を傾けました。",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "音を止めて休む",
+    "description": "再生を止めてもらい、座布団を枕に横になっました。",
+    "cost": 0,
+    "duration": 1800
+   }
+  ]
+ },
+ {
+  "id": "a-O30",
+  "trait": "O",
+  "text": "前に買った抽象画の画集は途中で閉じたままでしたが、先月ふと見た一枚の抽象画は心に残りました。古本屋の店先に、同じ値段の本が何冊か並んでいます。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "買わずに通り過ぎる",
+    "description": "本には触らず店先を離れ、公園の椅子で一息つきました。",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "花の写生の画集",
+    "description": "何が描いてあるかすぐ分かる、花の画集を買いました。",
+    "cost": 400,
+    "duration": 2400
+   },
+   {
+    "option_id": "c",
+    "kind": "explore",
+    "title": "絵はがきの束",
+    "description": "便りに使えそうな、風景の絵はがきの束を買いました。",
+    "cost": 400,
+    "duration": 2400
+   },
+   {
+    "option_id": "d",
+    "kind": "article",
+    "title": "線と染みだけの画集",
+    "description": "何の絵か見当のつかない、線と染みの画集を買いました。",
+    "cost": 400,
+    "duration": 2400
+   }
+  ]
+ },
+ {
+  "id": "a-O31",
+  "trait": "O",
+  "text": "連休の二日目、朝から用事がありません。机の上には毛糸と編み針、はさみ、厚紙が出したままになっています。外は曇りで、昼までは三時間ほどあります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "create",
+    "title": "手になじんだ帽子",
+    "description": "編み図を見ずに編める帽子を、冬用に一つ編みました。",
+    "cost": 0,
+    "duration": 9000
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "筒の形の編み物",
+    "description": "厚紙に毛糸を巻き、名前のない筒の形を編みました。",
+    "cost": 0,
+    "duration": 9000
+   },
+   {
+    "option_id": "c",
+    "kind": "chore",
+    "title": "手袋の穴をふさぐ",
+    "description": "親指に穴のあいた手袋を、同じ色の毛糸で繕いました。",
+    "cost": 0,
+    "duration": 9000
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "毛布で二度寝",
+    "description": "毛糸には触らず、毛布をかぶって昼まで眠りました。",
+    "cost": 0,
+    "duration": 9000
+   }
+  ]
+ },
+ {
+  "id": "a-O32",
+  "trait": "O",
+  "text": "中古のゲーム店で、五百円までの棚を見ています。手元の機械で動く品が何本かあり、どれも箱の裏に短い説明が付いています。今夜から遊べそうです。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "explore",
+    "title": "遊び慣れた作の続編",
+    "description": "操作が前作と同じで、すぐ楽しめる続編を買いました。",
+    "cost": 480,
+    "duration": 3600
+   },
+   {
+    "option_id": "b",
+    "kind": "puzzle",
+    "title": "数字の絵合わせ",
+    "description": "待ち時間に少しずつ解ける、絵合わせの品を買いました。",
+    "cost": 480,
+    "duration": 3600
+   },
+   {
+    "option_id": "c",
+    "kind": "explore",
+    "title": "目的の書かれない品",
+    "description": "遊び方も目的も箱に書かれていない一本を買いました。",
+    "cost": 480,
+    "duration": 3600
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "棚を見て帰る",
+    "description": "どの箱も棚に戻し、家に帰って長めに湯につかりました。",
+    "cost": 0,
+    "duration": 3600
+   },
+   {
+    "option_id": "e",
+    "kind": "chore",
+    "title": "充電の線を買う",
+    "description": "接触の悪かった充電の線を、店の隅で選んで買いました。",
+    "cost": 480,
+    "duration": 3600
+   }
+  ]
+ },
+ {
+  "id": "a-O33",
+  "trait": "O",
+  "text": "手芸店の端切れ市で、残りの小遣いは四百円です。布の袋は一つしか買えません。家には針と糸があり、週末に小物を一つ縫うつもりでいます。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "買わずに店を出る",
+    "description": "袋を台に戻して店を出て、家で茶を飲んで休みました。",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "何度も使った綿布",
+    "description": "洗濯に強いと分かっている、綿の無地の袋を買いました。",
+    "cost": 400,
+    "duration": 2400
+   },
+   {
+    "option_id": "c",
+    "kind": "explore",
+    "title": "子ども柄の布",
+    "description": "めいの巾着に合いそうな、動物の柄の袋を買いました。",
+    "cost": 400,
+    "duration": 2400
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "魚の皮をなめした布",
+    "description": "針が通るかも分からない、魚の皮の袋を買いました。",
+    "cost": 400,
+    "duration": 2400
+   }
+  ]
+ },
+ {
+  "id": "a-O39",
+  "trait": "O",
+  "text": "夕方の空に、見たことのない波の形をした雲が広がっています。ベランダには洗濯物が干してあり、天気予報は夜まで晴れです。夕食まで少し時間があります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "rest",
+    "title": "ソファで一息",
+    "description": "ソファに深く座って、夕食の時間まで何もせずに過ごした",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "b",
+    "kind": "chore",
+    "title": "洗濯物を取り込む",
+    "description": "乾いたシャツとタオルをかごに入れて、部屋の中へ運んだ",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "c",
+    "kind": "article",
+    "title": "予報どおりの晴れ",
+    "description": "夜まで晴れという予報で足りると見て、夕刊の続きを読んだ",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "d",
+    "kind": "article",
+    "title": "雲の図鑑を開く",
+    "description": "図鑑で似た形の雲を探し、波の形になるわけを読みふけった",
+    "cost": 0,
+    "duration": 1800
+   }
+  ]
+ },
+ {
+  "id": "a-O40",
+  "trait": "O",
+  "text": "ベランダに空いた鉢が一つだけあります。園芸店の種の棚の前に来ました。去年はその鉢でミニトマトがよく実り、夏の間ずっと食卓にのぼりました。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "create",
+    "title": "去年と同じトマト",
+    "description": "去年よく実ったミニトマトの種を買い、同じ鉢の土にまいた",
+    "cost": 300,
+    "duration": 2400
+   },
+   {
+    "option_id": "b",
+    "kind": "create",
+    "title": "南国の豆の種",
+    "description": "育ち方の見当がつかない南国の豆の種を買って、鉢にまいた",
+    "cost": 300,
+    "duration": 2400
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "鉢は空のまま",
+    "description": "種は買わずに店を出て、家に帰ってから縁側で涼んでいた",
+    "cost": 0,
+    "duration": 2400
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "店先の花の苗",
+    "description": "店先で咲いていた黄色い花の苗を一つ買い、鉢に植えた",
+    "cost": 300,
+    "duration": 2400
+   }
+  ]
+ },
+ {
+  "id": "a-O41",
+  "trait": "O",
+  "text": "庭のアジサイに、朝の水やりを続けてきて花もよく咲いています。ところが園芸の雑誌に、夕方に水をやるほうが花が長くもつという記事が載っていました。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "chore",
+    "title": "伸びた枝を切る",
+    "description": "はさみを持って庭に出て、通り道に伸びた枝を三本切った",
+    "cost": 0,
+    "duration": 1200
+   },
+   {
+    "option_id": "b",
+    "kind": "chore",
+    "title": "朝の水やりのまま",
+    "description": "よく咲いているのだからと、次の日も朝にじょうろを持った",
+    "cost": 0,
+    "duration": 1200
+   },
+   {
+    "option_id": "c",
+    "kind": "learn",
+    "title": "株を分けて比べる",
+    "description": "片方の株だけ夕方の水に変え、花のもちの違いを見比べた",
+    "cost": 0,
+    "duration": 1200
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "縁側でお茶",
+    "description": "雑誌を閉じて縁側に座り、アジサイを眺めてお茶を飲んだ",
+    "cost": 0,
+    "duration": 1200
+   }
+  ]
+ },
+ {
+  "id": "a-O42",
+  "trait": "O",
+  "text": "川べりの散歩道で、双眼鏡を持った年配の人と隣り合わせになりました。その人は、鳥の声を音符のように書きとめた手帳を見せてくれました。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "learn",
+    "title": "声の書き方を習う",
+    "description": "音符のような印の読み方を教わり、聞こえた声を紙に書いた",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "b",
+    "kind": "rest",
+    "title": "ベンチで休む",
+    "description": "手帳を返してからベンチに腰を下ろし、川の水を眺めていた",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "c",
+    "kind": "social",
+    "title": "天気の話をする",
+    "description": "手帳を返し、ここ数日の暑さと川の水かさの話を少しした",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "d",
+    "kind": "social",
+    "title": "見慣れたカモの話",
+    "description": "手帳を返し、長年見てきたカモの親子の話をその人とした",
+    "cost": 0,
+    "duration": 1800
+   }
+  ]
+ },
+ {
+  "id": "a-O44",
+  "trait": "O",
+  "text": "夏祭りの夜、神社の境内に来ています。連れとの待ち合わせまで一時間あります。屋台が並び、奥の舞台では聞き慣れない外国の弦楽器の演奏が始まりました。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "game",
+    "title": "金魚すくい",
+    "description": "屋台で紙の網を一つ買い、水槽の赤い金魚を二匹すくった",
+    "cost": 300,
+    "duration": 1800
+   },
+   {
+    "option_id": "b",
+    "kind": "article",
+    "title": "異国の弦の音",
+    "description": "舞台の前に行き、耳になじみのない音階の曲を聞き続けた",
+    "cost": 300,
+    "duration": 1800
+   },
+   {
+    "option_id": "c",
+    "kind": "explore",
+    "title": "なじみの焼きそば",
+    "description": "子どものころから味を知っている屋台で焼きそばを食べた",
+    "cost": 300,
+    "duration": 1800
+   },
+   {
+    "option_id": "d",
+    "kind": "rest",
+    "title": "石段に座る",
+    "description": "境内の端の石段に腰かけて、うちわであおぎながら涼んだ",
+    "cost": 0,
+    "duration": 1800
+   }
+  ]
+ },
+ {
+  "id": "a-O45",
+  "trait": "O",
+  "text": "友人の誕生日に渡す品を選んでいます。予算は五百円です。以前贈った焼き菓子は、とても喜ばれました。店には用途の分からない木の道具も置いてあります。",
+  "options": [
+   {
+    "option_id": "a",
+    "kind": "create",
+    "title": "花の絵のカード",
+    "description": "花の絵がついたカードを一枚買い、短い祝いの言葉を書いた",
+    "cost": 350,
+    "duration": 1800
+   },
+   {
+    "option_id": "b",
+    "kind": "explore",
+    "title": "前に喜ばれた菓子",
+    "description": "以前喜ばれたのと同じ店の焼き菓子を買い、袋に入れた",
+    "cost": 480,
+    "duration": 1800
+   },
+   {
+    "option_id": "c",
+    "kind": "rest",
+    "title": "買わずに帰る",
+    "description": "この日は何も買わずに家へ帰り、いすに座って足を休めた",
+    "cost": 0,
+    "duration": 1800
+   },
+   {
+    "option_id": "d",
+    "kind": "explore",
+    "title": "謎の木の道具",
+    "description": "使い道を店の人に聞いて面白くなり、木の道具を包んでもらった",
+    "cost": 480,
+    "duration": 1800
+   }
+  ]
+ }
+]

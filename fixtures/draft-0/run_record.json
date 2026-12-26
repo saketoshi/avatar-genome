@@ -1,0 +1,17 @@
+{
+  "type": "run_record",
+  "run_id": "run-1",
+  "individual_id": "ind-001-a",
+  "request_id": "req-7",
+  "proposal_id": "pr-55",
+  "arm": "G1",
+  "model": "mock",
+  "model_revision": null,
+  "temperature": null,
+  "seed": "00000000000000000000000000000007",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "latency_ms": 0,
+  "prompt_hash": "sha256:example",
+  "error": null
+}

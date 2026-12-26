@@ -1,0 +1,9 @@
+{
+  "type": "acquired",
+  "individual_id": "ind-001-a",
+  "genome_id": "gen-synthetic-001",
+  "genome_version": "1",
+  "revision_no": 0,
+  "trait_offsets": {},
+  "beliefs": []
+}
