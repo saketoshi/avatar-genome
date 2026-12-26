@@ -36,7 +36,7 @@ The machine-readable form is [genome-contract.draft-0.schema.json](../../schemas
 
 ## Rules to keep
 
-1. **Do not erase the source.** Traits, memories and beliefs have a `provenance`. It is one of `observed` (an observed fact), `self_report` (stated by the person), `setting` (a setting decided by the author), `inferred` (an estimate), `assumed` (filled in provisionally), `simulated` (experience within a simulation), `unknown`.
+1. **Do not erase the source.** Traits, memories and beliefs have a `provenance`. It is one of `observed` (an observed fact), `stated` (a participant said it; `provenance.speaker` names who), `self_report` (someone describing their own personality, as in a questionnaire), `setting` (a setting decided by the author), `inferred` (an estimate), `assumed` (filled in provisionally), `simulated` (experience within a simulation), `unknown`.
 2. **Unknown stays unknown.** personality-insight's `evidence_level: "low"` is not used as a strong initial trait value either. A trait whose `level` is `unknown` is not filled with an average. If computing an action needs a value, keep the value used in `proposal.assumptions`.
 3. **Personality does not include permission.** A `proposal` is only a proposal; whether it can be carried out is decided by Runtime's external policy. Putting credentials or statements of permission into `genome`, `acquired` or `memory` has no effect.
 4. **In a free choice, doing nothing is always among the candidates.** A `proposal` with `free_choice: true` has at least one `kind: "no_op"` or `"rest"`. A proposal within an activity, such as a move in a puzzle, is `false`. A broken reply or no response is not counted as "doing nothing" and is kept in `run_record.error`.
@@ -64,7 +64,7 @@ step(individual, input, seed, now) -> { individual, effects[] }
 - `seed` is a string. Runtime's random seed is 128 bits (32 hexadecimal digits), which a JSON number cannot carry exactly. `run_record.seed` keeps the string passed to `step` as it is.
 - `model_request` always carries the `source_event_ids` and `source_memory_ids` it was based on, so that the influence of low-trust input is inherited by the answer and the memory.
 - An utterance to the user or another party has the candidate `kind` `utterance`, with the content in `args.text`.
-- Decisions are tied to `effect_id`. A decision on a proposal also writes `proposal_id` alongside. `outcome.effect_id` is filled in by Runtime and is mandatory for `denied`. A rejection comes back as `denied` in an `outcome` or as a `model_result` event.
+- Decisions are tied to `effect_id`. A decision on a proposal also writes `proposal_id` alongside. `outcome.effect_id` is filled in by Runtime and is mandatory for `denied` and `unknown`. A rejection comes back as `denied` in an `outcome` or as a `model_result` event.
 - `proposal` contains no claims about permission or budget.
 
 The following table arranges what happens inside `step` by purpose. Operations whose "LLM" is "Uses it" are split into two calls: one that issues a `model_request` and one that receives the reply.
@@ -96,7 +96,23 @@ The control groups (T1, S1, G2S, G2N) are defined in [EXPERIMENT_PROTOCOL.md](EX
 
 The order of `event.options` is exactly the order shown to the individual. The version of the wording is kept in `options_version`. The effects of order and wording are analyzed by looking up the `event` from `proposal.trigger_event_id`.
 
-In `outcome.status`, `left` means leaving partway of its own will, and `cancelled` means being stopped from outside.
+In `outcome.status`, `left` means leaving partway of its own will, and `cancelled` means being stopped from outside. `unknown` means it was sent and the result is not known. Memory then keeps "tried, result unknown", and learning counts it as neither success nor failure. A second `outcome` with the same `effect_id` may replace `unknown`, and nothing else.
+
+## What was said and what was heard
+
+- "The user told me" is `kind: "stated"` with the user's participant id in `speaker`. It records who claimed something, not that it is true. Runtime fills in `speaker` from the event's issuer, never from the wording. The avatar's own utterances are `stated` with its own id.
+- When the avatar's voice is stopped, Runtime sends an `event` with `event_type: "utterance.ended"`. Its `payload` holds the `effect_id` of the utterance, `played_chars`, `total_chars`, `exact` (false when the range is an estimate) and `reason`. Memory keeps only the played part as said. The rest was planned, not told.
+
+## Forgetting
+
+Agreed with the owner of Runtime, whose ADR on forgetting is the full version.
+
+1. A `forget_request` covers the target events and memories, the request itself, the reply to it, and everything derived from them: memories, beliefs, `revision`s, summaries and notes. An item without source ids counts as derived if it is later than the target.
+2. Everything that may be affected leaves recall and model input first. It returns only after it has been rebuilt or checked.
+3. Runtime rebuilds by running `step` again from a snapshot before the target, without the forgotten inputs. Genome needs no special operation, but `step` must accept a sequence with gaps.
+4. A recorded model reply is replayed only if none of its `source_event_ids` and `source_memory_ids` is forgotten or derived from something forgotten. Otherwise, or when its sources are not known, it is dropped as well. Reusing it would bring the erased content back in other words.
+5. Fields marked `x-text` in the schema can hold wording. Runtime stores them apart from the rest.
+6. Do not tell the user that something is completely forgotten. What remains of the conversation may still allow a guess.
 
 ## Points to confirm with each owner
 
@@ -108,12 +124,12 @@ In `outcome.status`, `left` means leaving partway of its own will, and `cancelle
 
 ## Taking in from personality-insight
 
-We follow `docs/contract.md` in [PR 4](https://github.com/saketoshi/personality-insight/pull/4) (unmerged as of 2026-12-26). Only `facets[].id`, `tendency` (`level` here) and `evidence_level` are copied; personal text is not. The provenance is `inferred` for `self`, and for `fictional` it is `setting` or `assumed` depending on the `origin` of the evidence.
+We follow `docs/contract.md` in [PR 4](https://github.com/saketoshi/personality-insight/pull/4) (merged on 2026-12-26). Only `facets[].id`, `tendency` (`level` here) and `evidence_level` are copied; personal text is not. The provenance is `inferred` for `self`, and for `fictional` it is `setting` or `assumed` depending on the `origin` of the evidence.
 
 ## Undecided
 
 - The internal value of traits. For now, only the same 5-level ordinal scale as the personality skill. A number would look as if it had precision that was not measured.
 - The kinds in `state.needs`. We provisionally placed the 3 of self-determination theory plus rest and novelty. Experiments decide which are needed.
-- Handling requests for deletion. The proposal is to pass the target `event_ids` and `memory_ids` with `event_type: "forget_request"` and erase the content of those memories. How far to roll back beliefs and `revision`s based on those memories is not decided. Until it is, Runtime uses only deletion of the individual's whole run.
+- How a request in everyday words ("forget what I said about work") is matched to `event_ids`. The user should see the list before it is erased.
 - Forgetting of memory: erase it, or only make it harder to recall? draft-0 does not erase it and changes only the recall ranking.
 - Taking out a `relationship` that contains information about others. We provisionally adopt the proposal from the owner of Protocol. It is included when saving and restoring for the same owner. When passing to another person, `relationship`, `hypotheses`, `shared_event_ids` and episodic memory are removed by default. To continue the relationship at the destination, tie it anew with the other party's consent. The final decision comes after the owner confirms.

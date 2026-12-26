@@ -44,13 +44,15 @@
         "kind": {
           "enum": [
             "observed",
+            "stated",
             "self_report",
             "setting",
             "inferred",
             "assumed",
             "simulated",
             "unknown"
-          ]
+          ],
+          "description": "stated = a participant said it, named in speaker; self_report = someone describing their own personality"
         },
         "source_ids": {
           "type": "array",
@@ -63,13 +65,39 @@
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "x-text": true
+        },
+        "speaker": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Participant id of whoever said it. Says who claimed it, not that it is true"
         }
       },
       "required": [
         "kind"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "stated"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "speaker": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "speaker"
+        ]
+      }
     },
     "trait": {
       "type": "object",
@@ -204,7 +232,8 @@
           ]
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "x-text": true
         },
         "traits": {
           "type": "array",
@@ -251,7 +280,8 @@
           "minLength": 1
         },
         "text": {
-          "type": "string"
+          "type": "string",
+          "x-text": true
         },
         "kind": {
           "enum": [
@@ -432,7 +462,8 @@
                 "minLength": 1
               },
               "text": {
-                "type": "string"
+                "type": "string",
+                "x-text": true
               },
               "due": {
                 "type": [
@@ -536,7 +567,8 @@
           ]
         },
         "text": {
-          "type": "string"
+          "type": "string",
+          "x-text": true
         },
         "sim_time": {
           "type": "integer",
@@ -589,7 +621,8 @@
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "x-text": true
         }
       },
       "required": [
@@ -640,7 +673,8 @@
           }
         },
         "payload": {
-          "type": "object"
+          "type": "object",
+          "x-text": true
         },
         "options": {
           "type": "array",
@@ -680,7 +714,8 @@
           "type": "string"
         },
         "title": {
-          "type": "string"
+          "type": "string",
+          "x-text": true
         },
         "cost": {
           "type": "integer",
@@ -692,7 +727,8 @@
           "description": "Seconds, the same unit as sim_time"
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "x-text": true
         }
       },
       "required": [
@@ -753,7 +789,8 @@
                 "type": "string"
               },
               "args": {
-                "type": "object"
+                "type": "object",
+                "x-text": true
               },
               "score": {
                 "type": [
@@ -762,7 +799,8 @@
                 ]
               },
               "reason": {
-                "type": "string"
+                "type": "string",
+                "x-text": true
               }
             },
             "required": [
@@ -788,13 +826,15 @@
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "x-text": true
         },
         "self_report": {
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "x-text": true
         }
       },
       "required": [
@@ -1131,12 +1171,14 @@
             "left",
             "failed",
             "denied",
-            "cancelled"
+            "cancelled",
+            "unknown"
           ],
-          "description": "left = the individual chose to stop; cancelled = stopped from outside"
+          "description": "left = the individual chose to stop; cancelled = stopped from outside; unknown = sent, result not known. A later outcome with the same effect_id may replace unknown only"
         },
         "facts": {
-          "type": "object"
+          "type": "object",
+          "x-text": true
         },
         "cost_spent": {
           "type": "integer",
@@ -1159,7 +1201,10 @@
       "if": {
         "properties": {
           "status": {
-            "const": "denied"
+            "enum": [
+              "denied",
+              "unknown"
+            ]
           }
         }
       },
@@ -1229,7 +1274,8 @@
               "before": {},
               "after": {},
               "reason": {
-                "type": "string"
+                "type": "string",
+                "x-text": true
               }
             },
             "required": [
@@ -1255,7 +1301,8 @@
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "x-text": true
         }
       },
       "required": [
@@ -1271,5 +1318,6 @@
       ],
       "additionalProperties": false
     }
-  }
+  },
+  "$comment": "x-text marks fields that can hold wording. Runtime stores them apart from the rest, so they can be erased."
 }
