@@ -15,6 +15,10 @@ Research into human-inspired personality, cognition, motivation, memory and evol
 - [Preparation for the pilot experiment](experiments/pilot/README.md) (not run with a real model)
 - [Fictional data for the main experiment](experiments/main/README.md)
 
+## Research toward Avatar Chat
+
+- [Fitting a person and their memories into 4,000 to 8,000 tokens](docs/research/COMPACT_MEMORY.md): design, data and first results
+
 ## Development approach
 
 P0: top priority. First carry out the academic survey R0 and settle the design of the comparison experiment.
@@ -27,7 +31,7 @@ Implementers follow the plan: survey existing research and open-source software,
 
 ## Language of the experiment material
 
-The personas, scenes, events, rater notes and prompts under `experiments/`, `fixtures/` and `src/genome_lab/arms.py` are in Japanese on purpose. They are the stimuli of the experiment, and the leak, length and agreement figures reported here were measured on that exact wording. Translating them would make a different experiment.
+The personas, scenes, events, rater notes and prompts under `experiments/`, `fixtures/`, `src/genome_lab/arms.py` and `src/genome_lab/compact.py` are in Japanese on purpose. They are the stimuli of the experiment, and the leak, length and agreement figures reported here were measured on that exact wording. Translating them would make a different experiment.
 
 This project is part of the Agent-native Business research portfolio. Human-inspired behavior does not establish consciousness, legal personhood, or independent authorization.
 
