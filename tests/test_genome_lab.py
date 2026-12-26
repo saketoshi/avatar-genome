@@ -5,6 +5,7 @@ from collections import Counter
 import pytest
 
 from genome_lab import analyze, arms, transition
+from genome_lab.data import load
 from genome_lab.history import histories
 from genome_lab.mock import Mock
 from genome_lab.run import MATCHED, BudgetReached, Journal, parse_choice, prompts_for, run, shuffled
@@ -54,6 +55,23 @@ def test_pilot_data(pilot):
         assert 3 <= len(kinds) <= 5 and set(kinds) <= set(transition.KINDS) and {"rest", "no_op"} & set(kinds)
     for s in pilot["scenes"]:
         assert not {"key", "high", "low"} & s.keys()
+
+
+def test_load_refuses_data_the_harness_would_misread(pilot, tmp_path):
+    def write(change):
+        data = json.loads(json.dumps(pilot))
+        change(data)
+        for name, value in data.items():
+            (tmp_path / f"{name}.json").write_text(json.dumps(value), "utf-8")
+    write(lambda d: None)
+    load(tmp_path)
+    for change, message in ((lambda d: d["scenes"][0]["options"][0].update(kind="gadget"), "unknown kind"),
+                            (lambda d: d["scenes"][0].update(options=[o for o in d["scenes"][0]["options"] if o["kind"] not in ("rest", "no_op")]), "no rest"),
+                            (lambda d: d["keys"].update({"p-O1": "z"}), "names no option"),
+                            (lambda d: d["personas"].pop(), "one high and one low")):
+        write(change)
+        with pytest.raises(ValueError, match=message):
+            load(tmp_path)
 
 
 def test_histories_share_no_sentence(pilot):

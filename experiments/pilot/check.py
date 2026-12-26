@@ -1,6 +1,6 @@
 """Everything about the pilot that can be checked without an API: leaks, prompt length, and known-answer runs.
 
-Run: python experiments/pilot/check.py
+Run: python experiments/pilot/check.py [data directory]
 The mock results show that the program works. They say nothing about how a real model behaves.
 """
 import json
@@ -15,6 +15,7 @@ sys.path.insert(0, str(HERE.parent.parent / "src"))
 
 from genome_lab.analyze import report  # noqa: E402
 from genome_lab.arms import trait_text  # noqa: E402
+from genome_lab.data import load  # noqa: E402
 from genome_lab.leak import leak  # noqa: E402
 from genome_lab.mock import Mock  # noqa: E402
 from genome_lab.run import Journal, run  # noqa: E402
@@ -28,8 +29,8 @@ CASES = {
 }
 
 
-def main():
-    scenes, texts, personas, keys = (json.loads((HERE / f"{n}.json").read_text("utf-8")) for n in ("scenes", "events", "personas", "keys"))
+def main(data=HERE):
+    scenes, texts, personas, keys = load(data)
     used = [s for s in scenes if s["id"] in keys]
     print(f"場面: {len(scenes)}個のうち、判定役2者の鍵が一致した{len(used)}個を使う")
 
@@ -63,4 +64,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(*map(Path, sys.argv[1:2]))
