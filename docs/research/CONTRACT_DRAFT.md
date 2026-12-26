@@ -103,7 +103,7 @@ step(individual, input, seed, now) -> { individual, effects[] }
 - Runtime: 2回分の要望を反映済み（[avatar-runtime PR 1](https://github.com/saketoshi/avatar-runtime/pull/1)）。
 - World: 要望の4点を反映済み（[avatar-world PR 1](https://github.com/saketoshi/avatar-world/pull/1)）。`event_type`の語彙はWorldが決める。実験では`appraisal_hints`を渡さない。
 - Protocol: 回答あり。受領証に相手と世界内の時刻を足す（[avatar-protocol PR 1](https://github.com/saketoshi/avatar-protocol/pull/1)）。
-- Market: 回答あり。`cost`は架空のポイント、`duration`は、模擬の歩数でなく`sim_time`と同じ秒にそろえる案にした（[avatar-market PR 1](https://github.com/saketoshi/avatar-market/pull/1)）。
+- Market: 回答あり。`cost`は架空のポイント、`duration`は`sim_time`と同じ秒。`kind`はWorldの種類をそのまま使う（[avatar-market PR 1](https://github.com/saketoshi/avatar-market/pull/1)）。
 - Forge: 表示に使うのは`state.affect`と`traits`だけで足りるか。
 
 ## personality-insightからの取り込み
