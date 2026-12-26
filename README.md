@@ -31,7 +31,7 @@ Implementers follow the plan: survey existing research and open-source software,
 
 ## Language of the experiment material
 
-The personas, scenes, events, rater notes and prompts under `experiments/`, `fixtures/` `src/genome_lab/arms.py` and `src/genome_lab/compact.py` are in Japanese on purpose. They are the stimuli of the experiment, and the leak, length and agreement figures reported here were measured on that exact wording. Translating them would make a different experiment.
+The personas, scenes, events, rater notes and prompts under `experiments/`, `fixtures/`, `src/genome_lab/arms.py` and `src/genome_lab/compact.py` are in Japanese on purpose. They are the stimuli of the experiment, and the leak, length and agreement figures reported here were measured on that exact wording. Translating them would make a different experiment.
 
 This project is part of the Agent-native Business research portfolio. Human-inspired behavior does not establish consciousness, legal personhood, or independent authorization.
 
