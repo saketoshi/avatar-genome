@@ -17,21 +17,21 @@
       "kind": "puzzle",
       "title": "新作の論理パズル",
       "cost": 2,
-      "duration": 30
+      "duration": 1800
     },
     {
       "option_id": "op-2",
       "kind": "social",
       "title": "近所の集まり",
       "cost": 0,
-      "duration": 60
+      "duration": 3600
     },
     {
       "option_id": "op-3",
       "kind": "rest",
       "title": "休む",
       "cost": 0,
-      "duration": 60
+      "duration": 3600
     }
   ]
 }

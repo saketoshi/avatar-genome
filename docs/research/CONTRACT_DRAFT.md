@@ -60,7 +60,8 @@ step(individual, input, seed, now) -> { individual, effects[] }
 - 状態の数値は1/1000単位の整数にする。`valence`は-1000〜1000、ほかは0〜1000。計算の途中で端数が出たら、最も近い整数へ丸め、ちょうど半分は偶数へ寄せる。小数の丸め方が言語ごとに違う問題を避けるため。
 - 入出力はすべてJSON。
 - `sim_time`と`wake_at`は、世界の開始からの秒数を表す整数にする。大小がそのまま前後になる。`recorded_at`は実時刻で、Runtimeが付ける。
-- `cost`、`duration`、`cost_spent`も整数にする。
+- `cost`、`duration`、`cost_spent`も整数にする。`duration`は`sim_time`と同じ秒で書く。
+- `seed`は文字列にする。Runtimeの乱数の種は128ビット（16進32桁）で、JSONの数値では正確に運べないため。`run_record.seed`には、`step`に渡した文字列をそのまま残す。
 - `model_request`には、元にした`source_event_ids`と`source_memory_ids`を必ず付ける。信頼の低い入力の影響を、答えと記憶に引き継ぐため。
 - 利用者や相手への発話は、候補の`kind`を`utterance`とし、本文を`args.text`に入れる。
 - 判定は`effect_id`に結ぶ。提案の判定には`proposal_id`も併記する。`outcome.effect_id`はRuntimeが埋め、`denied`では必須とする。拒否は`outcome`の`denied`か、`model_result`のイベントとして戻る。
@@ -102,7 +103,7 @@ step(individual, input, seed, now) -> { individual, effects[] }
 - Runtime: 2回分の要望を反映済み（[avatar-runtime PR 1](https://github.com/saketoshi/avatar-runtime/pull/1)）。
 - World: 要望の4点を反映済み（[avatar-world PR 1](https://github.com/saketoshi/avatar-world/pull/1)）。`event_type`の語彙はWorldが決める。実験では`appraisal_hints`を渡さない。
 - Protocol: 回答あり。受領証に相手と世界内の時刻を足す（[avatar-protocol PR 1](https://github.com/saketoshi/avatar-protocol/pull/1)）。
-- Market: 回答あり。`cost`は架空のポイント、`duration`は模擬の歩数（[avatar-market PR 1](https://github.com/saketoshi/avatar-market/pull/1)）。
+- Market: 回答あり。`cost`は架空のポイント、`duration`は、模擬の歩数でなく`sim_time`と同じ秒にそろえる案にした（[avatar-market PR 1](https://github.com/saketoshi/avatar-market/pull/1)）。
 - Forge: 表示に使うのは`state.affect`と`traits`だけで足りるか。
 
 ## personality-insightからの取り込み

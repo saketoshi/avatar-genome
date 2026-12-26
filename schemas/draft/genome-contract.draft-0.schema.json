@@ -688,7 +688,8 @@
         },
         "duration": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Seconds, the same unit as sim_time"
         },
         "description": {
           "type": "string"
@@ -893,9 +894,11 @@
         },
         "seed": {
           "type": [
-            "integer",
+            "string",
             "null"
-          ]
+          ],
+          "minLength": 1,
+          "description": "The exact string passed to step. A string because a 128-bit seed does not survive as a JSON number"
         },
         "input_tokens": {
           "type": "integer"

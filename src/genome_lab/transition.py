@@ -25,7 +25,7 @@ def initial():
 
 
 def observe(state, event, appraisal):
-    """Return the state after one event.
+    """Return the state after one event. Times are in seconds; ten hours of activity fill the load.
 
     appraisal comes from the model: {"valence": -1000..1000, "needs": {name: -300..300}}.
     Values outside the range are clamped, unknown needs are ignored.
@@ -42,7 +42,7 @@ def observe(state, event, appraisal):
     return {"sim_time": event["sim_time"],
             "affect": {"valence": clamp(div(3 * valence + v, 4), -1000, 1000),
                        "arousal": clamp(div(3 * state["affect"]["arousal"] + abs(v), 4))},
-            "load": clamp(div(state["load"] * keep, 1000) + div(event["duration"] * 1000, 600)),
+            "load": clamp(div(state["load"] * keep, 1000) + div(event["duration"] * 1000, 10 * 3600)),
             "needs": needs,
             "recent": (state["recent"] + [event["kind"]])[-RECENT:]}
 

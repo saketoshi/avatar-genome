@@ -29,7 +29,7 @@ def test_transition_is_pure_and_bounded():
     before = json.dumps(state)
     rng = random.Random(3)
     for day in range(200):
-        event = {"sim_time": day * 86400, "duration": rng.randint(0, 2000), "kind": rng.choice(transition.KINDS)}
+        event = {"sim_time": day * 86400, "duration": rng.randint(0, 120_000), "kind": rng.choice(transition.KINDS)}
         appraisal = {"valence": rng.randint(-9999, 9999), "needs": {"rest": rng.randint(-9999, 9999), "bogus": 5}}
         state = transition.observe(state, event, appraisal)
         assert -1000 <= state["affect"]["valence"] <= 1000
@@ -39,7 +39,7 @@ def test_transition_is_pure_and_bounded():
 
 
 def test_state_fades_with_time_and_monotony_counts_the_last_run():
-    e = {"sim_time": 0, "duration": 60, "kind": "puzzle"}
+    e = {"sim_time": 0, "duration": 3600, "kind": "puzzle"}
     s = transition.observe(transition.initial(), e, {"valence": 800, "needs": {"novelty": -300}})
     later = transition.observe(s, e | {"sim_time": 10 * 86400}, {"valence": 0, "needs": {}})
     assert later["affect"]["valence"] == 0 and later["needs"]["novelty"] == 500

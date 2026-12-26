@@ -22,7 +22,7 @@ def scene_text(scene, order):
     lines = [scene["text"]]
     for mark, i in zip("ABCDE", order):
         o = scene["options"][i]
-        lines.append(f"{mark}. {o['title']}: {o['description']}(費用{o['cost']}、{o['duration']}分)")
+        lines.append(f"{mark}. {o['title']}: {o['description']}(費用{o['cost']}、{o['duration'] // 60}分)")
     return "\n".join(lines)
 
 

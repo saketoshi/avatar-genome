@@ -15,6 +15,6 @@ def histories(pair_id, texts, seed=0):
     rng.shuffle(pool)
     out = []
     for part in (pool[:LENGTH], pool[LENGTH:2 * LENGTH]):
-        out.append([{"day": d, "sim_time": d * DAY, "duration": rng.choice((30, 60, 90, 120)), "kind": k, "text": t}
+        out.append([{"day": d, "sim_time": d * DAY, "duration": 60 * rng.choice((30, 60, 90, 120)), "kind": k, "text": t}
                     for d, (k, t) in enumerate(part, 1)])
     return tuple(out)

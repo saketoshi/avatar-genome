@@ -12,7 +12,7 @@ python -m pytest tests
 | ファイル | 中身 | 作った担当 |
 |---|---|---|
 | `personas.json` | 架空の人物24組（48人）。特性は職場での行動だけで示す | AI（場面を見ていない） |
-| `scenes.json` | 場面32個。家と余暇の場面 | AI（人物とG1の規則を見ていない） |
+| `scenes.json` | 場面32個。家と余暇の場面。`duration`は秒 | AI（人物とG1の規則を見ていない） |
 | `events.json` | 履歴に使う出来事、10種類×4文 | 場面と同じ担当 |
 | `keys.json` | 判定役2者が一致した場面の鍵。31個 | 下の判定から機械的に作成 |
 | `ratings.json` | 判定役2者の判定と指摘 | AI 2つ（Claude Opus、Claude Sonnet）。場面の特性を伏せ、並びを混ぜて渡した |
