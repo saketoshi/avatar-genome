@@ -1,0 +1,11 @@
+{
+  "type": "relationship",
+  "individual_id": "ind-001-a",
+  "other_id": "ind-002-a",
+  "trust": 500,
+  "closeness": 200,
+  "shared_event_ids": [
+    "ev-88"
+  ],
+  "hypotheses": []
+}

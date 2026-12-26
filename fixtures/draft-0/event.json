@@ -1,0 +1,37 @@
+{
+  "type": "event",
+  "event_id": "ev-101",
+  "event_type": "free_time",
+  "issuer": "world",
+  "sim_time": "day03T19:00",
+  "recorded_at": "2026-12-26T12:00:00+09:00",
+  "participants": [
+    "ind-001-a"
+  ],
+  "payload": {
+    "free_minutes": 60
+  },
+  "options": [
+    {
+      "option_id": "op-1",
+      "kind": "puzzle",
+      "title": "新作の論理パズル",
+      "cost": 2,
+      "duration": 30
+    },
+    {
+      "option_id": "op-2",
+      "kind": "social",
+      "title": "近所の集まり",
+      "cost": 0,
+      "duration": 60
+    },
+    {
+      "option_id": "op-3",
+      "kind": "rest",
+      "title": "休む",
+      "cost": 0,
+      "duration": 60
+    }
+  ]
+}

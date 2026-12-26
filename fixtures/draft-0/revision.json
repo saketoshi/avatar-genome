@@ -1,0 +1,28 @@
+{
+  "type": "revision",
+  "revision_id": "rev-1",
+  "individual_id": "ind-001-a",
+  "base_revision_no": 0,
+  "sim_time": "day05T22:00",
+  "evidence_event_ids": [
+    "ev-90",
+    "ev-101",
+    "ev-117"
+  ],
+  "changes": [
+    {
+      "target": "belief",
+      "target_id": "pref-1",
+      "op": "update",
+      "before": {
+        "confidence": "low"
+      },
+      "after": {
+        "confidence": "medium"
+      },
+      "reason": "3回続けて他の選択肢よりパズルを選んだ"
+    }
+  ],
+  "status": "proposed",
+  "reject_reason": null
+}

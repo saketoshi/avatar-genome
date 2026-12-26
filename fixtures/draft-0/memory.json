@@ -1,0 +1,20 @@
+{
+  "type": "memory",
+  "memory_id": "mem-9",
+  "individual_id": "ind-001-a",
+  "kind": "episodic",
+  "text": "論理パズルを途中まで解いた",
+  "sim_time": "day02T19:30",
+  "event_ids": [
+    "ev-90"
+  ],
+  "provenance": {
+    "kind": "simulated",
+    "source_ids": [
+      "ev-90"
+    ]
+  },
+  "salience": 500,
+  "links": [],
+  "trigger": null
+}

@@ -1,0 +1,13 @@
+{
+  "type": "outcome",
+  "outcome_id": "out-55",
+  "proposal_id": "pr-55",
+  "option_id": "op-1",
+  "issuer": "world",
+  "sim_time": "day03T19:30",
+  "status": "done",
+  "facts": {
+    "solved": false
+  },
+  "cost_spent": 2
+}
