@@ -3,5 +3,5 @@
   "effect_id": "ef-1",
   "individual_id": "ind-001-a",
   "kind": "wake_at",
-  "wake_at": "day04T08:00"
+  "wake_at": 288000
 }

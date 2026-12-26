@@ -4,6 +4,15 @@ Research into human-inspired personality, cognition, motivation, memory and evol
 
 **Status: planning / research charter only.** No implementation or validation is claimed.
 
+## R0の成果物（案、レビュー待ち）
+
+- [文献マップ](docs/research/literature_map.md)
+- [人の構成要素と扱い](docs/research/HUMAN_COMPONENTS.md)
+- [仮説](docs/research/HYPOTHESES.md)
+- [実験手順](docs/research/EXPERIMENT_PROTOCOL.md)
+- [データとイベントのI/F案 draft-0](docs/research/CONTRACT_DRAFT.md)
+- [設計判断の記録](docs/adr/)
+
 ## 開発方針
 
 P0 — 最優先。まず学術調査 R0 を行い、比較実験の設計を確定する。

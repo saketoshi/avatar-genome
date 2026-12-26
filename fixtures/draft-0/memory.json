@@ -4,7 +4,7 @@
   "individual_id": "ind-001-a",
   "kind": "episodic",
   "text": "論理パズルを途中まで解いた",
-  "sim_time": "day02T19:30",
+  "sim_time": 156600,
   "event_ids": [
     "ev-90"
   ],

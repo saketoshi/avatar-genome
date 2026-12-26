@@ -39,7 +39,7 @@
 1. **出所を消さない。** 特性、記憶、信念は`provenance`を持つ。`observed`（観察した事実）、`self_report`（本人の申告）、`setting`（作者が決めた設定）、`inferred`（推定）、`assumed`（仮の補完）、`simulated`（シミュレーション内の経験）、`unknown`のどれか。
 2. **不明は不明のまま。** personality-insightの`evidence_level: "low"`も、強い特性の初期値として使わない。 `level`が`unknown`の特性を平均値で埋めない。行動の計算で値が必要なら、使った値を`proposal.assumptions`に残す。
 3. **権限は人格に含めない。** `proposal`は提案にすぎず、実行の可否はRuntimeの外部ポリシーが決める。`genome`、`acquired`、`memory`に、認証情報や許可の記述を入れても効力はない。
-4. **何もしない選択を必ず候補に入れる。** `candidates`には`kind: "no_op"`か`"rest"`が1つ以上要る。
+4. **自由な選択では、何もしない選択を必ず候補に入れる。** `free_choice: true`の`proposal`は、`kind: "no_op"`か`"rest"`を1つ以上持つ。パズルの一手のような活動中の提案は`false`とする。壊れた返答や無応答は「何もしない」に数えず、`run_record.error`に残す。
 5. **変化には根拠の出来事が要る。** `revision.evidence_event_ids`が空なら適用しない。自分の発話や内省だけを根拠にできない。
 6. **変化の幅は`genome.plasticity`で縛る。** 1回の幅と累積の幅の両方を検査し、検査はLLMの外で行う。
 7. **自己申告は行動の証拠にしない。** 「楽しかった」という生成文は`proposal.self_report`に入れ、評価では行動と分けて扱う。
@@ -59,6 +59,11 @@ step(individual, input, seed, now) -> { individual, effects[] }
 - 関数の中で時計や乱数を直接読まない。`now`と`seed`だけを使う。
 - 状態の数値は1/1000単位の整数にする。`valence`は-1000〜1000、ほかは0〜1000。計算の途中で端数が出たら、最も近い整数へ丸め、ちょうど半分は偶数へ寄せる。小数の丸め方が言語ごとに違う問題を避けるため。
 - 入出力はすべてJSON。
+- `sim_time`と`wake_at`は、世界の開始からの秒数を表す整数にする。大小がそのまま前後になる。`recorded_at`は実時刻で、Runtimeが付ける。
+- `cost`、`duration`、`cost_spent`も整数にする。
+- `model_request`には、元にした`source_event_ids`と`source_memory_ids`を必ず付ける。信頼の低い入力の影響を、答えと記憶に引き継ぐため。
+- 利用者や相手への発話は、候補の`kind`を`utterance`とし、本文を`args.text`に入れる。
+- 判定は`effect_id`に結ぶ。提案の判定には`proposal_id`も併記する。拒否は`outcome`の`denied`か、`model_result`のイベントとして戻る。
 - `proposal`に権限や予算の主張は入れない。
 
 次の表は、`step`の中で何が起きるかを用途別に並べたもの。「LLM」が「使う」の操作は、`model_request`を出す回と、返答を受け取る回の2回に分かれる。
@@ -81,19 +86,23 @@ step(individual, input, seed, now) -> { individual, effects[] }
 | 群 | 使う型 |
 |---|---|
 | B0 | `event`、`proposal`、`outcome` |
-| B1 | B0 + `genome`（文章にして渡す） |
+| B1 | B0 + 人物設定の文章（`genome.description`だけ。特性の段階は渡さない） |
 | B2 | B1 + `memory` |
 | G1 | B2 + `state`、`relationship`、認知と動機の規則 |
 | G2 | G1 + `revision`、`acquired`の更新 |
 
-対照群（B1R、B2F、S1、G2N）の定義は [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md) にある。どの群も同じ`event`と選択肢を受け取り、同じ`proposal`を返す。WorldとRuntimeは群を区別しない。
+対照群（T1、S1、G2S、G2N）の定義は [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md) にある。どの群も同じ`event`と選択肢を受け取り、同じ`proposal`を返す。WorldとRuntimeは群を区別しない。
+
+`event.options`の並びは、個体に見せた順番そのものとする。文面の版は`options_version`に残す。順序と文面の影響は、`proposal.trigger_event_id`から`event`を引いて分析する。
+
+`outcome.status`の`left`は本人の意思で途中で抜けたこと、`cancelled`は外からの中止を表す。
 
 ## 各担当への確認事項
 
-- Runtime: 要望の5点は反映済み。判定結果を結ぶIDは`proposal_id`でよいか。
-- World: `event.type`の語彙はWorld側で決め、Genomeは`appraisal_hints`だけを読む形でよいか。hintsを渡すと答えを教えることになるため、実験では渡さない設定も要る。
-- Protocol: 外へ出す受領証から`memory`を作れるだけの項目（いつ、誰と、何を、結果）があるか。
-- Market: 選択肢の`cost`と`duration`は模擬の単位でよいか。
+- Runtime: 2回分の要望を反映済み（[avatar-runtime PR 1](https://github.com/saketoshi/avatar-runtime/pull/1)）。
+- World: 要望の4点を反映済み（[avatar-world PR 1](https://github.com/saketoshi/avatar-world/pull/1)）。`event_type`の語彙はWorldが決める。実験では`appraisal_hints`を渡さない。
+- Protocol: 回答あり。受領証に相手と世界内の時刻を足す（[avatar-protocol PR 1](https://github.com/saketoshi/avatar-protocol/pull/1)）。
+- Market: 回答あり。`cost`は架空のポイント、`duration`は模擬の歩数（[avatar-market PR 1](https://github.com/saketoshi/avatar-market/pull/1)）。
 - Forge: 表示に使うのは`state.affect`と`traits`だけで足りるか。
 
 ## personality-insightからの取り込み
@@ -104,5 +113,6 @@ step(individual, input, seed, now) -> { individual, effects[] }
 
 - 特性の内部の値。今は性格skillと同じ5段階の順序尺度のみ。数値にすると、測っていない精度があるように見える。
 - `state.needs`の種類。自己決定理論の3つと休息と新奇性を仮に置いた。どれが要るかは実験で決める。
+- 削除の求めへの対応。`event_type: "forget_request"`で対象の`event_ids`と`memory_ids`を渡し、記憶の本文を消す案とする。その記憶を根拠にした信念や`revision`をどこまで戻すかは決めていない。決まるまで、Runtimeは個体の実行ごと消す方法だけを使う。
 - 記憶の忘却。消すのか、想起されにくくするだけか。draft-0では消さず、想起の順位だけを変える。
-- 他者の情報を含む`relationship`を、個体の持ち出し時にどう扱うか。
+- 他者の情報を含む`relationship`の持ち出し。Protocol担当の案を仮に採る。同じ持ち主の保存と復元では含める。他の人へ渡す時は`relationship`、`hypotheses`、`shared_event_ids`、エピソード記憶を既定で外す。渡した先で関係を続けるなら、相手側の同意を得て結び直す。最終決定は本人の確認後。

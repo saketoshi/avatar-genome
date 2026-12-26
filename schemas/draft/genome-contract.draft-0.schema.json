@@ -346,7 +346,9 @@
           "minLength": 1
         },
         "sim_time": {
-          "type": "string"
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds since the start of the world"
         },
         "affect": {
           "type": "object",
@@ -537,7 +539,9 @@
           "type": "string"
         },
         "sim_time": {
-          "type": "string"
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds since the start of the world"
         },
         "event_ids": {
           "type": "array",
@@ -617,10 +621,16 @@
           "type": "string"
         },
         "sim_time": {
-          "type": "string"
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds since the start of the world"
         },
         "recorded_at": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Real time, filled in by Runtime"
         },
         "participants": {
           "type": "array",
@@ -636,7 +646,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/option"
-          }
+          },
+          "description": "In the order shown to the individual"
+        },
+        "options_version": {
+          "type": "string",
+          "description": "Version of the option texts shown"
         },
         "appraisal_hints": {
           "type": "object",
@@ -649,7 +664,6 @@
         "event_type",
         "issuer",
         "sim_time",
-        "recorded_at",
         "participants",
         "payload"
       ],
@@ -669,11 +683,11 @@
           "type": "string"
         },
         "cost": {
-          "type": "number",
+          "type": "integer",
           "minimum": 0
         },
         "duration": {
-          "type": "number",
+          "type": "integer",
           "minimum": 0
         },
         "description": {
@@ -710,7 +724,13 @@
           ]
         },
         "sim_time": {
-          "type": "string"
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds since the start of the world"
+        },
+        "free_choice": {
+          "type": "boolean",
+          "description": "true: candidates must include rest or no_op. false: a move inside an activity already chosen"
         },
         "evidence_event_ids": {
           "type": "array",
@@ -750,21 +770,7 @@
             ],
             "additionalProperties": false
           },
-          "minItems": 1,
-          "contains": {
-            "type": "object",
-            "required": [
-              "kind"
-            ],
-            "properties": {
-              "kind": {
-                "enum": [
-                  "no_op",
-                  "rest"
-                ]
-              }
-            }
-          }
+          "minItems": 1
         },
         "chosen_option_id": {
           "type": "string",
@@ -796,6 +802,7 @@
         "individual_id",
         "trigger_event_id",
         "sim_time",
+        "free_choice",
         "evidence_event_ids",
         "candidates",
         "chosen_option_id",
@@ -803,7 +810,34 @@
         "assumptions",
         "self_report"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "free_choice": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "candidates": {
+            "contains": {
+              "type": "object",
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "no_op",
+                    "rest"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "run_record": {
       "type": "object",
@@ -833,12 +867,12 @@
           "enum": [
             "B0",
             "B1",
-            "B1R",
             "B2",
-            "B2F",
+            "T1",
             "S1",
             "G1",
             "G2",
+            "G2S",
             "G2N"
           ]
         },
@@ -944,6 +978,20 @@
             "null"
           ]
         },
+        "source_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source_memory_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
         "proposal": {
           "anyOf": [
             {
@@ -956,9 +1004,11 @@
         },
         "wake_at": {
           "type": [
-            "string",
+            "integer",
             "null"
-          ]
+          ],
+          "minimum": 0,
+          "description": "sim_time"
         }
       },
       "required": [
@@ -967,7 +1017,23 @@
         "individual_id",
         "kind"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "model_request"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "request_id",
+          "purpose",
+          "request",
+          "source_event_ids",
+          "source_memory_ids"
+        ]
+      }
     },
     "outcome": {
       "type": "object",
@@ -991,21 +1057,25 @@
           "type": "string"
         },
         "sim_time": {
-          "type": "string"
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds since the start of the world"
         },
         "status": {
           "enum": [
             "done",
+            "left",
             "failed",
             "denied",
             "cancelled"
-          ]
+          ],
+          "description": "left = the individual chose to stop; cancelled = stopped from outside"
         },
         "facts": {
           "type": "object"
         },
         "cost_spent": {
-          "type": "number",
+          "type": "integer",
           "minimum": 0
         }
       },
@@ -1041,7 +1111,9 @@
           "minimum": 0
         },
         "sim_time": {
-          "type": "string"
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds since the start of the world"
         },
         "evidence_event_ids": {
           "type": "array",

@@ -3,7 +3,8 @@
   "proposal_id": "pr-55",
   "individual_id": "ind-001-a",
   "trigger_event_id": "ev-101",
-  "sim_time": "day03T19:00",
+  "free_choice": true,
+  "sim_time": 241200,
   "evidence_event_ids": [
     "ev-90",
     "ev-101"

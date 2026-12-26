@@ -1,7 +1,7 @@
 {
   "type": "state",
   "individual_id": "ind-001-a",
-  "sim_time": "day03T19:00",
+  "sim_time": 241200,
   "affect": {
     "valence": 100,
     "arousal": 300
