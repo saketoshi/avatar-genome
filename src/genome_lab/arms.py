@@ -40,7 +40,7 @@ def retrieve(events, scene, k=5):
 
 
 def trait_text(persona):
-    return f"性格の傾向: {TRAIT_NAMES[persona['trait']]}が{LEVELS[persona["level"]]}。"
+    return f"性格の傾向: {TRAIT_NAMES[persona['trait']]}が{LEVELS[persona['level']]}。"
 
 
 def state_text(s):
