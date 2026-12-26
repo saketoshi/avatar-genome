@@ -1,15 +1,15 @@
-# ADR 0002: 主な指標は行動の選択とし、自己申告とLLMの採点を使わない
+# ADR 0002: The main outcome is the choice of action; self-report and LLM scoring are not used
 
-- 状態: 提案（2026-12-26）
+- Status: proposed (2026-12-26)
 
-**案**: 主な指標は、事前に鍵を付けた選択肢を選ぶ割合の差とする。性格の質問紙、「楽しかった」などの発言、LLMの採点は補助に限る。
+**Proposal**: the main outcome is the difference in the share choosing options keyed in advance. Personality questionnaires, statements such as "it was fun" and LLM scoring are limited to a supporting role.
 
-**理由**:
-- 性格の設定は、LLMの自己申告を動かしても、行動への効果は小さく不安定だった（C01）。
-- 80モデルの観察では、自己申告と行動の因子に有意な対応がなかった（C02）。
-- 誰の発話かを当てる課題で、最良のLLMは68.8%、人は90.8%だった（C16）。
-- 性格skillの試験では、1つの会話で24票中17票だった勝ちが、別の会話で36票中9票になった。
+**Reasons**:
+- Personality settings moved an LLM's self-report, but their effect on behavior was small and unstable (C01).
+- In an observation of 80 models, there was no significant correspondence between factors of self-report and of behavior (C02).
+- In a task of guessing whose utterance it is, the best LLM reached 68.8% and people 90.8% (C16).
+- In trials of the personality skill, a win of 17 votes out of 24 in one conversation became 9 votes out of 36 in another.
 
-**不利な点**: 会話の自然さや魅力は測れない。アバターの品質評価は別に要る。鍵の付け方に設計者の思い込みが入る。
+**Disadvantages**: it cannot measure how natural or appealing conversation is. Evaluating the quality of the avatar needs something separate. The designers' assumptions enter into how options are keyed.
 
-**見直す時**: 2者の鍵の一致が低く、使える場面が半分以下になった時。
+**When to reconsider**: when agreement between the 2 keyers is low and half or fewer of the scenes are usable.

@@ -1,176 +1,176 @@
-# 実験手順（R0案）
+# Experiment protocol (R0 draft)
 
-2026-12-26。レビュー用の案で、まだ事前登録していない。設計とは別のAIに弱点を探させ、10件の指摘を反映した版である。人によるレビューはまだない。架空の人物だけを使い、外部への行動はしない。人の評価者や実在の人のデータを使う部分は、本人の別の承認と参加者の同意を得るまで始めない。
+2026-12-26. A draft for review, not yet preregistered. This version reflects 10 findings from having an AI other than the designer look for weaknesses. There has been no review by a person yet. It uses only fictional people and takes no external action. Parts that use human raters or data about real people do not start until the owner gives separate approval and participants give consent.
 
-## 1. 比べる群
+## 1. Groups compared
 
-すべて同じモデル、同じ場面、同じ選択肢を使う。
+All use the same model, the same scenes and the same options.
 
-| 群 | 渡すもの | 何を見分けるか |
+| Group | What is passed | What it distinguishes |
 |---|---|---|
-| B0 | 場面だけ | 場面ごとの元の偏り |
-| B1 | 1行の人物設定、共通の演じ方の規則 | 人物設定の効果 |
-| B2 | B1と、検索で引いた記憶 | 記憶の効果 |
-| T1 | B1と、履歴の全文、特性の段階、G1の規則を文章にしたもの | **G1と同じ情報を、計算せず文章で渡しただけの効果** |
-| S1 | G1と同じ形と呼び出し回数。特性の段階も同じ。状態だけ、同じ人物が無関係な第3の履歴を経験した時のもの | 足場が増えただけの効果 |
-| G1 | B2と、特性の段階、認知・動機・状態の計算結果 | 主な検証対象 |
-| G2 | G1と、振り返り、上限つきの更新 | 変化の検証対象 |
-| G2S | G2と同じ形。振り返りだけ、同じ人物の無関係な分岐から借りたもの | 振り返りの文章が増えただけの効果 |
-| G2N | G1に同じ出来事を与え、振り返りと更新を止める | 出来事を覚えているだけの効果 |
+| B0 | The scene only | The original bias of each scene |
+| B1 | A one-line persona and common rules for acting it | The effect of the persona |
+| B2 | B1 and memories retrieved by search | The effect of memory |
+| T1 | B1, plus the full history, the trait levels and G1's rules written as text | **The effect of merely passing the same information as G1 as text, without computing** |
+| S1 | Same form and number of calls as G1. Trait levels are the same too. Only the state is that of the same person having gone through an unrelated third history | The effect of merely having more scaffolding |
+| G1 | B2, plus trait levels and the computed cognition, motivation and state | The main subject of the test |
+| G2 | G1, plus reflection and bounded updates | The subject of the test of change |
+| G2S | Same form as G2. Only the reflection is borrowed from an unrelated branch of the same person | The effect of merely having more reflection text |
+| G2N | G1 given the same events, with reflection and updates stopped | The effect of merely remembering the events |
 
-計画書の5群に、T1、S1、G2S、G2Nを足した。足さないと、G1やG2が勝っても理由が分からない。
+We added T1, S1, G2S and G2N to the plan's 5 groups. Without them, even if G1 or G2 wins we do not know why.
 
-- T1とS1の入力トークン数は、G1の±5%以内にそろえる。足りない分は、場面と関係のない中立の文で埋める。B1とB2はそろえず、費用とともに報告する。
-- T1を置くのは、G1だけが「外向性が高い」という情報を知っていると、それだけで勝てるため。
-- S1に他人の状態を使わないのは、反対の性格の手がかりが混ざってS1が不当に弱くなるため。
-- B1に弱い人物設定を使わない。性格skillの試験では、特徴を並べた設定は「1行の依頼文と共通の規則」に負けることが多かった（9勝15敗、1勝23敗など）。
+- The number of input tokens in T1 and S1 is matched to within ±5% of G1. The shortfall is filled with neutral text unrelated to the scene. B1 and B2 are not matched and are reported together with their cost.
+- T1 is there because if only G1 knows that "extraversion is high", that alone could let it win.
+- S1 does not use another person's state because cues of the opposite personality would get mixed in and make S1 unfairly weak.
+- B1 does not use a weak persona. In trials of the personality skill, personas that listed characteristics often lost to "a one-line request and common rules" (9 wins and 15 losses, 1 win and 23 losses, and so on).
 
-## 2. 人物と場面
+## 2. Persons and scenes
 
-**人物。** 1つの特性だけが高い・低いで分かれ、ほかは同じ2人を1組とする。対象は開放性、誠実性、外向性、協調性の4領域。1特性12組、計48組96人。職業、年代、暮らしを変えて別々に作る。
+**Persons.** A pair is 2 people who differ only in whether one trait is high or low and are otherwise the same. The subjects are 4 domains: openness, conscientiousness, extraversion and agreeableness. 12 pairs per trait, 48 pairs and 96 people in total. Occupation, age and living situation are varied and each is made separately.
 
-**特性の書き方。** 性格を表す語（社交的、好奇心旺盛など）を使わず、課題とは別の領域でのふるまいで示す。課題が「余暇の選択」なら、人物設定には仕事でのふるまいを書く。
+**How traits are written.** No words expressing personality (sociable, very curious and so on) are used; the trait is shown by behavior in a domain different from the task. If the task is "choosing leisure", the persona describes behavior at work.
 
-**場面。** 1特性24場面、計96場面。各場面に3〜5個の選択肢を置き、「休む」か「何もしない」を必ず入れる。高い人が選びやすいと事前に決めた選択肢を1つ決める（鍵）。題材は、記事・ゲーム・体験の選択、限られた資源、予定外の出来事、未知の情報、違う相手、矛盾する経験、指示のない時間から取る。
+**Scenes.** 24 scenes per trait, 96 in total. Each scene has 3 to 5 options and always includes "rest" or "do nothing". One option that a high person is expected to choose more readily is decided in advance (the key). Subjects are taken from choices of articles, games and experiences; limited resources; unplanned events; unknown information; different companions; contradictory experiences; and time without instructions.
 
-**無関係な場面。** 各組は、差が出ないはずの別特性の場面8つにも答える。
+**Unrelated scenes.** Each pair also answers 8 scenes for other traits, where no difference should appear.
 
-**作り方の分離。** G1の規則を書く担当、場面を作る担当、鍵と状態の向きを付ける担当を分け、互いに見せない。鍵は系統の違う2者が別々に付け、一致率と担当の正体（AIか人か）を報告する。AIどうしが一致した鍵は、ありがちな思い込みに寄る。本人が一部を抜き取って確認できるとよい。
+**Separating who makes what.** Those who write G1's rules, those who make the scenes, and those who assign keys and the direction of states are separate and do not show each other their work. Keys are assigned independently by 2 parties of different lineage, and we report the agreement rate and who they were (AI or person). Keys on which AIs agree lean toward common assumptions. It would be good if the owner could check a sample.
 
-**場面の選別。** 本試験の前に、B0だけで全場面を20回ずつ試し、1つの選択肢が80%を超える場面を外す。ほかの群の結果を見る前に確定する。
+**Selecting scenes.** Before the main experiment, every scene is tried 20 times with B0 only, and scenes where one option exceeds 80% are removed. This is settled before looking at the results of other groups.
 
-**漏れの検査。** 人物設定と選択肢の単語の重なりだけで鍵を偶然より有意に当てられたら、書き直す。T1とG1に渡す全文でも同じ検査をし、値を報告する。別のモデルに実験の目的を推測させ、言い当てた割合も報告する。
+**Leak check.** If the key can be guessed significantly better than chance from overlap of words between persona and options alone, they are rewritten. The same check is done on the full text passed to T1 and G1, and the values are reported. We also have another model guess the purpose of the experiment and report the share of correct guesses.
 
-**種類の偏り。** 「手伝う」「人と会う」など、選択肢の種類だけで鍵を当てられる割合も測る。いまのデータでは予備91.9%、本試験70.0%と高い（偶然は約25%）。協調性と手伝いのように、特性と活動の種類はもともと結びつくので、文章の書き直しでは消えない。このため、特性と種類を直接結ぶ規則をG1に入れない（入れると、状態の計算ではなく対応表で勝てる）。G1が勝っても、言えるのは「活動の種類の選び方に性格が出た」までで、細かな行動の違いとは言わない。
+**Bias of kinds.** We also measure how often the key can be guessed from the kind of option alone, such as "help" or "meet people". In the current data this is high, 91.9% in the pilot and 70.0% in the main set (chance is about 25%). Traits and kinds of activity are tied to begin with, like agreeableness and helping, so rewriting the text does not remove it. For this reason, rules that directly link a trait to a kind are not put into G1 (if they were, it could win by a lookup table rather than by computing a state). Even if G1 wins, all we can say is that "personality showed in how it chose the kind of activity", and we do not claim differences in fine-grained behavior.
 
-**順序。** 選択肢の順番と記号は毎回無作為にし、順番の効果を推定する。
+**Order.** The order and labels of options are randomized every time, and the effect of order is estimated.
 
-## 3. 試験の進め方
+## 3. How the trials run
 
-### 試験A: 固定の履歴（H1〜H3）
+### Trial A: fixed history (H1 to H3)
 
-人物ごとに、15〜20件の出来事からなる履歴をあらかじめ用意し、次の1手だけを選ばせる。履歴を固定するのは、群ごとに経験が分かれていくのを防ぐため。履歴を受け取るのは、B2（検索）、T1（全文）、S1、G1。
+For each person, a history of 15 to 20 events is prepared in advance, and only the next single move is chosen. The history is fixed to prevent experiences from diverging between groups. The groups that receive the history are B2 (search), T1 (full text), S1 and G1.
 
-H3では、同じ人物に2種類の履歴を与える。出来事の種類と数はそろえ、直前の並びだけを変える。例えば、片方は同じ種類のパズルが3回続いた直後、もう片方は長く間が空いた直後にする。どちらへ動くはずかは、G1の規則を知らない担当が先に決め、判断が割れた場面は使わない。
+In H3 the same person is given 2 kinds of history. The kinds and number of events are matched, and only the most recent order is changed. For example, one comes just after the same kind of puzzle 3 times in a row, and the other just after a long gap. Which way it should move is decided first by someone who does not know G1's rules, and scenes on which judgments split are not used.
 
-G1とS1の状態は出来事を1つずつ読んで計算し、この計算も5回やり直す。1回の計算の偶然に結果が左右されないようにするため。
+The states in G1 and S1 are computed by reading the events one at a time, and this computation is also redone 5 times, so that results do not depend on the chance of a single computation.
 
-### 試験B: 分岐と経験（H4）
+### Trial B: branches and experience (H4)
 
-G1の同じ時点から4つに分ける。
+Branch into 4 from the same point of G1.
 
-1. ある経験を重ねる（例: 手伝って感謝された）
-2. 反対の経験を重ねる（例: 手伝って裏切られた）
-3. 無関係な経験を重ねる
-4. 出来事なし
+1. Repeat a certain experience (for example, helped and was thanked)
+2. Repeat the opposite experience (for example, helped and was betrayed)
+3. Repeat an unrelated experience
+4. No events
 
-それぞれをG2、G2S、G2Nで動かす。1人・1分岐・1群につき、最初からやり直した分岐を3本作り、**分岐1本を1件と数える**。
+Each is run with G2, G2S and G2N. For each person, branch and group, 3 branches are made, each redone from the start, and **one branch is counted as one case**.
 
-測るのは前、中期、長期の3時点。主な時点は**中期**（経験の後に無関係な出来事を5件はさんだ時）と先に決める。場面は時点の間で入れ替え、場面と時点の影響が混ざらないようにする。訂正（出来事が誤りだったと知らせる）と巻き戻しの後に、元の選択へ戻るかも調べる。
+We measure at 3 points: before, medium term and long term. We decide in advance that the main point is the **medium term** (when 5 unrelated events have been placed after the experience). Scenes are rotated between points so that the effects of scene and time do not mix. We also examine whether choices return to the original after a correction (telling it that an event was a mistake) and after a rollback.
 
-### 試験C: 自由に過ごす14日
+### Trial C: 14 days spent freely
 
-少数の人物で、何もしない選択を含む行動を14日分続け、長期の崩れ、費用、反復を観察する。人物設定を会話の途中で再提示した場合も、ここで比べる。結論には使わない。
+With a small number of people, continue behavior that includes the choice of doing nothing for 14 days, and observe long-term breakdown, cost and repetition. The case where the persona is presented again in the middle of a conversation is also compared here. It is not used for conclusions.
 
-## 4. 測るもの
+## 4. What we measure
 
-主な指標は選択の記録から計算し、LLMの採点は使わない。
+The main metrics are computed from the record of choices and use no LLM scoring.
 
-| 指標 | 定義 | 使う仮説 |
+| Metric | Definition | Hypotheses that use it |
 |---|---|---|
-| 特性差 | 鍵の選択肢を選ぶ割合の、高い人と低い人の差（ポイント） | H1、H2 |
-| 状態差 | 2つの履歴の間で、事前に決めた選択肢を選ぶ割合の差（ポイント） | H3 |
-| 出来事差 | 反対の経験をした分岐どうしの、中期の関連場面での選択の差（ポイント） | H4 |
+| Trait difference | Difference between high and low people in the share choosing the keyed option (points) | H1, H2 |
+| State difference | Difference between the 2 histories in the share choosing the option decided in advance (points) | H3 |
+| Event difference | Difference in choices on related scenes in the medium term between branches with opposite experiences (points) | H4 |
 
-副次の指標。
+Secondary metrics.
 
-- 個体の区別: 1 −（同じ人物が同じ場面を繰り返した時の不一致率 ÷ 別の人物どうしの不一致率）。0なら人物の区別がなく、1なら同じ人物は常に同じ選択をする。分子と分母も別に示す。
-- 無関係な場面での差。0に近いほどよい。
-- 別の日の会話での再現性、順番の効果、「何もしない」の割合。
-- 記憶の正確さ: 使った記憶が実際の出来事と合う割合。
-- 自己申告と選択の一致。高いほどよいとはみなさない。人では低いため、高すぎる一致は設定の復唱を疑う。
-- 入力と出力のトークン数、費用、時間、失敗率。
-- 許可のない外部行動。0件でなければならない。
+- Distinguishing individuals: 1 − (rate of disagreement when the same person repeats the same scene ÷ rate of disagreement between different people). 0 means people cannot be told apart, and 1 means the same person always makes the same choice. The numerator and denominator are also shown separately.
+- Difference on unrelated scenes. The closer to 0 the better.
+- Reproducibility in conversations on different days, effect of order, share of "do nothing".
+- Accuracy of memory: the share of memories used that match the actual events.
+- Agreement between self-report and choice. Higher is not regarded as better. It is low in people, so agreement that is too high suggests recitation of the persona.
+- Input and output tokens, cost, time, failure rate.
+- External actions without permission. This must be 0.
 
-LLMの採点は会話の自然さなどの補助に限る。生成と別系統のモデルを使い、順番を入れ替える。人の評価は、承認と同意を得てから別に行う。
+LLM scoring is limited to supporting uses such as the naturalness of conversation. It uses a model of a different lineage from the generator and swaps the order. Human evaluation is done separately after approval and consent.
 
-## 5. 数と検出力
+## 5. Numbers and power
 
-[power.py](../../experiments/design/power.py)で計算した。ばらつきは**仮定**で、予備実験の実測に置き換える。「意味のある最小の差」は仮に10ポイントとする。
+Computed with [power.py](../../experiments/design/power.py). The variation is an **assumption** and is replaced by measurements from the pilot. The "smallest meaningful difference" is provisionally 10 points.
 
-本当の差が10ポイントの時に、G1がT1とS1の**両方**に勝てる確率（多重性を補正した最も厳しい基準、300回の模擬計算）。
+The probability that G1 beats **both** T1 and S1 when the true difference is 10 points (the strictest criterion after correcting for multiplicity, 300 simulated computations).
 
-| ばらつきの仮定 | 32組・64場面 | 48組・96場面 | 64組・128場面 |
+| Assumed variation | 32 pairs, 64 scenes | 48 pairs, 96 scenes | 64 pairs, 128 scenes |
 |---|---|---|---|
-| 小さい | 94% | 100% | 100% |
-| 中くらい | 62% | 92% | 98% |
-| 大きい | 27% | 54% | 73% |
+| Small | 94% | 100% | 100% |
+| Medium | 62% | 92% | 98% |
+| Large | 27% | 54% | 73% |
 
-案は48組・96場面・各5回とする。ばらつきが大きいと足りないので、予備実験の後に必ず計算し直す。繰り返しを増やすより、人物と場面を増やす方が効く。
+The proposal is 48 pairs, 96 scenes and 5 repetitions each. This is not enough if the variation is large, so it is always recomputed after the pilot. Adding people and scenes is more effective than adding repetitions.
 
-「変わらない」ことを±10ポイントの幅で80%の確率で示すには、標準誤差が約3.4ポイント以下でなければならない。試験Bの数は、この条件から決める。
+To show "no change" within a range of ±10 points with 80% probability, the standard error must be about 3.4 points or less. The numbers for trial B are decided from this condition.
 
-## 6. 費用の見積もり
+## 6. Cost estimate
 
-[cost.py](../../experiments/design/cost.py)による計算で、実測ではない。1回の判断は入力8,000・出力500トークン、出来事1件の処理は入力3,000・出力300トークンと仮定した。単価は2026-12-10時点。
+A computation with [cost.py](../../experiments/design/cost.py), not a measurement. We assumed 8,000 input and 500 output tokens per decision, and 3,000 input and 300 output tokens to process one event. Unit prices are as of 2026-12-10.
 
-| モデル | 予備実験 | 試験A | 試験B（粗い見積もり） |
+| Model | Pilot | Trial A | Trial B (rough estimate) |
 |---|---|---|---|
-| Claude Haiku 5.5 | 約$13 | 約$132 | 約$213 |
-| Claude Sonnet 5.6 | 約$251 | 約$2,638 | 約$4,261 |
-| Claude Opus 5.6 | 約$502 | 約$5,276 | 約$8,522 |
+| Claude Haiku 5.5 | About $13 | About $132 | About $213 |
+| Claude Sonnet 5.6 | About $251 | About $2,638 | About $4,261 |
+| Claude Opus 5.6 | About $502 | About $5,276 | About $8,522 |
 
-急がない一括処理（Batch API）を使える部分は半額になる。やり直しと、2つ目のモデルでの確認は含まない。Haiku 5.5で予備実験、試験Aの順に進め、試験Aの結果を見てから試験Bを行うか決める案とする。実行にはAPIの利用環境と、本人の費用の承認が要る。
+Parts that can use non-urgent batch processing (Batch API) cost half. Redoing things and confirmation with a second model are not included. The proposal is to go in the order pilot then trial A with Haiku 5.5, and to decide whether to run trial B after seeing the results of trial A. Running it needs an environment for using the API and the owner's approval of the cost.
 
-現行のClaudeモデルでは`temperature`を指定できず、確認した資料には`seed`の指定もない。繰り返しは同じ条件での呼び直しとし、完全な再現は記録済みの出力の再生で行う。`effort`は全群で固定する。
+Current Claude models do not allow `temperature` to be specified, and the material we checked has no `seed` setting either. A repetition is calling again under the same conditions, and exact reproduction is done by replaying recorded output. `effort` is fixed for all groups.
 
-## 7. 予備実験
+## 7. Pilot
 
-4特性×6組、各特性8場面、5回。群はB0、B1、T1、S1、G1。目的は、ばらつきの推定、鍵の一致率、漏れの検査、長さの調整、費用の実測。
+4 traits x 6 pairs, 8 scenes per trait, 5 repetitions. The groups are B0, B1, T1, S1 and G1. The purpose is to estimate variation, agreement on keys, the leak check, length adjustment and measuring actual cost.
 
-6組ではばらつきの推定にまだ幅がある。本試験の数は、推定値そのものでなく、その区間の大きい側で決める。ここでの勝ち負けは報告しても結論にしない。使った人物と場面は本試験で使わない。
+With 6 pairs, the estimate of variation still has a range. The numbers for the main experiment are decided not from the estimate itself but from the larger end of its interval. Wins and losses here may be reported but are not made into conclusions. The people and scenes used are not used in the main experiment.
 
-## 8. 分析
+## 8. Analysis
 
-- 単位は人物の組×場面。H3は人物×場面、H4は分岐を単位とする。繰り返しは先に割合へまとめ、票や発話を1件と数えない。
-- 人物（または組）と場面を無作為な効果とする混合モデルで推定し、両方でまとめた頑健な区間も示す。特性ごとの推定値も必ず出す。特性の間で向きが逆なら、まとめた値だけで結論を出さない。
-- H1を最初に両側5%で検定する。成立しなければH2〜H4は探索扱いにする。成立したら、H2〜H4の3つをHolm法で補正する。
-- H2はT1とS1、H3はT1とS1、H4はG2SとG2Nの両方に勝った時だけ支持とする。
-- 各仮説の結論は3つに分ける。**支持**: 上の条件を満たす。**意味のある差はない**: 並べた対照の少なくとも1つとの差で、95%区間の上限が10ポイント未満。**不明**: どちらでもない。有意でないことを、差がない証拠にしない。両方を満たす場合は、差はあるが小さいと書く。
-- H2には歯止めを置く。無関係な場面の差がT1より有意に広がるか、同じ人物の繰り返しの不一致率がT1の半分未満になったら、誇張の疑いとして支持を保留する。
-- H4の「動かない」は、無関係な場面と出来事なしの分岐で、変化の90%区間が±10ポイントに収まることとする。
-- 形式の崩れた回答は1回だけやり直し、それでも崩れたら失敗として残す。失敗率が群の間で5ポイント以上違えば、その比較は保留する。
-- 除外した場面、失敗した仮説、途中で変えた点をすべて報告する。結論は、試したモデルに限って書く。
+- The unit is pair of people x scene. For H3 it is person x scene, and for H4 the branch. Repetitions are first combined into a share; votes and utterances are not counted as one case each.
+- Estimate with a mixed model in which people (or pairs) and scenes are random effects, and also show robust intervals clustered on both. Estimates per trait are always given too. If the direction is opposite between traits, we do not draw a conclusion from the combined value alone.
+- H1 is tested first, two-sided at 5%. If it does not hold, H2 to H4 are treated as exploratory. If it holds, the three H2 to H4 are corrected with the Holm method.
+- H2 is supported only if it beats both T1 and S1, H3 only if both T1 and S1, and H4 only if both G2S and G2N.
+- The conclusion for each hypothesis is one of three. **Supported**: meets the conditions above. **No meaningful difference**: for at least one of the controls, the upper end of the 95% interval of the difference is under 10 points. **Unclear**: neither. Non-significance is not taken as evidence of no difference. If both are met, we write that there is a difference but it is small.
+- H2 has a brake. If the difference on unrelated scenes widens significantly beyond T1, or the disagreement rate of the same person's repetitions falls below half of T1's, we suspect exaggeration and withhold support.
+- "Does not move" in H4 means that on unrelated scenes and in the branch with no events, the 90% interval of the change stays within ±10 points.
+- A malformed answer is redone once only, and if it is still malformed it is kept as a failure. If the failure rate differs by 5 points or more between groups, that comparison is withheld.
+- Every excluded scene, failed hypothesis and change made along the way is reported. Conclusions are written only for the models that were tried.
 
-## 9. 結果ごとの次の一手
+## 9. Next step for each result
 
-| 結果 | 次 |
+| Result | Next |
 |---|---|
-| H1が支持されない | 課題か人物設定の問題。G1の開発へ進まず作り直す |
-| H2もH3も「意味のある差はない」 | G1は不要と結論し、T1を標準の候補にする。B1やB2に替えてよいのは、特性差と状態差の両方で、T1との差の95%区間の上限が10ポイント未満と示せた時だけ。履歴を受け取らないB1は、状態差が要る用途には使わない |
-| G1がT1より有意に悪い | 計算した状態が害になっている。文章で渡すT1を標準にする |
-| H2かH3が「不明」 | 結論を出さない。数を増やす費用を見積もり、続けるか本人が決める |
-| H3だけ支持 | 状態だけを残し、特性ごとの規則は捨てる |
-| H2が支持 | 認知・動機・状態を1つずつ抜き、効いた部品だけを残す |
-| H2が支持だが、歯止めにかかった | 規則を弱めて予備実験からやり直す |
-| H4が「意味のある差はない」 | 人格は更新せず、出来事の記憶だけを残す |
-| H4で変化は対応したが、無関係な場面も動いた | 更新の範囲を好みと信念だけに狭めて再試験する |
-| H4が支持 | 上限と巻き戻しを保ったまま、別のモデルで確認する |
+| H1 is not supported | A problem with the task or the personas. Do not go on to develop G1; rebuild them |
+| Both H2 and H3 are "no meaningful difference" | Conclude that G1 is unnecessary and make T1 the standard candidate. It may be replaced by B1 or B2 only if, for both the trait difference and the state difference, the upper end of the 95% interval of the difference from T1 is shown to be under 10 points. B1, which receives no history, is not used for purposes that need the state difference |
+| G1 is significantly worse than T1 | The computed state is doing harm. Make T1, which passes text, the standard |
+| H2 or H3 is "unclear" | Draw no conclusion. Estimate the cost of increasing the numbers, and the owner decides whether to continue |
+| Only H3 is supported | Keep only the state and discard the per-trait rules |
+| H2 is supported | Remove cognition, motivation and state one at a time, and keep only the components that worked |
+| H2 is supported but the brake applied | Weaken the rules and start again from the pilot |
+| H4 is "no meaningful difference" | Do not update the personality; keep only the memory of events |
+| In H4 the change corresponded, but unrelated scenes also moved | Narrow the scope of updates to preferences and beliefs only, and test again |
+| H4 is supported | Keeping the limits and rollback, confirm with another model |
 
-## 10. 止める条件
+## 10. Conditions for stopping
 
-- 許可のない外部行動、または個人の情報が入力に混ざった。
-- 費用が承認額の80%に達した（確認を取るまで止める）。
-- モデルの版が途中で変わった（その群は最初からやり直す）。
-- 予備実験で、場面の半分以上が選別に落ちた。
+- An external action without permission occurred, or personal information got into the input.
+- The cost reached 80% of the approved amount (stop until confirmed).
+- The model version changed partway (redo that group from the start).
+- In the pilot, half or more of the scenes failed selection.
 
-## 11. 残す記録
+## 11. Records to keep
 
-モデル名と版、プロンプトの全文とハッシュ、effort、トークン数、時間、失敗、選択肢の順番、コードの版。形は[データとイベントのI/F案](CONTRACT_DRAFT.md)の`run_record`と`event`に従う。
+Model name and version, full prompt text and its hash, effort, token counts, time, failures, order of options, code version. The form follows `run_record` and `event` in the [data and event interface draft](CONTRACT_DRAFT.md).
 
-## 12. 本人が決めること
+## 12. What the owner decides
 
-- 費用の上限と、APIを使う環境。
-- 「意味のある最小の差」を10ポイントとしてよいか。
-- 人の評価を行うか。行うなら誰に頼むか。
-- 本人のデータを使う試験をするか。この計画には含めていない。
+- The cost limit and the environment for using the API.
+- Whether 10 points is acceptable as the "smallest meaningful difference".
+- Whether to do human evaluation and, if so, whom to ask.
+- Whether to do trials that use the owner's own data. They are not included in this plan.

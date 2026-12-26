@@ -1,268 +1,268 @@
-# A. 人間の性格・価値・動機づけ・探索・休息(R0 文献マップ)
+# A. Human personality, values, motivation, exploration and rest (R0 literature map)
 
-調査日 2026-12-26。数値はすべて、実際に開いたページから取った。ページは要約モデル経由で読んでいるため、論文に引用する前に数値を原文と照合すること。「本文」は公開全文を開いたという意味で、長い論文は末尾を読んでいない(該当項目に明記)。取得回数の上限に達し、開けなかったものは「未確認」とし、数値を書いていない。
-人間の効果量は LLM エージェントの期待値ではなく、比較用の目安として扱う。
+Survey date 2026-12-26. All numbers come from pages that were actually opened. The pages were read through a summarizing model, so check the numbers against the originals before citing them in a paper. "Body" means that the public full text was opened; for long papers the end was not read (stated in the relevant items). Items that could not be opened because the fetch limit was reached are marked "Unconfirmed" and have no numbers.
+Human effect sizes are treated as a guide for comparison, not as expected values for LLM agents.
 
-## 特性・状態・行動
+## Traits, states and behavior
 
-### [A01] Fleeson & Gallagher (2009) ビッグファイブの位置と、行動における特性表出の分布(15 の経験サンプリング研究の統合)
-- 掲載先と状態: Journal of Personality and Social Psychology 97(6), 1097-1114(査読済み)
+### [A01] Fleeson & Gallagher (2009) Big Five standing and the distribution of trait expression in behavior (synthesis of 15 experience-sampling studies)
+- Venue and status: Journal of Personality and Social Psychology 97(6), 1097-1114 (peer reviewed)
 - URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC2791901
-- 確認: 本文(末尾は未読)
-- 主な結果: 495 人・21,871 報告。質問紙特性と「平均状態」の相関は r = .42(外向性)から .56(知性)。無作為に選んだ単一状態では r = .18 から .37。分散の人内割合は外向性 78%、誠実性 75%、協調性 63%、情緒安定性 62%、知性 49%。
-- 限界・反対の証拠: 「行動」は本人の状態自己報告で、観察された選択ではない。主に大学生。短期間。
-- この計画への含意: 1 回の選択で個体差を判定せず、多数の場面で反復して平均と分布の両方を比べる。人内分散が大きいこと自体は失敗ではない。
+- Checked: body (end not read)
+- Main results: 495 people, 21,871 reports. The correlation between questionnaire traits and the "average state" was r = .42 (extraversion) to .56 (intellect). For a randomly chosen single state it was r = .18 to .37. The within-person share of variance was 78% for extraversion, 75% for conscientiousness, 63% for agreeableness, 62% for emotional stability and 49% for intellect.
+- Limits and contrary evidence: "behavior" is the person's self-report of their state, not an observed choice. Mainly university students. Short periods.
+- Implication for this plan: do not judge individual differences from one choice; repeat over many scenes and compare both the mean and the distribution. Large within-person variance is not in itself a failure.
 
-### [A02] Mischel & Shoda (1995) 性格の認知・感情システム理論
-- 掲載先と状態: Psychological Review(査読済み)
+### [A02] Mischel & Shoda (1995) A cognitive-affective system theory of personality
+- Venue and status: Psychological Review (peer reviewed)
 - URL: https://pubmed.ncbi.nlm.nih.gov/7740090/
-- 確認: 未確認(ページは開いたが書誌も要旨も表示されず。PDF も取得できず)
-- 主な結果: 未確認のため数値なし。一般に、個体差は平均だけでなく「この状況ならこうする(if-then)」という型に表れるとする理論として引かれる。
-- 限界・反対の証拠: if-then 型の安定性の大きさと追試は、この調査では検証できていない。
-- この計画への含意: 主指標に「個体×状況」の交互作用を加える案の根拠候補だが、引用前に原文確認が必要。
+- Checked: unconfirmed (the page was opened but showed neither the record nor the abstract; the PDF could not be obtained either)
+- Main results: no numbers, because unconfirmed. It is generally cited as a theory that individual differences appear not only in means but in patterns of "in this situation, do this" (if-then).
+- Limits and contrary evidence: how stable if-then patterns are, and whether they replicate, was not verified in this survey.
+- Implication for this plan: a candidate ground for adding an "individual x situation" interaction to the main metrics, but the original must be checked before citing it.
 
-### [A03] Soto (2019) 性格特性と人生の結果の関連はどれほど再現するか
-- 掲載先と状態: Psychological Science 30(5)(査読済み)
+### [A03] Soto (2019) How replicable are links between personality traits and consequential life outcomes?
+- Venue and status: Psychological Science 30(5) (peer reviewed)
 - URL: https://www.psychologicalscience.org/journals/psychological-science/0956797619831612/
-- 確認: 要旨のみ
-- 主な結果: 78 の関連を事前登録で追試(標本中央値 N = 1,504)。87% が予想方向に有意。効果の大きさは元の 77% 程度。
-- 限界・反対の証拠: 対象は人生の結果であり、その場の行動選択ではない。元の効果は過大だった。
-- この計画への含意: 特性の予測力は「ある」が、先行研究の効果量は割り引いて検出力を計算する。
+- Checked: abstract only
+- Main results: preregistered replication of 78 associations (median sample N = 1,504). 87% were significant in the expected direction. Effects were about 77% of the original size.
+- Limits and contrary evidence: the target is life outcomes, not choices made on the spot. The original effects were overestimated.
+- Implication for this plan: traits do have predictive power, but compute statistical power with the effect sizes of earlier studies discounted.
 
-### [A04] Dang, King & Inzlicht (2020) 自己報告と行動測定はなぜ弱くしか相関しないか
-- 掲載先と状態: Trends in Cognitive Sciences 24(4), 267-269(査読済み・短い論考)
+### [A04] Dang, King & Inzlicht (2020) Why are self-report and behavioral measures weakly correlated?
+- Venue and status: Trends in Cognitive Sciences 24(4), 267-269 (peer reviewed, short essay)
 - URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC7977810
-- 確認: 本文
-- 主な結果: 同じ構成概念の自己報告と行動測定の平均相関は 0 から 0.20(自己制御、感情知能、共感、リスク選好、創造性)。
-- 限界・反対の証拠: 原因を行動課題の信頼性の低さと反応過程の違いに求める論考で、新規データではない。
-- この計画への含意: エージェントが質問紙で性格どおりに答えることを、行動に個体差が出た証拠にしない。
+- Checked: body
+- Main results: the average correlation between self-report and behavioral measures of the same construct is 0 to 0.20 (self-control, emotional intelligence, empathy, risk preference, creativity).
+- Limits and contrary evidence: an essay that attributes this to the low reliability of behavioral tasks and to different response processes. No new data.
+- Implication for this plan: an agent answering a questionnaire in line with its personality is not taken as evidence of individual differences in behavior.
 
-### [A05] Frey, Pedroni, Mata, Rieskamp & Hertwig (2017) リスク選好は主要な心理特性と同じ計量構造を持つ
-- 掲載先と状態: Science Advances 3(10), e1701381(査読済み)
+### [A05] Frey, Pedroni, Mata, Rieskamp & Hertwig (2017) Risk preference shares the psychometric structure of major psychological traits
+- Venue and status: Science Advances 3(10), e1701381 (peer reviewed)
 - URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC5627985
-- 確認: 本文(末尾は未読)
-- 主な結果: N = 1,507、39 測度。自己報告と行動測度の相関は平均 0.06。6 か月再検査(n = 109)は自己報告 0.68、行動測度 0.46、一般因子 R は 0.85。
-- 限界・反対の証拠: リスク領域のみ。行動課題の低い信頼性が相関を下げている。
-- この計画への含意: 行動課題ごとに再検査信頼性を先に測り、信頼性の低い課題を個体差の主指標から外す。
+- Checked: body (end not read)
+- Main results: N = 1,507, 39 measures. The correlation between self-report and behavioral measures averaged 0.06. The 6-month retest (n = 109) was 0.68 for self-report, 0.46 for behavioral measures and 0.85 for the general factor R.
+- Limits and contrary evidence: the risk domain only. The low reliability of behavioral tasks lowers the correlations.
+- Implication for this plan: measure retest reliability of each behavioral task first, and remove tasks with low reliability from the main metrics of individual differences.
 
-## 測定尺度と次元
+## Scales and dimensions
 
-### [A06] Kajonius & Johnson (2019) 公有の IPIP-NEO-120 の構造評価
-- 掲載先と状態: Europe's Journal of Psychology(査読済み、CC BY 4.0)
+### [A06] Kajonius & Johnson (2019) Assessing the structure of the public-domain IPIP-NEO-120
+- Venue and status: Europe's Journal of Psychology (peer reviewed, CC BY 4.0)
 - URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC7871748
-- 確認: 本文
-- 主な結果: N = 320,128(米国の志願者、平均 28.1 歳)。下位尺度の平均 α = .78、30 のうち 4 つが .70 未満。二次因子モデルの適合は「せいぜい許容範囲」(多くが RMSEA > .05、CFI/TLI < .90)。
-- 限界・反対の証拠: 代表標本ではない。謙虚さは協調性からほぼ切り離され、開放性の一部の下位尺度は負荷が弱い。原著の Johnson (2014) は開いていない。
-- この計画への含意: 使うのは 5 領域を主とし、下位 30 尺度を個別に操作したと主張しない。
+- Checked: body
+- Main results: N = 320,128 (US volunteers, mean age 28.1). Mean α of the facets = .78, with 4 of the 30 below .70. The fit of the second-order factor model is "acceptable at best" (many RMSEA > .05, CFI/TLI < .90).
+- Limits and contrary evidence: not a representative sample. Modesty is almost detached from agreeableness, and some openness facets have weak loadings. The original, Johnson (2014), was not opened.
+- Implication for this plan: mainly use the 5 domains, and do not claim to have manipulated the 30 facets separately.
 
-### [A07] International Personality Item Pool 利用許諾ページ
-- 掲載先と状態: 公式サイト
+### [A07] International Personality Item Pool permission page
+- Venue and status: official site
 - URL: https://ipip.ori.org/newPermission.htm
-- 確認: 本文
-- 主な結果: 項目・尺度は公有で、商用・非商用を問わず誰でも使え、許可の連絡も不要と明記。
-- 限界・反対の証拠: 翻訳版の権利は、このページの確認範囲では不明。公開項目なので LLM の学習データに含まれている可能性がある(推測)。
-- この計画への含意: IPIP-NEO-120 は公開リポジトリに同梱できるが、訓練データ汚染を避けるため言い換え項目と行動課題を併用する。
+- Checked: body
+- Main results: states that items and scales are in the public domain, that anyone may use them commercially or not, and that no request for permission is needed.
+- Limits and contrary evidence: the rights to translated versions are unclear from what was checked on this page. Because the items are public, they may be in LLM training data (a guess).
+- Implication for this plan: IPIP-NEO-120 can be bundled in a public repository, but to avoid contamination from training data, use reworded items and behavioral tasks alongside.
 
-### [A08] Lee & Ashton HEXACO-PI-R 公式サイト
-- 掲載先と状態: 公式サイト(© 2009 Kibeom Lee & Michael C. Ashton)
+### [A08] Lee & Ashton HEXACO-PI-R official site
+- Venue and status: official site (© 2009 Kibeom Lee & Michael C. Ashton)
 - URL: https://hexaco.org/hexaco-inventory
-- 確認: 本文
-- 主な結果: 無料なのは非営利の学術研究のみ。学術以外は著者へ連絡。一般公開のオンライン調査・アプリは、パスワード保護か検索されない状態でなければ不可。
-- 限界・反対の証拠: 公有ではなく、項目を公開リポジトリに置くことの可否は明記を確認できていない。
-- この計画への含意: HEXACO の項目文は同梱しない。正直・謙虚さが必要なら IPIP 側の代替尺度を検討する。
+- Checked: body
+- Main results: free only for non-profit academic research. Others must contact the authors. Public online surveys and apps are not allowed unless password protected or not discoverable by search.
+- Limits and contrary evidence: not in the public domain. We could not confirm a statement on whether items may be put in a public repository.
+- Implication for this plan: do not bundle HEXACO item text. If honesty-humility is needed, consider an alternative scale from IPIP.
 
-### [A09] Zettler, Thielmann, Hilbig & Moshagen (2020) HEXACO の法則的関係網
-- 掲載先と状態: Perspectives on Psychological Science 15(3)(査読済み)
+### [A09] Zettler, Thielmann, Hilbig & Moshagen (2020) The nomological net of the HEXACO model
+- Venue and status: Perspectives on Psychological Science 15(3) (peer reviewed)
 - URL: https://www.psychologicalscience.org/journals/perspectives/1745691619895036/
-- 確認: 要旨のみ
-- 主な結果: 426 のメタ分析、436 標本、3,893 効果量。各次元が 1 つの領域に対応(正直・謙虚さ=搾取、情動性=不安、外向性=社交、協調性=妨害、誠実性=義務、開放性=探索)。
-- 限界・反対の証拠: 著者らは HEXACO 研究の当事者。要旨に個別の効果量はなく、行動測度だけの値は未確認。
-- この計画への含意: 特性ごとに「差が出るはずの場面」と「出ないはずの場面」を事前に決め、弁別性を検定できる。
+- Checked: abstract only
+- Main results: 426 meta-analyses, 436 samples, 3,893 effect sizes. Each dimension corresponds to one domain (honesty-humility = exploitation, emotionality = insecurity, extraversion = sociality, agreeableness = obstruction, conscientiousness = duty, openness = exploration).
+- Limits and contrary evidence: the authors are themselves part of HEXACO research. The abstract has no individual effect sizes, and values for behavioral measures alone are unconfirmed.
+- Implication for this plan: decide in advance, for each trait, "scenes where a difference should appear" and "scenes where it should not", so that discriminant validity can be tested.
 
-### [A10] Thielmann, Spadaro & Balliet (2020) 性格と向社会行動:理論枠組みとメタ分析
-- 掲載先と状態: Psychological Bulletin(DOI 10.1037/bul0000217、査読済み)
+### [A10] Thielmann, Spadaro & Balliet (2020) Personality and prosocial behavior: a theoretical framework and meta-analysis
+- Venue and status: Psychological Bulletin (DOI 10.1037/bul0000217, peer reviewed)
 - URL: https://zenodo.org/record/3731374
-- 確認: 要旨のみ(PDF は読めず)
-- 主な結果: 770 研究・3,523 効果、6 種の経済ゲーム、広い特性 8・狭い特性 43。向社会行動に関わる特性の多くは「搾取できる機会」がある場面で働く。
-- 限界・反対の証拠: 特性ごとの相関の値は未確認。
-- この計画への含意: 性格差は状況が許すときだけ表れるので、選択肢に性格と関わる誘因(搾取・報復など)を必ず組み込む。
+- Checked: abstract only (the PDF could not be read)
+- Main results: 770 studies, 3,523 effects, 6 kinds of economic game, 8 broad traits and 43 narrow traits. Many of the traits involved in prosocial behavior operate in situations that offer "an opportunity to exploit".
+- Limits and contrary evidence: correlation values per trait are unconfirmed.
+- Implication for this plan: personality differences appear only when the situation allows, so always build incentives related to personality (exploitation, retaliation and so on) into the options.
 
-### [A11] DeYoung (2015) サイバネティック・ビッグファイブ理論(CB5T)
-- 掲載先と状態: Journal of Research in Personality 56, 33-58(査読済み・理論)
+### [A11] DeYoung (2015) Cybernetic Big Five Theory (CB5T)
+- Venue and status: Journal of Research in Personality 56, 33-58 (peer reviewed, theory)
 - URL: https://experts.umn.edu/en/publications/cybernetic-big-five-theory/
-- 確認: 要旨のみ
-- 主な結果: 個体差を「特性」(目標追求機構のパラメータ)と「特徴的適応」(状況で形づくられた目標・解釈・方略)に分ける。効果量の報告はない。
-- 限界・反対の証拠: 統合理論であり、個々の機構対応が検証済みという意味ではない。
-- この計画への含意: 遅く動くパラメータ(特性)と、出来事で変わる目標・解釈・方略(適応)を別の変数にする設計の、最も直接の理論的根拠。
+- Checked: abstract only
+- Main results: divides individual differences into "traits" (parameters of goal-pursuit mechanisms) and "characteristic adaptations" (goals, interpretations and strategies shaped by circumstances). No effect sizes are reported.
+- Limits and contrary evidence: an integrating theory; this does not mean each mapping to a mechanism has been verified.
+- Implication for this plan: the most direct theoretical ground for a design that keeps slow parameters (traits) and goals, interpretations and strategies that change with events (adaptations) in separate variables.
 
-## 安定性と変化
+## Stability and change
 
-### [A12] Bleidorn, Schwaba, Zheng, Hopwood, Sosa, Roberts & Briley (2022) 性格の安定性と変化:縦断研究のメタ分析
-- 掲載先と状態: Psychological Bulletin 148(7-8), 588-619(査読済み)
-- URL: https://pesquisa.bvsalud.org/ses/resource/pt/mdl-35834197 (要旨)、https://www.gwern.net/doc/psychology/personality/2022-bleidorn.pdf (本文)
-- 確認: 本文(末尾は未読)
-- 主な結果: 順位安定性 189 研究・N = 178,503、平均水準の変化 276 研究・N = 242,542。自己報告の順位安定性 r = .608 [.579, .637]。約 25 歳で頭打ちとなり、25 歳から 60 歳の増加は約 .035。生涯の累積変化は情緒安定性が約 1.5 SD、誠実性が約 1 SD(概数)。
-- 限界・反対の証拠: 西洋に偏り、高齢期が少ない。調整変数が説明する異質性は安定性で約 50%、平均水準変化で約 5%。狭い下位尺度は広い領域より不安定。
-- この計画への含意: 人間の特性変化は年単位なので、数十回の出来事で特性値が大きく動くエージェントは「人間らしい成長」ではなくドリフトと判定する。
+### [A12] Bleidorn, Schwaba, Zheng, Hopwood, Sosa, Roberts & Briley (2022) Personality stability and change: a meta-analysis of longitudinal studies
+- Venue and status: Psychological Bulletin 148(7-8), 588-619 (peer reviewed)
+- URL: https://pesquisa.bvsalud.org/ses/resource/pt/mdl-35834197 (abstract), https://www.gwern.net/doc/psychology/personality/2022-bleidorn.pdf (body)
+- Checked: body (end not read)
+- Main results: rank-order stability, 189 studies, N = 178,503; mean-level change, 276 studies, N = 242,542. Rank-order stability of self-report r = .608 [.579, .637]. It levels off at about age 25, and the increase from 25 to 60 is about .035. Cumulative change over life is about 1.5 SD for emotional stability and about 1 SD for conscientiousness (approximate).
+- Limits and contrary evidence: biased toward the West, with little on old age. Moderators explain about 50% of heterogeneity for stability and about 5% for mean-level change. Narrow facets are less stable than broad domains.
+- Implication for this plan: human trait change happens over years, so an agent whose trait values move a lot after a few dozen events is judged to be drifting, not "growing like a human".
 
-### [A13] Bühler, Orth, Bleidorn, Weber, Kretzschmar, Scheling & Hopwood (2024) 人生の出来事と性格変化:系統的レビューとメタ分析
-- 掲載先と状態: European Journal of Personality(査読済み、事前登録)
+### [A13] Bühler, Orth, Bleidorn, Weber, Kretzschmar, Scheling & Hopwood (2024) Life events and personality change: a systematic review and meta-analysis
+- Venue and status: European Journal of Personality (peer reviewed, preregistered)
 - URL: https://boris.unibe.ch/185539/1/B_hler_et_al_2023_EJP.pdf
-- 確認: 本文(末尾は未読)
-- 主な結果: 44 研究、89 標本、519 効果量、121,187 人。標準化平均変化の絶対値は恋愛領域で約 0.00-0.34、仕事領域で 0.01-0.28。例:初就職→誠実性 0.276(ただし N = 612)、結婚→開放性 -0.175。最大の 0.337 は性格特性ではなく生活満足度。死別に有意な個別効果なし。
-- 限界・反対の証拠: 比較群があるのは 33% のみ。96% が西洋、全て自己報告。Egger 検定が有意(p = .003)で異質性も大きい。
-- この計画への含意: 出来事による変化を示すには、出来事なしの対照群が必須であり、期待する特性変化は小さく置く。
+- Checked: body (end not read)
+- Main results: 44 studies, 89 samples, 519 effect sizes, 121,187 people. The absolute standardized mean change was about 0.00-0.34 in the love domain and 0.01-0.28 in the work domain. Examples: first job → conscientiousness 0.276 (but N = 612), marriage → openness -0.175. The largest, 0.337, is life satisfaction, not a personality trait. No significant individual effect of bereavement.
+- Limits and contrary evidence: only 33% have a comparison group. 96% are Western and all are self-report. Egger's test is significant (p = .003) and heterogeneity is large.
+- Implication for this plan: to show change caused by events, a control group without events is mandatory, and the expected trait change is set small.
 
-### [A14] Haehner, Krämer, Wright & Bleidorn (2025) 人生の出来事と性格特性の変化:協調データ分析
-- 掲載先と状態: European Journal of Personality(査読済み、確認時の表示は先行公開)
+### [A14] Haehner, Krämer, Wright & Bleidorn (2025) Life events and changes in personality traits: a coordinated data analysis
+- Venue and status: European Journal of Personality (peer reviewed; shown as advance publication when checked)
 - URL: https://www.diw.de/de/diw_01.c.975166.de/s_15673.html
-- 確認: 要旨のみ
-- 主な結果: 7 つの大規模パネル、N = 196,256。出来事に伴うビッグファイブ変化は平均 b_std = 0.05 と小さい。就職→誠実性・情緒安定性の上昇、結婚→開放性の低下は一貫。
-- 限界・反対の証拠: 変化は自尊心と同程度で、生活満足度より小さい。
-- この計画への含意: A13 より新しく大きい証拠でも効果は小さい。変化の主指標は特性値ではなく、出来事に関係する目標・信念・方略に置く。
+- Checked: abstract only
+- Main results: 7 large panels, N = 196,256. Big Five change with events is small, averaging b_std = 0.05. Consistent findings are employment → higher conscientiousness and emotional stability, and marriage → lower openness.
+- Limits and contrary evidence: the change is about the same as for self-esteem and smaller than for life satisfaction.
+- Implication for this plan: even with newer and larger evidence than A13, the effect is small. The main metric of change is placed not on trait values but on goals, beliefs and strategies related to the event.
 
-### [A15] Küchler, Borgdorf, Aguilar-Raab & Wrzus (2025) 省察過程が成人の社会・情動特性の発達に与える影響:2 つの多方法研究
-- 掲載先と状態: Journal of Personality 94(1), 60-80(査読済み、doi:10.1111/jopy.13016)
+### [A15] Küchler, Borgdorf, Aguilar-Raab & Wrzus (2025) Effects of reflective processes on the development of adults' social and emotional traits: two multi-method studies
+- Venue and status: Journal of Personality 94(1), 60-80 (peer reviewed, doi:10.1111/jopy.13016)
 - URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC12780306/
-- 確認: 本文(末尾は未読)
-- 主な結果: 研究1(6 か月間隔の 2 時点、615 人→309 人)で、過去の自分との比較の頻度が自己報告の情緒安定性の上昇を予測(b = .055, p = .010)、他者との比較も同様(b = .048, p = .023)。外向性と潜在測度には効果なし。研究2(実験、231 人)で自己報告の情緒安定性(b = .057)と外向性(b = .047)は上昇したが、潜在的な情緒安定性は仮説と逆に低下(b = -.041, p = .046)、潜在的な外向性は不変。
-- 限界・反対の証拠: 研究1は相関研究で脱落が大きい(米国 73%)。研究2は両群が同じストレス・対人手続きを受け、省察だけの効果を分離できない。操作確認でも比較の報告に群間差なし。
-- この計画への含意: 人間でも、比較の頻度は質問紙の値とだけ小さく関連した。省察だけの効果は分けられておらず、行動は測っていない。エージェントでは「省察なしで同じ出来事を経験した群」を置き、自己記述ではなく行動の変化で判定する。
+- Checked: body (end not read)
+- Main results: in study 1 (2 time points 6 months apart, 615 people → 309 people), the frequency of comparison with one's past self predicted a rise in self-reported emotional stability (b = .055, p = .010), and comparison with others did so too (b = .048, p = .023). There was no effect on extraversion or on implicit measures. In study 2 (experiment, 231 people), self-reported emotional stability (b = .057) and extraversion (b = .047) rose, but implicit emotional stability fell, contrary to the hypothesis (b = -.041, p = .046), and implicit extraversion did not change.
+- Limits and contrary evidence: study 1 is correlational with large dropout (73% in the US). In study 2 both groups went through the same stress and interpersonal procedures, so the effect of reflection alone cannot be separated. The manipulation check also showed no group difference in reported comparison.
+- Implication for this plan: even in people, the frequency of comparison was related only weakly, and only to questionnaire values. The effect of reflection alone is not separated, and behavior was not measured. For agents, include "a group that went through the same events without reflection", and judge by change in behavior rather than self-description.
 
-## 価値と行動
+## Values and behavior
 
-### [A16] Bardi & Schwartz (2003) 価値と行動:関係の強さと構造
-- 掲載先と状態: Personality and Social Psychology Bulletin 29(10), 1207-1220(査読済み)
+### [A16] Bardi & Schwartz (2003) Values and behavior: strength and structure of relations
+- Venue and status: Personality and Social Psychology Bulletin 29(10), 1207-1220 (peer reviewed)
 - URL: https://cris.huji.ac.il/en/publications/values-and-behavior-strength-and-structure-of-relations/
-- 確認: 要旨のみ
-- 主な結果: 3 研究。行動との関係は刺激・伝統で強く、快楽・権力・普遍主義・自己決定で中程度、安全・同調・達成・博愛ではわずか。規範圧力が関係を隠すと示唆。
-- 限界・反対の証拠: 要旨に相関の値はない。対象は日常的に繰り返す行動。
-- この計画への含意: 価値の効果は一律ではないので、差の出やすい刺激・伝統を陽性対照、博愛・安全を難しい条件に使う。
+- Checked: abstract only
+- Main results: 3 studies. The relation to behavior is strong for stimulation and tradition, medium for hedonism, power, universalism and self-direction, and slight for security, conformity, achievement and benevolence. It suggests that normative pressure hides the relation.
+- Limits and contrary evidence: the abstract has no correlation values. The subject is behavior repeated in daily life.
+- Implication for this plan: the effect of values is not uniform, so use stimulation and tradition, where differences appear easily, as positive controls, and benevolence and security as hard conditions.
 
-### [A17] Lee, Bardi, Gerrans, Sneddon, van Herk, Evers & Schwartz (2022) 価値と行動の関係は従来の想定より強いか
-- 掲載先と状態: European Journal of Personality 36(2), 133-148(査読済み)
+### [A17] Lee, Bardi, Gerrans, Sneddon, van Herk, Evers & Schwartz (2022) Are value-behavior relations stronger than previously thought?
+- Venue and status: European Journal of Personality 36(2), 133-148 (peer reviewed)
 - URL: https://journals.sagepub.com/doi/full/10.1177/08902070211002965
-- 確認: 本文(末尾は未読)
-- 主な結果: 第1部は分析対象 5,348 人で、価値と行動の r = .136-.551。動物への普遍主義では分位相関が 10 分位 .334 から 90 分位 .738。制約の強い支出では r = .088-.090、90 分位でも .172-.187。
-- 限界・反対の証拠: オーストラリア 1 国。高い相関は「価値を表すために選ばれた行動」の値で、支出では小さい。
-- この計画への含意: 価値の効果は、その価値が本人にとって重要なときと状況制約が弱いときに大きい。中庸な値の人物では差が出ないと予想しておく。
+- Checked: body (end not read)
+- Main results: part 1 analyzed 5,348 people; values and behavior correlated at r = .136-.551. For universalism toward animals, the quantile correlation went from .334 at the 10th percentile to .738 at the 90th. For spending, which is strongly constrained, r = .088-.090, and .172-.187 even at the 90th percentile.
+- Limits and contrary evidence: Australia only. The high correlations are for "behavior chosen to express the value"; they are small for spending.
+- Implication for this plan: the effect of a value is large when the value is important to the person and when situational constraints are weak. Expect no difference in people with moderate values.
 
-### [A18] Skimina, Cieciuch, Schwartz, Davidov & Algesheimer (2019) 日常行動における価値の行動的特徴
-- 掲載先と状態: Frontiers in Psychology 10, 281(査読済み)
+### [A18] Skimina, Cieciuch, Schwartz, Davidov & Algesheimer (2019) Behavioral signatures of values in everyday behavior
+- Venue and status: Frontiers in Psychology 10, 281 (peer reviewed)
 - URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC6401649
-- 確認: 本文(研究2は未読)
-- 主な結果: 研究1(N = 703)。単一行動との相関は大半が弱い。最も強い 10 行動の集計で .25-.45、平均 .32。19 価値のうち明瞭な特徴があるのは 4、弱いのが 6、なしが 9。
-- 限界・反対の証拠: 上位 10 行動を選んだ後の値なので過大になりやすい。若年に偏り、自己報告。
-- この計画への含意: 19 価値を全て入れても半分は行動から識別できない恐れがあり、少数の価値に絞る。
+- Checked: body (study 2 not read)
+- Main results: study 1 (N = 703). Most correlations with single behaviors are weak. Aggregating the 10 strongest behaviors gives .25-.45, mean .32. Of 19 values, 4 have a clear signature, 6 a weak one and 9 none.
+- Limits and contrary evidence: the values are computed after choosing the top 10 behaviors, so they tend to be overestimated. Biased toward young people, and self-report.
+- Implication for this plan: even if all 19 values are put in, half may be impossible to identify from behavior, so narrow to a few values.
 
-(価値と行動の関係だけを扱う大規模メタ分析は、今回の検索では見つけられなかった。「存在しない」という意味ではない。)
+(We did not find in this search a large meta-analysis dealing only with the relation between values and behavior. This does not mean that none exists.)
 
-## 欲求充足
+## Need satisfaction
 
-### [A19] Chen, Vansteenkiste ほか (2015) 4 文化における基本的心理欲求の充足・不満・強さ(BPNSFS)
-- 掲載先と状態: Motivation and Emotion 39(2), 216-236(査読済み)
+### [A19] Chen, Vansteenkiste et al. (2015) Satisfaction, frustration and strength of basic psychological needs across four cultures (BPNSFS)
+- Venue and status: Motivation and Emotion 39(2), 216-236 (peer reviewed)
 - URL: https://acuresearchbank.acu.edu.au/item/87q62/basic-psychological-need-satisfaction-need-frustration-and-need-strength-across-four-cultures
-- 確認: 要旨のみ
-- 主な結果: 研究1 N = 685(ベルギー・中国)、研究2 N = 1,051(ベルギー・中国・米国・ペルー)。自律・有能・関係の 3 欲求の充足がそれぞれ独自に幸福感を予測。
-- 限界・反対の証拠: 予測対象は幸福感で、行動選択ではない。若年に偏る。測定への批判は A20。尺度の利用条件は未確認。
-- この計画への含意: 自己決定理論は「欲求が満たされると気分がよい」の根拠にはなるが、「欲求変数が選択を変える」の直接の根拠にはならない。
+- Checked: abstract only
+- Main results: study 1 N = 685 (Belgium, China), study 2 N = 1,051 (Belgium, China, US, Peru). Satisfaction of each of the 3 needs, autonomy, competence and relatedness, uniquely predicted well-being.
+- Limits and contrary evidence: what is predicted is well-being, not choice of action. Biased toward young people. For criticism of the measure see A20. Terms of use of the scale are unconfirmed.
+- Implication for this plan: self-determination theory supports "one feels better when needs are satisfied", but is not direct support for "need variables change choices".
 
-### [A20] Murphy, Watts, Baker, Don, Jolink & Algoe (2023) BPNSFS はおそらく欲求不満を妥当に測っていない
-- 掲載先と状態: Psychological Assessment 35(2), 127-139(査読済み、2022 年先行公開。巻頁は検索結果の表示による)
+### [A20] Murphy, Watts, Baker, Don, Jolink & Algoe (2023) The BPNSFS probably do not validly measure need frustration
+- Venue and status: Psychological Assessment 35(2), 127-139 (peer reviewed, published in advance in 2022; volume and pages as shown in search results)
 - URL: https://read.qxmd.com/read/36442044/the-basic-psychological-need-satisfaction-and-frustration-scales-probably-do-not-validly-measure-need-frustration
-- 確認: 要旨のみ
-- 主な結果: 8 標本。充足と不満が別因子に見えるのは、主に項目の向き(肯定・否定)による方法上の人工物だろうと結論。
-- 限界・反対の証拠: 著者自身も「おそらく」と限定。個別の統計は未確認。
-- この計画への含意: 「充足」と「不満」を独立した 2 変数にせず、まず欲求ごとに 1 変数とし、分ける利得があるときだけ増やす。
+- Checked: abstract only
+- Main results: 8 samples. Concludes that satisfaction and frustration look like separate factors probably mainly because of a method artifact from the direction of the items (positive or negative).
+- Limits and contrary evidence: the authors themselves limit the claim with "probably". Individual statistics are unconfirmed.
+- Implication for this plan: do not make "satisfaction" and "frustration" 2 independent variables; start with 1 variable per need, and add more only when separating brings a benefit.
 
-## 好奇心と探索
+## Curiosity and exploration
 
-### [A21] Wilson, Geana, White, Ludvig & Cohen (2014) 人は方向づけ探索とランダム探索の両方を使う
-- 掲載先と状態: Journal of Experimental Psychology: General143(6), 2074-2081(査読済み)
+### [A21] Wilson, Geana, White, Ludvig & Cohen (2014) Humans use directed and random exploration
+- Venue and status: Journal of Experimental Psychology: General 143(6), 2074-2081 (peer reviewed)
 - URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC5635655
-- 確認: 本文
-- 主な結果: 分析 30 人。残り回数 1 回より 6 回の条件で、情報ボーナスが増加(t(29) = 5.05、30 人中 25 人)、決定ノイズも増加(F(1,119) = 65.97、30 人中 28 人)。
-- 限界・反対の証拠: 1 大学の学生のみ。補足実験で 6 回と 11 回に差なし。ノイズの源は不明。個体差の研究ではない。
-- この計画への含意: LLM の温度を上げてもランダム探索しか増えない。好奇心の実装は、残り1回と複数回とで情報ボーナスが違うかで検証する。回数とともに増え続けることは条件にしない。
+- Checked: body
+- Main results: 30 people analyzed. With 6 choices left rather than 1, the information bonus increased (t(29) = 5.05, 25 of 30 people), and so did decision noise (F(1,119) = 65.97, 28 of 30 people).
+- Limits and contrary evidence: students of one university only. In a supplementary experiment there was no difference between 6 and 11 choices. The source of the noise is unknown. Not a study of individual differences.
+- Implication for this plan: raising an LLM's temperature increases only random exploration. Verify an implementation of curiosity by whether the information bonus differs between 1 and several choices left. Do not require it to keep increasing with the number.
 
-### [A22] Anvari, Billinger, Analytis, Franco & Marchiori (2024) 探索傾向の測度の収束妥当性・領域一般性・時間的安定性
-- 掲載先と状態: Nature Communications(査読済み)
+### [A22] Anvari, Billinger, Analytis, Franco & Marchiori (2024) Convergent validity, domain generality and temporal stability of measures of the tendency to explore
+- Venue and status: Nature Communications (peer reviewed)
 - URL: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11375013/
-- 確認: 本文(末尾は未読)
-- 主な結果: 678 人、約 1 か月後の再検査 254 人。行動測度間の収束妥当性はほぼなし(正で有意な課題間相関は r = .23 と .17 のみ)。自己報告と行動も、結論の出ない少数を除き相関なし。再検査は行動 .44-.69、自己報告 .59-.77(本文と表で上限が不一致)。
-- 限界・反対の証拠: 「一般的な探索傾向」のモデルは適合せず、課題内では安定、課題間では一般化しない。
-- この計画への含意: 1 つの好奇心変数が全課題の探索を動かせば、人間より一貫しすぎる。課題間相関が高いことを人間らしさの証拠にしない。
+- Checked: body (end not read)
+- Main results: 678 people, 254 retested about 1 month later. Almost no convergent validity among behavioral measures (the only positive, significant correlations between tasks were r = .23 and .17). Self-report and behavior did not correlate either, apart from a few inconclusive cases. Retest was .44-.69 for behavior and .59-.77 for self-report (the upper limit differs between text and table).
+- Limits and contrary evidence: the model of a "general tendency to explore" did not fit; it is stable within a task and does not generalize between tasks.
+- Implication for this plan: if one curiosity variable drives exploration in every task, it is too consistent compared with people. Do not take a high correlation between tasks as evidence of being human-like.
 
-### [A23] Witte, Thalmann & Schulz (2025) モデルに基づく探索は課題間で測れるが、性格・精神医学的評価とは結びつかない
-- 掲載先と状態: Scientific Reports 15, 27479(査読済み)
+### [A23] Witte, Thalmann & Schulz (2025) Model-based exploration is measurable across tasks but not linked to personality and psychiatric assessments
+- Venue and status: Scientific Reports 15, 27479 (peer reviewed)
 - URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC12304400/
-- 確認: 本文(出典照合の担当が確認)
-- 主な結果: 236人、6週後に175人。同じ方略でも課題間の相関はごく小さく、A22 と同じ向き。モデルを簡素にすると、価値に導かれる探索と方向づけ探索の2因子が出た。自己報告の探索や気分とは有意な関連なし。
-- 限界・反対の証拠: 方向づけ探索の因子が得られたのは2回目だけ。
-- この計画への含意: 好奇心を1つの値にしない。2因子の見方も候補に残す。
+- Checked: body (checked by the person in charge of verifying sources)
+- Main results: 236 people, 175 after 6 weeks. Even for the same strategy, correlations between tasks are very small, in the same direction as A22. When the model was simplified, 2 factors appeared, value-guided exploration and directed exploration. No significant relation to self-reported exploration or mood.
+- Limits and contrary evidence: the directed exploration factor was obtained only at the second session.
+- Implication for this plan: do not make curiosity a single value. Keep the 2-factor view as a candidate too.
 
-## 退屈・休息・機会費用
+## Boredom, rest and opportunity cost
 
-### [A24] Kurzban, Duckworth, Kable & Myers (2013) 主観的努力と課題成績の機会費用モデル
-- 掲載先と状態: Behavioral and Brain Sciences 36(6)(査読済み・理論)
+### [A24] Kurzban, Duckworth, Kable & Myers (2013) An opportunity cost model of subjective effort and task performance
+- Venue and status: Behavioral and Brain Sciences 36(6) (peer reviewed, theory)
 - URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC3856320
-- 確認: 本文(末尾は未読)
-- 主な結果: 努力感は、同じ認知過程を最良の代替に使えないことの費用の信号とする。成績低下は資源枯渇ではなく再配分。魅力的な代替(例:スマートフォン)があれば成績が下がり、課題次第で 2 つ目の成績は上がることもあると予測。
-- 限界・反対の証拠: 数式モデルは例示で、著者自身が検証済みとはしていない。
-- この計画への含意: 減っていく「体力ゲージ」ではなく、代替活動の価値との比較で休息・遊びを選ばせる。両者は代替活動の価値を操作すれば区別できる。
+- Checked: body (end not read)
+- Main results: treats the feeling of effort as a signal of the cost of not using the same cognitive processes for the best alternative. A drop in performance is reallocation, not depletion of a resource. It predicts that performance falls when there is an attractive alternative (for example, a smartphone), and that, depending on the tasks, performance on a second one may even rise.
+- Limits and contrary evidence: the mathematical model is an illustration, and the authors themselves do not call it verified.
+- Implication for this plan: have the agent choose rest and play by comparison with the value of alternative activities, not by a "stamina gauge" that runs down. The two can be told apart by manipulating the value of the alternative.
 
-### [A25] Seiler, Dan, Tüscher, Loewenstein & Rumpel (2022) 退屈を誘発・定量する課題(Boredom Choice Task)
-- 掲載先と状態: Scientific Reports(査読済み)
+### [A25] Seiler, Dan, Tüscher, Loewenstein & Rumpel (2022) A task that induces and quantifies boredom (Boredom Choice Task)
+- Venue and status: Scientific Reports (peer reviewed)
 - URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC8873446
-- 確認: 本文
-- 主な結果: 4 実験(49・53・40・148 人)。人は単調な選択肢を避ける(偏りの中央値 0.12-0.30)。状態退屈との相関は探索分析 R = .30、追試 R = .32(p = .02)。AIC は全体モデル 1451、情報量のみ 1489、個人の偏りのみ 1679。
-- 限界・反対の証拠: 主に若年学生、オンラインでは弱い。探索行動そのものは測っておらず、好奇心と退屈の区別は解釈。
-- この計画への含意: 退屈は直近の経験系列のエントロピーから計算でき、LLM の自己申告に頼らず実装・検証できる。
+- Checked: body
+- Main results: 4 experiments (49, 53, 40 and 148 people). People avoid monotonous options (median bias 0.12-0.30). The correlation with state boredom was R = .30 in the exploratory analysis and R = .32 in the replication (p = .02). AIC was 1451 for the full model, 1489 for information content only and 1679 for individual bias only.
+- Limits and contrary evidence: mainly young students, and weaker online. Exploratory behavior itself was not measured, and the distinction between curiosity and boredom is an interpretation.
+- Implication for this plan: boredom can be computed from the entropy of the recent sequence of experience, and so can be implemented and verified without relying on the LLM's self-report.
 
-### [A26] Hagger, Chatzisarantis ほか (2016) 自我消耗効果の多施設事前登録追試
-- 掲載先と状態: Perspectives on Psychological Science 11(4), 546-573(査読済み)
+### [A26] Hagger, Chatzisarantis et al. (2016) A multilab preregistered replication of the ego-depletion effect
+- Venue and status: Perspectives on Psychological Science 11(4), 546-573 (peer reviewed)
 - URL: https://research-portal.uu.nl/en/publications/a-multilab-preregistered-replication-of-the-ego-depletion-effect/
-- 確認: 要旨のみ
-- 主な結果: 23 研究室、N = 2,141。効果は d = 0.04、95% CI [-0.07, 0.15] で、ゼロと区別できない。
-- 限界・反対の証拠: 特定の課題手続きの追試であり、長時間作業の疲労全般を否定するものではない。後続の多施設検証は A27(未確認)。
-- この計画への含意: 自己制御が資源のように枯渇するという前提を既定の機構に置かない。
+- Checked: abstract only
+- Main results: 23 laboratories, N = 2,141. The effect is d = 0.04, 95% CI [-0.07, 0.15], indistinguishable from zero.
+- Limits and contrary evidence: a replication of a particular task procedure; it does not deny fatigue from long work in general. For the later multisite test see A27 (unconfirmed).
+- Implication for this plan: do not make the assumption that self-control runs out like a resource a default mechanism.
 
-### [A27] Vohs ほか (2021) 自我消耗効果の多施設事前登録パラダイム検証
-- 掲載先と状態: Psychological Science(査読済み)
+### [A27] Vohs et al. (2021) A multisite preregistered paradigmatic test of the ego-depletion effect
+- Venue and status: Psychological Science (peer reviewed)
 - URL: https://experts.umn.edu/en/publications/a-multisite-preregistered-paradigmatic-test-of-the-ego-depletion-/
-- 確認: 未確認(PubMed の要旨頁は開いたが内容が表示されず)
-- 主な結果: 未確認のため数値なし。
-- 限界・反対の証拠: 「存在を支持も否定もしない」とする論評がある(題名のみ確認): https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8134656/
-- この計画への含意: 自己制御が資源のように枯渇するという前提を既定の機構に置かない(A26 だけでもこの判断は保てる)。
+- Checked: unconfirmed (the PubMed abstract page was opened but showed no content)
+- Main results: no numbers, because unconfirmed.
+- Limits and contrary evidence: there is a commentary saying it "neither supports nor denies existence" (only the title was checked): https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8134656/
+- Implication for this plan: do not make the assumption that self-control runs out like a resource a default mechanism (A26 alone is enough to keep this decision).
 
-## 争点
+## Open questions
 
-### 争点1. 個体差は「平均」に出るか、「状況×個体の型」に出るか
-- 仮説 H1a(平均差): 特性値は全場面の選択率を一様にずらす。H1b(if-then 型): 差は誘因のある場面に集中する(A02、A10)。
-- 反証可能な予測: H1b が正しければ、個体×状況の交互作用を加えたモデルが、未使用の場面の選択を主効果のみより良く予測する。改善がなければ H1b を棄却。
-- 識別するデータ: 同一個体を、特性に関わる誘因の有無を操作した対の場面で反復測定し、場面単位で保留検証する。
+### Question 1. Do individual differences appear in "means" or in "situation x individual patterns"?
+- Hypothesis H1a (mean difference): trait values shift choice rates uniformly across all scenes. H1b (if-then pattern): differences concentrate in scenes with an incentive (A02, A10).
+- Falsifiable prediction: if H1b is right, a model with an individual x situation interaction predicts choices in unused scenes better than main effects alone. If there is no improvement, reject H1b.
+- Data that would tell: measure the same individual repeatedly in pairs of scenes in which the presence of a trait-relevant incentive is manipulated, and hold out by scene.
 
-### 争点2. 明示的な状態は、性格文だけの条件に本当に何かを足すか
-- 仮説 H2a: 欲求・価値・状態変数を加えると行動の個体差が増える。H2b: 増えるのは語り(自己報告)だけで、行動は変わらない(人間でも自己報告と行動の相関は 0-.20、A04、A05)。
-- 反証可能な予測: H2a なら、同じ情報量・同じ長さの性格文条件より、行動からの個体識別率と再検査信頼性が高い。語りの差だけが増えれば H2b。
-- 識別するデータ: 情報量を揃えた文章のみの対照、状態値を個体間で入れ替えた対照、行動ログと質問紙の別々の採点。
+### Question 2. Does an explicit state really add anything to a condition with personality text only?
+- Hypothesis H2a: adding need, value and state variables increases individual differences in behavior. H2b: only narration (self-report) increases and behavior does not change (in people too, self-report and behavior correlate at 0-.20, A04, A05).
+- Falsifiable prediction: under H2a, the rate of identifying individuals from behavior and the retest reliability are higher than with personality text of the same information and length. If only differences in narration increase, H2b.
+- Data that would tell: a text-only control matched for information, a control with state values swapped between individuals, and separate scoring of behavior logs and questionnaires.
 
-### 争点3. 好奇心は 1 つの一般特性か、課題ごとの方略か
-- 仮説 H3a(一般特性)、H3b(課題固有、A22)。
-- 反証可能な予測: H3a なら 3 種以上の課題で探索量の課題間相関が明瞭に正となる。H3b なら課題内は安定(人間で .44-.69)だが課題間はほぼ 0。エージェントの課題間相関が人間の .17-.23 を大きく上回れば「人間らしい」は棄却。
-- 識別するデータ: 残り回数課題を含む複数の探索課題、期間を空けた再検査、方向づけ探索とランダム探索の分離推定。
+### Question 3. Is curiosity one general trait or a strategy per task?
+- Hypotheses H3a (general trait), H3b (task specific, A22).
+- Falsifiable prediction: under H3a, the amount of exploration correlates clearly and positively across 3 or more kinds of task. Under H3b, it is stable within a task (.44-.69 in people) but almost 0 between tasks. If an agent's correlation between tasks is far above the human .17-.23, reject "human-like".
+- Data that would tell: several exploration tasks including one with a limited number of choices left, a retest after an interval, and separate estimates of directed and random exploration.
 
-### 争点4. 休息・遊びは資源枯渇か、機会費用か
-- 仮説 H4a(枯渇): 作業量だけで休息が増える。H4b(機会費用、A24): 代替活動の価値と現在の課題の価値で決まる。
-- 反証可能な予測: 作業量を固定して代替活動の魅力だけを上げたとき、H4b は休息・遊びの増加を、H4a は不変を予測する。魅力に反応しなければ H4b を棄却。
-- 識別するデータ: 作業量×代替の価値×単調さ(系列エントロピー)の要因計画。
+### Question 4. Are rest and play about depletion of a resource or opportunity cost?
+- Hypothesis H4a (depletion): rest increases with the amount of work alone. H4b (opportunity cost, A24): it is decided by the value of the alternative activity and of the current task.
+- Falsifiable prediction: when the amount of work is fixed and only the appeal of the alternative is raised, H4b predicts more rest and play, and H4a no change. If there is no response to appeal, reject H4b.
+- Data that would tell: a factorial design of amount of work x value of the alternative x monotony (sequence entropy).
 
-### 争点5. 出来事が変えるのは特性か、特徴的適応か
-- 仮説 H5a: 出来事と省察が特性値を動かす。H5b: 動くのは主に目標・信念・方略で、特性はほぼ不変(A11、A13、A14、A15 と整合)。
-- 反証可能な予測: H5b なら、変化は出来事に関係する場面に限られ、無関係な場面の選択と質問紙特性は対照群と差がない。無関係な場面まで動けば H5b を棄却し、一般的なドリフトを疑う。
-- 識別するデータ: 出来事あり・なし・別の出来事の 3 群、省察あり・なし、関連場面と無関連場面、出来事記録を消した反事実の再実行。
+### Question 5. Do events change traits or characteristic adaptations?
+- Hypothesis H5a: events and reflection move trait values. H5b: what moves is mainly goals, beliefs and strategies, with traits almost unchanged (consistent with A11, A13, A14, A15).
+- Falsifiable prediction: under H5b, change is limited to scenes related to the event, and choices on unrelated scenes and questionnaire traits do not differ from controls. If unrelated scenes move too, reject H5b and suspect general drift.
+- Data that would tell: 3 groups with the event, without it and with a different event; with and without reflection; related and unrelated scenes; and a counterfactual rerun with the record of the event erased.
 
-### 争点6. 価値は常に行動を導くか、重要で制約が弱いときだけか
-- 仮説 H6a: 一様で線形。H6b: 重要度が高く制約が弱いときに強い(A16、A17)。
-- 反証可能な予測: H6b なら価値の重要度と状況制約の交互作用が有意で、高重要度・低制約で効果が最大。全条件で効果が同じなら H6b を棄却。
-- 識別するデータ: 重要度を連続的に振った人物群と、費用・規範圧力を操作した選択場面。
+### Question 6. Do values always guide behavior, or only when important and weakly constrained?
+- Hypothesis H6a: uniform and linear. H6b: strong when importance is high and constraints are weak (A16, A17).
+- Falsifiable prediction: under H6b, the interaction of the importance of the value and situational constraint is significant, and the effect is largest with high importance and low constraint. If the effect is the same in every condition, reject H6b.
+- Data that would tell: a set of persons with importance varied continuously, and choice scenes in which cost and normative pressure are manipulated.

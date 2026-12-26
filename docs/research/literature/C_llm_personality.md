@@ -1,308 +1,308 @@
-# C. LLMにおける性格と、その測定
+# C. Personality in LLMs and how to measure it
 
-調査日: 2026-12-26。
+Survey date: 2026-12-26.
 
-**確認方法の注意**
-- arXivへの直接接続は、このセッションのネットワーク設定で拒否された。本文はWebFetch(ページを小型モデルが抽出・要約する道具)で読んだ。PDFの原文や表を直接照合したものではない。論文に引用する数値は、原文で再確認が必要。
-- 途中で全エージェント共有のWebFetch上限に達した。開けなかった文献は「未確認」とし、結果の数値は書いていない。
-- 「抽出範囲に記載なし」は、論文に無いことの証明ではない。
-- 掲載先がページから読み取れなかったものは「掲載先の記載を確認できず」とした。
+**Notes on how items were checked**
+- Direct connection to arXiv was refused by this session's network settings. Bodies were read with WebFetch (a tool in which a small model extracts and summarizes pages). The PDF text and tables were not compared directly. Numbers cited in a paper must be checked again in the original.
+- Partway through, the WebFetch limit shared by all agents was reached. Literature that could not be opened is marked "unconfirmed", and no result numbers are written.
+- "Not stated in the extracted part" does not prove that it is absent from the paper.
+- Where the venue could not be read from the page, we wrote "venue not confirmed".
 
-## 文献
+## Literature
 
-### [C01] Han, Kocielnik ほか (2025) The Personality Illusion: Revealing Dissociation Between Self-Reports & Behavior in LLMs
-- 掲載先と状態: arXivプレプリント。ICML 2026ポスターとPMLR v306のページが検索結果に出たが、開いておらず採録は未確認(https://icml.cc/virtual/2026/poster/66149 , https://proceedings.mlr.press/v306/han26n.html)
+### [C01] Han, Kocielnik et al. (2025) The Personality Illusion: Revealing Dissociation Between Self-Reports & Behavior in LLMs
+- Venue and status: arXiv preprint. Pages for an ICML 2026 poster and PMLR v306 appeared in search results but were not opened, so acceptance is unconfirmed (https://icml.cc/virtual/2026/poster/66149 , https://proceedings.mlr.press/v306/han26n.html)
 - URL: https://arxiv.org/abs/2509.03730
-- 確認: 本文(v2。付録C-Gを含む)
-- 方法: RQ2/RQ3は指示調整済み12モデル。RQ1/RQ2はシステムプロンプト3×温度3×3回=27出力/項目。課題は危険選択(Columbia Card Task)、社会的偏見、正直さ、同調など。RQ3のペルソナは協調性と自己制御の2特性、提示法3種。
-- 主な結果:
-  - 協調性ペルソナは自己報告の協調性を動かす(β≈3.6〜4.4, p<.001)。自己制御ペルソナも自己報告を動かす(β≈2.2〜2.9)。
-  - 行動への効果は小さい。自己制御→危険選択 β≈-0.14〜0.20(有意でない)。協調性→同調 β≈-0.05〜0.32(提示法により有意でない〜p<.001)。序論の代表値はβ=0.03, p=0.67。
-  - 特性と課題の関連のうち有意なのは約24%、そのうち人間の予想方向と合うのは52%。
-- 限界・反対の証拠: 効果は完全なゼロではなく、提示法に依存する。推論モデルは対象外。語数の統制と特性語の漏れの検査は抽出範囲に記載なし。記憶、状態、振り返りの条件もない。
-- この計画への含意: 自己報告を主要指標にせず、B0とB1の差も「行動の選択」で先に確かめる。
+- Checked: body (v2, including appendices C-G)
+- Method: RQ2/RQ3 use 12 instruction-tuned models. RQ1/RQ2 use 3 system prompts x 3 temperatures x 3 runs = 27 outputs per item. Tasks include risky choice (Columbia Card Task), social bias, honesty and sycophancy. The personas in RQ3 cover 2 traits, agreeableness and self-regulation, with 3 ways of presenting them.
+- Main results:
+  - The agreeableness persona moves self-reported agreeableness (β≈3.6 to 4.4, p<.001). The self-regulation persona also moves self-report (β≈2.2 to 2.9).
+  - The effect on behavior is small. Self-regulation → risky choice β≈-0.14 to 0.20 (not significant). Agreeableness → sycophancy β≈-0.05 to 0.32 (from not significant to p<.001 depending on presentation). The representative value in the introduction is β=0.03, p=0.67.
+  - About 24% of the associations between trait and task are significant, and 52% of those match the direction expected in people.
+- Limits and contrary evidence: the effect is not exactly zero and depends on presentation. Reasoning models are not covered. Control of word count and a check for leaks of trait words are not stated in the extracted part. There are no conditions for memory, state or reflection.
+- Implication for this plan: do not make self-report a main metric, and check the difference between B0 and B1 first in "choice of action" too.
 
-### [C02] Zhao ほか (2026) On the Behavioral Traits of LLM Agents
-- 掲載先と状態: プレプリント(v2, 2026-10-23)
+### [C02] Zhao et al. (2026) On the Behavioral Traits of LLM Agents
+- Venue and status: preprint (v2, 2026-10-23)
 - URL: https://arxiv.org/abs/2609.32776
-- 確認: 本文
-- 方法: 80モデル、12課題、50ハーネス、345,667軌跡の観察研究。最終分析は27,803軌跡。ペルソナ操作はない。
-- 主な結果: 318特徴から79を残し、6因子を得た。自己報告Big Fiveとの対応ペアはどれも有意でなく、外向性とEnergeticは r=0.07, p=0.58。対応ペアの|r|は最大0.20で、しかも逆方向。
-- 限界・反対の証拠: 機能特徴の注釈はLLMによるもので、人間との一致は弱い(κ=0.30、8軌跡56手順)。著者は、モデルごとの変量切片を入れないとハーネスの効果がモデル差を吸収すると述べる。
-- この計画への含意: 足場(ハーネス)自体が行動を変えるため、G1の効果を「足場が増えた効果」と分ける対照が必要。
+- Checked: body
+- Method: an observational study of 80 models, 12 tasks, 50 harnesses and 345,667 trajectories. The final analysis uses 27,803 trajectories. Personas are not manipulated.
+- Main results: kept 79 of 318 features and obtained 6 factors. None of the pairs matched with self-reported Big Five was significant; extraversion and Energetic had r=0.07, p=0.58. The largest |r| among matched pairs was 0.20, and in the opposite direction.
+- Limits and contrary evidence: functional features were annotated by an LLM, with weak agreement with people (κ=0.30, 8 trajectories and 56 steps). The authors state that without a random intercept per model, the harness effect absorbs differences between models.
+- Implication for this plan: the scaffolding (harness) itself changes behavior, so a control is needed that separates the effect of G1 from "the effect of more scaffolding".
 
-### [C03] Peng ほか (2026) HEART-Bench: Do LLMs Make Persona-Consistent Decisions?
-- 掲載先と状態: arXivプレプリント。掲載先の記載を確認できず
+### [C03] Peng et al. (2026) HEART-Bench: Do LLMs Make Persona-Consistent Decisions?
+- Venue and status: arXiv preprint. Venue not confirmed
 - URL: https://arxiv.org/abs/2605.30058
-- 確認: 本文(付録を含む)
-- 方法: 合成人物11名、各1,000記憶、64場面、4択673問、16モデル。温度0(対応する場合)、1問1回答で反復なし。
-- 主な結果:
-  - 記憶の検索なしでは約25〜29%で、偶然水準(25%)に近い。
-  - Gemini-3.8-Flash: 記憶のみ64.9%、人物像のみ73.0%、両方77.7%。
-  - 人間は150問で80.8%(95%CI 74.8〜86.3)。同じ問題で最良モデルは64.0%、16モデル平均は43.0%。
-  - 記憶の中身を替えた176問: 本人の該当場面の記憶42.6%、本人の無関係な記憶36.7%、他人の記憶23.5%。
-- 限界・反対の証拠: 人物が11名と少なく、反復がないため個人内のぶれを推定できない。正解は構築者が決めたもので、観察された人間の行動ではない。選択肢生成モデルの一部は評価対象と同系統。選択肢の並べ替えの有無は抽出範囲に記載なし。**データとコードのライセンスは未確認**(リポジトリ名は peng-weihan/HEART-BENCH と HEART-BENCH/HEART-BENCH)。
-- この計画への含意: B1/B2に最も近い既存の比較で、人物像が強く記憶の上乗せは4.7ポイントだったので、G1の余地は小さいと見込んで検出力を決める。
+- Checked: body (including appendices)
+- Method: 11 synthetic people, 1,000 memories each, 64 scenes, 673 four-choice questions, 16 models. Temperature 0 (where supported), one answer per question with no repetition.
+- Main results:
+  - Without memory retrieval, about 25 to 29%, near chance (25%).
+  - Gemini-3.8-Flash: memory only 64.9%, persona only 73.0%, both 77.7%.
+  - People scored 80.8% on 150 questions (95% CI 74.8 to 86.3). On the same questions the best model scored 64.0% and the average of 16 models was 43.0%.
+  - On 176 questions with the content of memory replaced: the person's own memory of the relevant scene 42.6%, the person's own unrelated memory 36.7%, another person's memory 23.5%.
+- Limits and contrary evidence: there are only 11 people, and with no repetition within-person variation cannot be estimated. The correct answers were decided by the builders and are not observed human behavior. Some of the models that generated options are of the same lineage as those evaluated. Whether options were reordered is not stated in the extracted part. **The license of data and code is unconfirmed** (repository names are peng-weihan/HEART-BENCH and HEART-BENCH/HEART-BENCH).
+- Implication for this plan: in the existing comparison closest to B1/B2, the persona was strong and memory added 4.7 points, so decide the power expecting that there is little room for G1.
 
-### [C04] Wang ほか (2026) Do AI Personas Grow? Analyzing and Benchmarking Personality Evolution in LLM Agents After Life Events (BFI-Adapt)
-- 掲載先と状態: arXivプレプリント。掲載先の記載を確認できず
+### [C04] Wang et al. (2026) Do AI Personas Grow? Analyzing and Benchmarking Personality Evolution in LLM Agents After Life Events (BFI-Adapt)
+- Venue and status: arXiv preprint. Venue not confirmed
 - URL: https://arxiv.org/abs/2608.06485
-- 確認: 本文
-- 方法: 1モデル100ペルソナ(性別2×文化圏5×性格型10)、出来事11、主分析11モデル。BFI-44→出来事の振り返り→BFI-44。出来事なし再検査、言い換え、10場面の意思決定、無関係な対話3回後の再測定も行う。
-- 主な結果: 人間の参照範囲に入る応答は11.0〜16.4%。方向が定まるペアで予想方向と合ったのは27中14(51.9%)。変化のペルソナ間SDは約0.19で、人間は0.5〜0.8。人間で方向が知られていないペアでも同程度に動く。変化は、出来事なしの再測定のぶれの1.6〜9.0倍。
-- 限界・反対の証拠: 期待方向は単一の出典(Specht, 2017)。場面での意思決定との一致は限定的で、モデルに依存する。非推論モードのみ。
-- この計画への含意: G2には出来事なし、無関係な出来事、言い換えの対照を置き、「動いたか」ではなく「出来事に対応して動いたか」を判定する。
+- Checked: body
+- Method: 100 personas per model (2 genders x 5 cultural spheres x 10 personality types), 11 events, 11 models in the main analysis. BFI-44 → reflection on an event → BFI-44. It also runs a retest without an event, rewording, decisions in 10 scenes, and remeasurement after 3 unrelated conversations.
+- Main results: 11.0 to 16.4% of responses fall in the human reference range. Of pairs with a defined direction, 14 of 27 (51.9%) matched the expected direction. The SD of change between personas is about 0.19, against 0.5 to 0.8 in people. Pairs whose direction is not known in people move about as much. The change is 1.6 to 9.0 times the variation on remeasurement without an event.
+- Limits and contrary evidence: the expected directions come from a single source (Specht, 2017). Agreement with decisions in scenes is limited and depends on the model. Non-reasoning mode only.
+- Implication for this plan: give G2 controls with no event, an unrelated event and rewording, and judge not "did it move" but "did it move in correspondence with the event".
 
-### [C05] Serapio-García ほか (2023) Personality Traits in Large Language Models
-- 掲載先と状態: arXiv版を確認。Nature Machine Intelligence版は、ケンブリッジ大学の公開庫とEurekAlertが検索結果に出たが開けず、題名・DOI・arXiv版との差は**未確認**
+### [C05] Serapio-García et al. (2023) Personality Traits in Large Language Models
+- Venue and status: the arXiv version was checked. A Nature Machine Intelligence version appeared in search results at the University of Cambridge repository and EurekAlert but could not be opened; its title, DOI and differences from the arXiv version are **unconfirmed**
 - URL: https://arxiv.org/abs/2307.00184
-- 確認: 本文(arXiv版、冒頭10万字)
-- 方法: 18モデル。1モデル1,250の模擬回答プロファイル(人物記述50種を含む)。特性の操作には2,250プロファイル。
-- 主な結果: Flan-PaLM 540Bの収束相関は平均0.90。12モデル中11で、指示した水準と得点の相関が0.80以上。生成したSNS投稿から推定した性格と質問紙得点の相関は4モデル平均0.67。
-- 限界・反対の証拠: 「行動」にあたるのは単発の文章生成であり、結果を伴う選択ではない。英語のみ。C01・C02と合わせると、文章には出るが選択には出にくい可能性がある。
-- この計画への含意: 文体の指標と選択の指標を分け、文体だけの差を個人差の証拠に数えない。
+- Checked: body (arXiv version, first 100,000 characters)
+- Method: 18 models. 1,250 simulated response profiles per model (including 50 person descriptions). 2,250 profiles for manipulating traits.
+- Main results: the convergent correlation of Flan-PaLM 540B averaged 0.90. In 11 of 12 models, the correlation between the instructed level and the score was 0.80 or higher. The correlation between personality estimated from generated social media posts and questionnaire scores averaged 0.67 over 4 models.
+- Limits and contrary evidence: what counts as "behavior" is one-off text generation, not a choice with consequences. English only. Together with C01 and C02, it may appear in text but rarely in choices.
+- Implication for this plan: separate metrics of style from metrics of choice, and do not count differences in style alone as evidence of individual differences.
 
-### [C06] John Hartley ほか (2025) How Personality Traits Shape LLM Risk-Taking Behaviour
-- 掲載先と状態: arXivプレプリント。掲載先の記載を確認できず。著者名は抽出文に無く、連絡先から推定
+### [C06] John Hartley et al. (2025) How Personality Traits Shape LLM Risk-Taking Behaviour
+- Venue and status: arXiv preprint. Venue not confirmed. The author's name was not in the extracted text and is inferred from the contact details
 - URL: https://arxiv.org/abs/2503.04735
-- 確認: 本文
-- 方法: GPT-4oとGPT-4-Turbo。Big Fiveを段階的に操作し、確実同値額から累積プロスペクト理論の母数を推定。1条件10〜15回。
-- 主な結果: 開放性と利得側の危険母数 ρ=0.63、損失側0.44、損失回避 -0.55。
-- 限界・反対の証拠: 性格の指示だけでは、利得での危険志向を絶対水準では引き出せなかった。GPT-4-Turboでは開放性の重みがα・βに負、GPT-4oでは正で、**モデル間で符号が逆**。本文と表1の有意性の記述に食い違いがある。
-- この計画への含意: 相対的な差と絶対的な切り替わりを別々に報告し、別モデルでの符号の再現を必須にする。
+- Checked: body
+- Method: GPT-4o and GPT-4-Turbo. Big Five manipulated in steps, and parameters of cumulative prospect theory estimated from certainty equivalents. 10 to 15 runs per condition.
+- Main results: openness with the risk parameter for gains ρ=0.63, for losses 0.44, and with loss aversion -0.55.
+- Limits and contrary evidence: personality instructions alone could not bring out risk seeking for gains in absolute terms. In GPT-4-Turbo the weight of openness was negative for α and β, and in GPT-4o positive: **the sign is opposite between models**. The text and Table 1 disagree on significance.
+- Implication for this plan: report relative differences and absolute switches separately, and require that the sign is reproduced in another model.
 
-### [C07] Sakai ほか (2026) Effects of personality steering on cooperative behavior in Large Language Model agents
-- 掲載先と状態: プレプリント(v2, 2026-01-14)
+### [C07] Sakai et al. (2026) Effects of personality steering on cooperative behavior in Large Language Model agents
+- Venue and status: preprint (v2, 2026-01-14)
 - URL: https://arxiv.org/abs/2601.05302
-- 確認: 本文
-- 方法: GPT-3.5-turbo、GPT-4o、GPT-5。5特性を1か5に設定(10条件)。反復囚人のジレンマ10回戦を各条件100試行、固定戦略の相手5種。
-- 主な結果: 協調性を1にするとGPT-4oとGPT-5の協力率は全相手に対し0%。他の4特性の効果は比較的小さい。
-- 限界・反対の証拠: 効果量も検定も報告がない。極端な値の設定であり、協力の指示とほぼ同義になりうる。
-- この計画への含意: 性格で行動が変わる例だが指示の言い換えの疑いが残るため、特性語と選択肢の語の重なりを検査する。
+- Checked: body
+- Method: GPT-3.5-turbo, GPT-4o and GPT-5. 5 traits set to 1 or 5 (10 conditions). 100 trials per condition of a 10-round repeated prisoner's dilemma, against 5 opponents with fixed strategies.
+- Main results: with agreeableness at 1, the cooperation rate of GPT-4o and GPT-5 was 0% against every opponent. The effects of the other 4 traits were relatively small.
+- Limits and contrary evidence: neither effect sizes nor tests are reported. The settings are extreme values and may be nearly synonymous with an instruction to cooperate.
+- Implication for this plan: an example where personality changes behavior, but suspicion remains that it is a paraphrase of the instruction, so check the overlap between trait words and words in the options.
 
-### [C08] Leon ほか (2026) How Personas Can Influence Agents to Play Split or Steal
-- 掲載先と状態: arXivプレプリント。掲載先の記載を確認できず
+### [C08] Leon et al. (2026) How Personas Can Influence Agents to Play Split or Steal
+- Venue and status: arXiv preprint. Venue not confirmed
 - URL: https://arxiv.org/abs/2607.05398
-- 確認: 本文
-- 方法: 公開モデル4種、ペルソナ20(5群)、160セッション×15回戦=2,400回戦、欧州ポルトガル語。
-- 主な結果: モデルの違いが行動に「有意に」影響したと要旨にあるが、抽出範囲に検定の記載はない。温度の影響は一部モデルで限定的。
-- 限界・反対の証拠: 効果量の報告なし。分析型の群は2ペルソナのみで、群ごとの回数も不均等。
-- この計画への含意: ペルソナの効果は基盤モデルの効果と比べて示し、ペルソナを単位とする階層モデルで分析する。
+- Checked: body
+- Method: 4 open models, 20 personas (5 groups), 160 sessions x 15 rounds = 2,400 rounds, European Portuguese.
+- Main results: the abstract says that differences between models "significantly" affected behavior, but no test is stated in the extracted part. The influence of temperature is limited in some models.
+- Limits and contrary evidence: no effect sizes reported. The analytical group has only 2 personas, and the numbers per group are uneven.
+- Implication for this plan: show the effect of the persona against the effect of the base model, and analyze with a hierarchical model with the persona as the unit.
 
-### [C09] Yeh ほか (2025) Interpolative Decoding: Exploring the Spectrum of Personality Traits in LLMs
-- 掲載先と状態: プレプリント(査読中と記載)
+### [C09] Yeh et al. (2025) Interpolative Decoding: Exploring the Spectrum of Personality Traits in LLMs
+- Venue and status: preprint (stated as under review)
 - URL: https://arxiv.org/abs/2512.19937
-- 確認: 本文
-- 主な結果: 独裁者ゲームの配分と強度λの相関は、正直・謙虚さ0.74、協調性0.49、情動性-0.03。質問紙では目標水準とのSpearman相関0.69〜0.83。
-- 限界・反対の証拠: 情動性は配分に効果がない。人間1名の模倣(5ゲーム、25手番)では改善が小さく、手の多くを外した。
-- この計画への含意: プロンプト以外の比較手段の候補で、「効かないはずの特性」を陰性対照に使う設計も参考になる。
+- Checked: body
+- Main results: the correlation between allocation in the dictator game and strength λ was 0.74 for honesty-humility, 0.49 for agreeableness and -0.03 for emotionality. In questionnaires the Spearman correlation with the target level was 0.69 to 0.83.
+- Limits and contrary evidence: emotionality has no effect on allocation. In imitating 1 person (5 games, 25 turns) the improvement was small and many moves were missed.
+- Implication for this plan: a candidate means of comparison other than prompts, and its design of using "a trait that should not work" as a negative control is also useful.
 
-### [C10] Shen ほか (2024) On the Decision-Making Abilities in Role-Playing using Large Language Models
-- 掲載先と状態: arXivプレプリント。掲載先の記載を確認できず
+### [C10] Shen et al. (2024) On the Decision-Making Abilities in Role-Playing using Large Language Models
+- Venue and status: arXiv preprint. Venue not confirmed
 - URL: https://arxiv.org/abs/2402.18807
-- 確認: 本文
-- 方法: ChatGPTのみ。MBTI 16型。2腕バンディットを10試行×100ブロック、ほかに適応性、MMLU、SD-3。
-- 主な結果: 外向型は内向型より探索が多いと報告。活用の割合はどの次元でも約0.5で差が乏しい。具体的な数値は図のみ。
-- 限界・反対の証拠: 1モデル。1型1人物なので、型の効果と人物記述の効果を分けられない。
-- この計画への含意: 特性ごとに複数の人物を作り、人物の変量効果を推定できるようにする。
+- Checked: body
+- Method: ChatGPT only. 16 MBTI types. A two-armed bandit with 10 trials x 100 blocks, plus adaptability, MMLU and SD-3.
+- Main results: reports that extraverted types explore more than introverted types. The share of exploitation is about 0.5 on every dimension with little difference. Exact numbers are only in figures.
+- Limits and contrary evidence: 1 model. With one person per type, the effect of the type and of the person description cannot be separated.
+- Implication for this plan: make several people per trait so that random effects of people can be estimated.
 
-### [C11] Li ほか (2024) Measuring and Controlling Instruction (In)Stability in Language Model Dialogs
-- 掲載先と状態: 査読済み(COLM 2024と記載)
+### [C11] Li et al. (2024) Measuring and Controlling Instruction (In)Stability in Language Model Dialogs
+- Venue and status: peer reviewed (stated as COLM 2024)
 - URL: https://arxiv.org/abs/2402.10962
-- 確認: 本文
-- 方法: システムプロンプト100種、200の無作為ペア、8往復。主にLLaMA2-chat-70B。
-- 主な結果: 対話が進むと指示への忠実さが下がり、相手側の指示を取り込むこともある。gpt-3.5-turbo-16kでも約10%低下。
-- 限界・反対の証拠: 旧世代モデル。測ったのは指示の安定性で、性格に沿った選択ではない。
-- この計画への含意: G1が毎回状態を再提示するなら、効果が「再提示による保持」だけで説明できるかをB1の再提示版で確かめる。
+- Checked: body
+- Method: 100 system prompts, 200 random pairs, 8 exchanges. Mainly LLaMA2-chat-70B.
+- Main results: faithfulness to instructions falls as the dialog goes on, and sometimes the other side's instructions are taken in. Even gpt-3.5-turbo-16k falls by about 10%.
+- Limits and contrary evidence: models of an older generation. What was measured is stability of instructions, not choices in line with personality.
+- Implication for this plan: if G1 presents the state again every time, check with a re-presenting version of B1 whether the effect can be explained by "retention through re-presentation" alone.
 
-### [C12] Luz de Araujo ほか (2025) Persistent Personas? Role-Playing, Instruction Following, and Safety in Extended Interactions
-- 掲載先と状態: EACL 2026採録と記載(v2, 2026-01-20)
+### [C12] Luz de Araujo et al. (2025) Persistent Personas? Role-Playing, Instruction Following, and Safety in Extended Interactions
+- Venue and status: stated as accepted at EACL 2026 (v2, 2026-01-20)
 - URL: https://arxiv.org/abs/2512.12775
-- 確認: 本文(冒頭10万字)
-- 方法: 7モデル、架空人物8名とペルソナなし、100往復超、10時点で評価。
-- 主な結果: 最終時点で、ペルソナに特有の語のパターンが41.27%減少(95%CI 36.50〜45.73)。審査モデルと人間の一致はκ=0.65。
-- 限界・反対の証拠: 有名人物が対象で、学習済み知識が混ざる。対話は合成。
-- この計画への含意: 長期で個人差が消えることを帰無の予測とし、複数時点で測る。
+- Checked: body (first 100,000 characters)
+- Method: 7 models, 8 fictional characters and no persona, more than 100 exchanges, evaluated at 10 points.
+- Main results: at the last point, patterns of words specific to the persona had fallen by 41.27% (95% CI 36.50 to 45.73). Agreement between the judge model and people was κ=0.65.
+- Limits and contrary evidence: famous characters are used, so learned knowledge is mixed in. The dialogs are synthetic.
+- Implication for this plan: take the disappearance of individual differences over the long term as the null prediction, and measure at several points.
 
 ### [C13] Cheng, Piccardi, Yang (2023) CoMPosT: Characterizing and Evaluating Caricature in LLM Simulations
-- 掲載先と状態: 査読済み(EMNLP 2023, pp. 10853–10875)
+- Venue and status: peer reviewed (EMNLP 2023, pp. 10853–10875)
 - URL: https://aclanthology.org/2023.emnlp-main.669
-- 確認: 要旨のみ
-- 主な結果: 戯画化を「個別化」と「誇張」で定義。GPT-4では、政治的・周縁化された集団と、一般的で論争のない話題で戯画化が起きやすい。数値は未確認。
-- 限界・反対の証拠: 対象は自由記述で、選択行動ではない。
-- この計画への含意: 群間差が大きいことを成功とせず、誇張の指標を併記する。
+- Checked: abstract only
+- Main results: defines caricature by "individuation" and "exaggeration". In GPT-4, caricature arises easily for political and marginalized groups and for general, uncontroversial topics. Numbers unconfirmed.
+- Limits and contrary evidence: the subject is free text, not choice behavior.
+- Implication for this plan: do not call a large difference between groups a success, and report a metric of exaggeration alongside.
 
 ### [C14] Michailidis, Törnberg, Santos (2026) From Caricature to Collective Artifact: How Persona Construction Drives Polarization in Generative Social Simulations
-- 掲載先と状態: arXivプレプリント。掲載先の記載を確認できず
+- Venue and status: arXiv preprint. Venue not confirmed
 - URL: https://arxiv.org/abs/2610.16498
-- 確認: 本文
-- 方法: 500エージェント、5,000手順、10シード、4モデル。ペルソナの情報層を順に除く。
-- 主な結果: 完全なペルソナは感情温度差を実測より約15点過大にする。感情的分極の層を除くと実測に合う。公開プロフィールだけを除いても、ネットワークは有意に変わらない。
-- 限界・反対の証拠: どの条件もすべての実測指標には合わない。主な結果は1モデル。
-- この計画への含意: 情報を足すほど良いとは限らないので、G1の要素を1つずつ抜く比較を入れる。
+- Checked: body
+- Method: 500 agents, 5,000 steps, 10 seeds, 4 models. Layers of information in the persona are removed in turn.
+- Main results: the full persona makes the difference in feeling thermometers about 15 points larger than measured. Removing the layer on affective polarization makes it match the measurement. Removing only the public profile does not significantly change the network.
+- Limits and contrary evidence: no condition matches all the measured indices. The main results are for 1 model.
+- Implication for this plan: adding information is not always better, so include comparisons that remove the elements of G1 one at a time.
 
-### [C15] Park ほか (2024〜2026) AI Simulations Grounded in Rich Self-Reports Increase Accuracy and Reduce Distortion
-- 掲載先と状態: プレプリント(v1 2024-11-15、v2 2026-04-22、v3 2026-06-28、v4 2026-11-16)
+### [C15] Park et al. (2024 to 2026) AI Simulations Grounded in Rich Self-Reports Increase Accuracy and Reduce Distortion
+- Venue and status: preprint (v1 2024-11-15, v2 2026-04-22, v3 2026-06-28, v4 2026-11-16)
 - URL: https://arxiv.org/abs/2411.10109
-- 確認: 要旨のみ(v4)。旧題 "Generative Agent Simulations of 1,000 People" は検索語として使っただけで、v1のページを取得すると現行版と同じ題と要旨が返った。**旧題とv1の数値、変更がどの版で起きたかは未確認**
-- 主な結果: 米国成人1,052名。GSSの正答率は属性のみ60.4%、面接69.4%、質問紙69.3%、両方72.8%、本人の2週間後の再回答79.5%。
-- 限界・反対の証拠: 豊かな自己報告は性格の予測を改善したが、**報酬つきの経済的選択の予測は改善しなかった**。経済ゲームでの過度な合理性も減らなかった。
-- この計画への含意: 情報量を増やしても選択は動かないという強い反証候補であり、G1でも同じ結果になりうると事前に書く。
+- Checked: abstract only (v4). The old title "Generative Agent Simulations of 1,000 People" was used only as a search term; fetching the v1 page returned the same title and abstract as the current version. **The old title, the numbers in v1 and the version in which the change happened are unconfirmed**
+- Main results: 1,052 US adults. Accuracy on the GSS was 60.4% with attributes only, 69.4% with interviews, 69.3% with questionnaires, 72.8% with both, and 79.5% for the person's own answers again 2 weeks later.
+- Limits and contrary evidence: rich self-reports improved prediction of personality but **did not improve prediction of incentivized economic choices**. Excess rationality in economic games did not decrease either.
+- Implication for this plan: a strong candidate for counterevidence, that choices do not move even with more information. Write in advance that G1 may have the same result.
 
-### [C16] Zhou ほか (2025) PersonaEval: Are LLM Evaluators Human Enough to Judge Role-Play?
-- 掲載先と状態: 査読済み(COLM 2025と記載)
+### [C16] Zhou et al. (2025) PersonaEval: Are LLM Evaluators Human Enough to Judge Role-Play?
+- Venue and status: peer reviewed (stated as COLM 2025)
 - URL: https://arxiv.org/abs/2508.10014
-- 確認: 本文
-- 主な結果: 28,565問で誰の発話かを当てる課題。最良のGemini-2.5-proで68.8%。人間20名は平均90.8%。
-- 限界・反対の証拠: 人間が解いたのは難問の部分集合で、同じ問題群での直接比較ではない。2発話のみ。戯曲は中国語。ライセンスは未確認。
-- この計画への含意: LLM審査を主要評価にせず、選択の記録から計算できる指標を主とする。
+- Checked: body
+- Main results: a task of guessing whose utterance it is, with 28,565 questions. The best, Gemini-2.5-pro, scored 68.8%. 20 people averaged 90.8%.
+- Limits and contrary evidence: people solved a subset of hard questions, so this is not a direct comparison on the same questions. 2 utterances only. The plays are in Chinese. License unconfirmed.
+- Implication for this plan: do not make LLM judging the main evaluation; rely mainly on metrics computed from records of choices.
 
-### [C17] Peng, Gui, …, Toubia (2025〜2026) Digital Twins as Funhouse Mirrors: Five Key Distortions
-- 掲載先と状態: プレプリント(v4, 2026-01-04)
+### [C17] Peng, Gui, …, Toubia (2025 to 2026) Digital Twins as Funhouse Mirrors: Five Key Distortions
+- Venue and status: preprint (v4, 2026-01-04)
 - URL: https://arxiv.org/abs/2509.19088
-- 確認: 本文(v4、冒頭10万字)
-- 方法: 事前登録した19の下位研究、164の結果変数、参加者1,784名(延べ13,506)。主な設定はGPT-4.1、温度0.7。
-- 主な結果: 個人単位の相関は完全なペルソナで平均 r=0.197、属性のみ0.145、空のペルソナ0.080。正答率は完全0.748、属性のみ0.746で**差なし**(p=0.37)、空のペルソナは0.734で有意に低い(差0.014)。無作為でも0.629。164中154の変数(93.9%)で、模擬回答のSDが人間より小さい。
-- 限界・反対の証拠: 実在人物の再現が目的で、合成人物の一貫性とは問いが違う。
-- この計画への含意: 正答率だけでは差が隠れるため、無作為・空・属性のみの基準と、個人間の分散を必ず併記する。
+- Checked: body (v4, first 100,000 characters)
+- Method: 19 preregistered sub-studies, 164 outcome variables, 1,784 participants (13,506 participations). The main setting is GPT-4.1 at temperature 0.7.
+- Main results: the individual-level correlation averaged r=0.197 with the full persona, 0.145 with attributes only and 0.080 with an empty persona. Accuracy was 0.748 for the full persona and 0.746 for attributes only, **no difference** (p=0.37), and 0.734 for the empty persona, significantly lower (difference 0.014). Even random gives 0.629. In 154 of 164 variables (93.9%), the SD of simulated answers was smaller than that of people.
+- Limits and contrary evidence: the aim is to reproduce real people, a different question from the consistency of synthetic people.
+- Implication for this plan: accuracy alone hides differences, so always report random, empty and attributes-only baselines and between-person variance alongside.
 
-### [C18] Persona Vectors: Monitoring and Controlling Character Traits in Language Models (著者未確認, 2025)
-- 掲載先と状態: arXiv。NeurIPS 2026のポスターページが検索結果に出たが未確認
+### [C18] Persona Vectors: Monitoring and Controlling Character Traits in Language Models (authors unconfirmed, 2025)
+- Venue and status: arXiv. A NeurIPS 2026 poster page appeared in search results but is unconfirmed
 - URL: https://arxiv.org/abs/2507.21509
-- 確認: 未確認
-- 主な結果: 未確認
-- 限界・反対の証拠: 未確認。関連: What Models Express, Suppress, and Resist (https://arxiv.org/pdf/2607.13162)も未確認
-- この計画への含意: 内部表現の操作はプロンプトの長さの影響を受けにくい比較手段の候補だが、重みにアクセスできるモデルが要る。
+- Checked: unconfirmed
+- Main results: unconfirmed
+- Limits and contrary evidence: unconfirmed. Related: What Models Express, Suppress, and Resist (https://arxiv.org/pdf/2607.13162) is also unconfirmed
+- Implication for this plan: manipulating internal representations is a candidate means of comparison that is less affected by prompt length, but needs a model whose weights can be accessed.
 
-### [C19] Large Language Models Show Human-like Social Desirability Biases in Survey Responses (著者未確認, 2024)
-- 掲載先と状態: PNAS Nexus採録(査読済み)
+### [C19] Large Language Models Show Human-like Social Desirability Biases in Survey Responses (authors unconfirmed, 2024)
+- Venue and status: accepted at PNAS Nexus (peer reviewed)
 - URL: https://arxiv.org/abs/2405.06058
-- 確認: 要点のみ(出典照合の担当が原文で確認)
-- 主な結果: 質問が増えて性格検査と推測できると、答えが望ましい方へ寄る。GPT-4で1.20、Llama 3で0.98標準偏差。
-- 限界・反対の証拠: 質問紙の回答の話で、行動の選択は測っていない。
-- この計画への含意: 質問紙は副次指標とし、選択肢の望ましさを事前に評定してそろえる。
+- Checked: key points only (checked in the original by the person in charge of verifying sources)
+- Main results: when there are more questions and the model can guess that it is a personality test, answers shift toward the desirable side, by 1.20 standard deviations in GPT-4 and 0.98 in Llama 3.
+- Limits and contrary evidence: this is about questionnaire answers; choice of action was not measured.
+- Implication for this plan: make questionnaires a secondary metric, and rate and match the desirability of options in advance.
 
-### [C20] Questioning the Survey Responses of Large Language Models (著者未確認, 2023)
-- 掲載先と状態: NeurIPS 2024の論文集のURLが検索結果にあるが、ページは未確認
+### [C20] Questioning the Survey Responses of Large Language Models (authors unconfirmed, 2023)
+- Venue and status: a URL in the NeurIPS 2024 proceedings is in the search results, but the page is unconfirmed
 - URL: https://arxiv.org/abs/2306.07951
-- 確認: 未確認
-- 主な結果: 未確認
-- 限界・反対の証拠: 未確認。関連: Prompt Perturbations Reveal Human-Like Biases (https://arxiv.org/html/2507.07188v2)も未確認
-- この計画への含意: 選択肢の順序と記号を全条件で釣り合わせ、順序の効果を推定する。
+- Checked: unconfirmed
+- Main results: unconfirmed
+- Limits and contrary evidence: unconfirmed. Related: Prompt Perturbations Reveal Human-Like Biases (https://arxiv.org/html/2507.07188v2) is also unconfirmed
+- Implication for this plan: balance the order and labels of options across all conditions, and estimate the effect of order.
 
-### [C21] LLM Evaluators Recognize and Favor Their Own Generations (著者未確認, 2024)
-- 掲載先と状態: NeurIPS 2024口頭発表のページが検索結果にあるが未確認
+### [C21] LLM Evaluators Recognize and Favor Their Own Generations (authors unconfirmed, 2024)
+- Venue and status: a page for a NeurIPS 2024 oral is in the search results but unconfirmed
 - URL: https://arxiv.org/abs/2404.13076
-- 確認: 未確認
-- 主な結果: 未確認。関連: Do LLM Evaluators Prefer Themselves (https://arxiv.org/html/2504.03846v3)も未確認
-- 限界・反対の証拠: 未確認
-- この計画への含意: LLM審査を使うなら、生成と別系統のモデルにし、提示順を入れ替える。
+- Checked: unconfirmed
+- Main results: unconfirmed. Related: Do LLM Evaluators Prefer Themselves (https://arxiv.org/html/2504.03846v3) is also unconfirmed
+- Limits and contrary evidence: unconfirmed
+- Implication for this plan: if LLM judging is used, use a model of a different lineage from the generator and swap the order of presentation.
 
 ### [C22] Lan (2026) Towards Human-Like Interaction: A Structured Psychological Computation Framework for Persistent Personality, Dynamic Affect, and Experiential Learning (PMM)
-- 掲載先と状態: arXivプレプリント。掲載先の記載を確認できず
+- Venue and status: arXiv preprint. Venue not confirmed
 - URL: https://arxiv.org/abs/2611.37352
-- 確認: 本文(冒頭10万字)
-- 方法: 特性・価値観・対人傾向・感情動態・潜在状態・行動の採点・エピソード記憶・自己評価を持つ外付けモジュール。実験1は、基準、ペルソナ指示、PMMを16場面・144応答で比較(16/64/64)。言語モデルはDeepSeek。実験5は48軌跡・576出来事で縦断的な学習を見る。
-- 主な結果: **ペルソナ指示とPMMで、中心となる行動は64組中62組で同じ。** 課題の質もPMM 8.953、ペルソナ9.000とほぼ同じ(0〜9)。PMMの最終応答は約68%短い。実験5では出来事の条件により特性が約±0.10動くか、動かない。
-- 限界・反対の証拠: 内部の入力トークンはPMMが約9.4万、ペルソナ指示が約3,300で、**計算量がそろっていない**。実験2では推論の呼び出し300件中250件が失敗し、決定的な代替経路に落ちた。場面は16と少なく、行動が一意に決まりやすい場面だった可能性もある。ペルソナの人数は抽出範囲に記載なし。
-- この計画への含意: G1に最も近い先行例が行動選択でほぼ差なしなので、選択が割れる場面を予備実験で選び、G1の帰無を現実的な結果として事前登録する。
+- Checked: body (first 100,000 characters)
+- Method: an external module with traits, values, interpersonal tendencies, affect dynamics, latent states, scoring of actions, episodic memory and self-evaluation. Experiment 1 compares a baseline, persona instructions and PMM on 16 scenes and 144 responses (16/64/64). The language model is DeepSeek. Experiment 5 looks at longitudinal learning over 48 trajectories and 576 events.
+- Main results: **between persona instructions and PMM, the central behavior was the same in 62 of 64 pairs.** Task quality was also almost the same, 8.953 for PMM and 9.000 for the persona (0 to 9). PMM's final responses were about 68% shorter. In experiment 5, traits moved by about ±0.10 or did not move, depending on the event condition.
+- Limits and contrary evidence: internal input tokens were about 94,000 for PMM and about 3,300 for persona instructions, so **the amount of computation is not matched**. In experiment 2, 250 of 300 inference calls failed and fell back to a deterministic path. There are only 16 scenes, and they may have been scenes where the behavior is easily determined. The number of personas is not stated in the extracted part.
+- Implication for this plan: the precedent closest to G1 shows almost no difference in choice of action, so select scenes where choices split in a pilot, and preregister the null for G1 as a realistic result.
 
-### [C23] Wang ほか (2026) Structured Personality Control and Adaptation for LLM Agents (JPAF)
-- 掲載先と状態: プレプリント(ACM投稿原稿の書式)。採録の記載なし
+### [C23] Wang et al. (2026) Structured Personality Control and Adaptation for LLM Agents (JPAF)
+- Venue and status: preprint (in the format of an ACM submission). No statement of acceptance
 - URL: https://arxiv.org/abs/2601.10025
-- 確認: 本文
-- 方法: 3モデル、MBTI 16型。型の重みを固定幅(0.06)で短期的に強め、閾値を超えると振り返りで長期の性格を更新する。実験1は質問紙(5回平均)、実験2は8種の場面群。
-- 主な結果: 意図した型への変化の正しさは、GPT-4とQwen3で100%、Llama-4で92.19%。質問紙での改善は次元により異なり、思考・感情の次元ではわずかに負(MBTI-70でGPT -0.19%、Qwen -0.44%)。
-- 限界・反対の証拠: **更新と振り返りを抜く比較がなく、実験2には基準条件もない。** 場面は特定の型を引き出すよう自作され、循環の恐れがある。評価は質問紙と型の選択。語数の統制は記載なし。
-- この計画への含意: 上限つきの更新規則には先例があるため、G2の新しさは規則ではなく、対照つきの検証と後の行動選択に置く。
-- 関連: C27、C28。MemoryForge (https://arxiv.org/pdf/2608.00007) は未確認
+- Checked: body
+- Method: 3 models, 16 MBTI types. The weight of a type is strengthened for a short time by a fixed step (0.06), and when it passes a threshold the long-term personality is updated by reflection. Experiment 1 is a questionnaire (mean of 5 runs), and experiment 2 has 8 groups of scenes.
+- Main results: the correctness of change to the intended type was 100% for GPT-4 and Qwen3 and 92.19% for Llama-4. Improvement in the questionnaire differs by dimension and is slightly negative for thinking-feeling (in MBTI-70, GPT -0.19%, Qwen -0.44%).
+- Limits and contrary evidence: **there is no comparison without updating and reflection, and experiment 2 has no baseline condition either.** The scenes were made by the authors to bring out particular types, so there is a risk of circularity. Evaluation is by questionnaire and choice of type. Control of word count is not stated.
+- Implication for this plan: bounded update rules have a precedent, so place the novelty of G2 not in the rules but in the controlled test and in later choices of action.
+- Related: C27, C28. MemoryForge (https://arxiv.org/pdf/2608.00007) is unconfirmed
 
-### [C24] Zhou, Liu, Ma ほか (2026) How Far Do Persona Effects Generalize in Language Models?
-- 掲載先と状態: arXivプレプリント(v1, 2026-09-26)
+### [C24] Zhou, Liu, Ma et al. (2026) How Far Do Persona Effects Generalize in Language Models?
+- Venue and status: arXiv preprint (v1, 2026-09-26)
 - URL: https://arxiv.org/abs/2609.32758
-- 確認: 要旨のみ
-- 主な結果: 57属性、3つの行動領域、7〜9Bの公開モデル7組。ペルソナの効果は予測できるが、モデル間ではうまく移らない。言い換えた後は、6組すべてで、対象モデルに合わせ直す方が使い回しより有意に良かった。比べた使い回しは、強さを1つの値で合わせたものに限る。
-- 限界・反対の証拠: 小型の公開モデルだけ。
-- この計画への含意: 1モデルの結果を一般化せず、2つ目のモデルで効果の向きを確かめる。言い換えた人物設定でも確かめる。
+- Checked: abstract only
+- Main results: 57 attributes, 3 behavioral domains, 7 pairs of open 7-9B models. The effect of a persona can be predicted but does not transfer well between models. After rewording, in all 6 pairs, refitting to the target model was significantly better than reuse. The reuse compared is limited to matching strength with a single value.
+- Limits and contrary evidence: small open models only.
+- Implication for this plan: do not generalize results from 1 model; check the direction of the effect with a second model. Check with reworded personas too.
 
-### [C25] Personality, Role, and Expressive Style in Large Language Models: An Interactionist Analysis (著者未確認, 2026)
-- 掲載先と状態: arXiv。状態未確認
+### [C25] Personality, Role, and Expressive Style in Large Language Models: An Interactionist Analysis (authors unconfirmed, 2026)
+- Venue and status: arXiv. Status unconfirmed
 - URL: https://arxiv.org/abs/2605.28037
-- 確認: 未確認。日本語の検索語で上位に出たが、日本語を扱うかも未確認。言語処理学会2025のA8-3とP10-20(https://anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A8-3.pdf , https://anlp.jp/proceedings/annual_meeting/2025/pdf_dir/P10-20.pdf)も未確認
-- 主な結果: 未確認
-- 限界・反対の証拠: **日本語で性格が選択行動に出るかを示す証拠は、今回確認できていない**
-- この計画への含意: 日本語で実験するなら、英語の結果を前提にせず小規模な予備実験を先に置く。
+- Checked: unconfirmed. It ranked high for Japanese search terms, but whether it deals with Japanese is also unconfirmed. A8-3 and P10-20 of the 2025 annual meeting of the Association for Natural Language Processing in Japan (https://anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A8-3.pdf , https://anlp.jp/proceedings/annual_meeting/2025/pdf_dir/P10-20.pdf) are also unconfirmed
+- Main results: unconfirmed
+- Limits and contrary evidence: **we could not confirm this time any evidence on whether personality shows in choice behavior in Japanese**
+- Implication for this plan: if experimenting in Japanese, do not assume the English results; put a small pilot first.
 
-### [C26] The PIMMUR Principles: Ensuring Validity in Collective Behavior of LLM Societies (著者未確認, 2025)
-- 掲載先と状態: arXiv。状態未確認
+### [C26] The PIMMUR Principles: Ensuring Validity in Collective Behavior of LLM Societies (authors unconfirmed, 2025)
+- Venue and status: arXiv. Status unconfirmed
 - URL: https://arxiv.org/abs/2509.18052
-- 確認: 未確認
-- 主な結果: 未確認
-- 限界・反対の証拠: 未確認。要求特性を直接測った研究は今回確認できていない
-- この計画への含意: 実験の目的をモデルが言い当てられるかを事前に検査し、結果を条件別に報告する。
+- Checked: unconfirmed
+- Main results: unconfirmed
+- Limits and contrary evidence: unconfirmed. We could not confirm this time any study that directly measured demand characteristics
+- Implication for this plan: test in advance whether the model can guess the purpose of the experiment, and report the result per condition.
 
-### [C27] Li ほか (2024) Evolving Agents: Interactive Simulation of Dynamic and Diverse Human Personalities
-- 掲載先と状態: arXivプレプリント(v3)
+### [C27] Li et al. (2024) Evolving Agents: Interactive Simulation of Dynamic and Diverse Human Personalities
+- Venue and status: arXiv preprint (v3)
 - URL: https://arxiv.org/html/2404.02718v3
-- 確認: 本文
-- 方法: GPT-4系。感情、認知、性格の成長を持つエージェント。客観評価は3体×7日、人の評価者30人。洞察と成長を抜いた版などと比較。
-- 主な結果: 完全版ではBig Fiveの合計変化が4.37〜6.77、抜いた版ではほぼ0。もっともらしさは完全版が他の版より高い(d=5.33)。
-- 限界・反対の証拠: 3体と少ない。トークン数の統制は記載なし。変化が出来事に対応するかの対照がない。抽出したTrueSkillの値(29.89、22.95など)がGenerative Agents(D01)の表と一致しており、抽出か原論文の誤りの疑いがある。引用前に原文で確認する。
-- この計画への含意: 成長の部品を足せば性格の値は動く。動いたことだけを成果にせず、G2では出来事との対応を調べる。
+- Checked: body
+- Method: GPT-4 family. Agents with emotion, cognition and growth of personality. Objective evaluation is 3 agents x 7 days, with 30 human raters. Compared with versions without insight and growth, among others.
+- Main results: in the full version the total change in Big Five was 4.37 to 6.77, and in the reduced versions almost 0. Believability was higher in the full version than in the others (d=5.33).
+- Limits and contrary evidence: only 3 agents. Control of token count is not stated. There is no control on whether change corresponds to events. The extracted TrueSkill values (29.89, 22.95 and others) match the table of Generative Agents (D01), so an error in the extraction or in the original paper is suspected. Check in the original before citing.
+- Implication for this plan: adding a growth component does move personality values. Do not count movement alone as a result; in G2, examine correspondence with events.
 
-### [C28] Amanlou ほか (2026) PsychoAgent: An Affect-Sensitive Cognitive Architecture for Conflict-Aware Memory in LLM Agents
-- 掲載先と状態: arXivプレプリント。掲載先の記載を確認できず
+### [C28] Amanlou et al. (2026) PsychoAgent: An Affect-Sensitive Cognitive Architecture for Conflict-Aware Memory in LLM Agents
+- Venue and status: arXiv preprint. Venue not confirmed
 - URL: https://arxiv.org/pdf/2608.07438
-- 確認: 本文
-- 方法: 事実と感情の2つの記憶。感情の重みでの並べ替えなし、1つの記憶だけの検索と比較。記憶の件数は全条件20件。3場面×3回=27出力、評価者5人。
-- 主な結果: 重要な記憶の想起率は0.933、0.500、0.667(p=.0278)。補正後の2条件間の比較と、人の総合評価(p=.121)は有意でない。
-- 限界・反対の証拠: 場面が3つだけ。件数はそろえたが、トークン数の報告はない。
-- この計画への含意: 記憶の選び方が変わっても、出力の評価は変わらないことがある。想起と選択を別々に測る。
+- Checked: body
+- Method: 2 memories, facts and emotions. Compared with no reordering by emotional weight and with retrieval from a single memory. The number of memories is 20 in every condition. 3 scenes x 3 runs = 27 outputs, 5 raters.
+- Main results: recall of important memories was 0.933, 0.500 and 0.667 (p=.0278). Comparisons between 2 conditions after correction and people's overall ratings (p=.121) are not significant.
+- Limits and contrary evidence: only 3 scenes. The number of memories was matched, but token counts are not reported.
+- Implication for this plan: even if the way memories are selected changes, evaluation of the output may not. Measure recall and choice separately.
 
 ### [C29] Dong, Liu, Yu, Kang (2025) Simulating Human Behavior with the Psychological-mechanism Agent: Integrating Feeling, Thought, and Action
-- 掲載先と状態: arXivプレプリント。掲載先の記載を確認できず
+- Venue and status: arXiv preprint. Venue not confirmed
 - URL: https://arxiv.org/pdf/2507.19495
-- 確認: 本文
-- 方法: Llama-3-70B。3層の感情、計画・内省・場面の想像、行動の優先順位を持つ。Generative Agents風の基準と一部の部品を抜いた版で、心理学実験を再現。
-- 主な結果: 学習性無力感の失敗率は、人50%、完全版53%、基準5%。段階的要請では、人52.8%、完全版55.6%、基準8.3%。
-- 限界・反対の証拠: 再現したのは集団の平均で、個体差ではない。有名な実験なので、学習データの記憶の可能性がある。計算量の統制は記載なし。
-- この計画への含意: 部品の追加が平均の行動を変えうる例。G1の効果がないとは決めつけない。有名な実験の場面は使わない。
+- Checked: body
+- Method: Llama-3-70B. It has 3 layers of emotion; planning, reflection and imagination of scenes; and priorities of action. It reproduces psychology experiments with a baseline in the style of Generative Agents and versions with some components removed.
+- Main results: the failure rate in learned helplessness was 50% in people, 53% in the full version and 5% in the baseline. In foot-in-the-door requests, 52.8% in people, 55.6% in the full version and 8.3% in the baseline.
+- Limits and contrary evidence: what is reproduced is group averages, not individual differences. The experiments are famous, so they may be remembered from training data. Control of the amount of computation is not stated.
+- Implication for this plan: an example where adding components can change average behavior. Do not assume that G1 has no effect. Do not use scenes from famous experiments.
 
-## 争点
+## Open questions
 
-1. **明示的な認知・動機・状態は選択を変えるか、足場が増えただけか。**
-   - 仮説A: G1の中身が効く。予測: 語数と呼び出し回数をそろえ、他人の状態や無関係な状態を入れた偽G1より、本物のG1で本人の選択を当てやすい。差がなければAは棄却。
-   - 仮説B: 足場の量が効く。予測: 偽G1も本物のG1と同じだけB2から変わる。
-   - 仮説C: どちらも選択を変えず、文体だけを変える(C22の62/64が支持)。予測: 選択が割れる場面でもG1とB2の選択分布の差が最小効果を下回る。上回れば棄却。
-2. **ペルソナは選択に効くか。** C01は弱い・不安定、C06とC07は効く例。
-   - 仮説: 効くのは、特性語が選択肢とほぼ同義のときだけ。予測: 特性語を行動歴に置き換え、選択肢との語の重なりを除くと、B1とB0の差が消える。差が残れば棄却。
-3. **記憶と人物像の後に、G1の余地はあるか。** C03は人物像のみ73.0%、両方77.7%。
-   - 仮説: 余地はほとんどない。予測: B2に同じ情報を文章で与えると、G1との差が事前に決めた最小効果を下回る。上回れば棄却。
-4. **振り返りの変化は出来事に基づくか、再測定や促しによる動きか。** C04では変化が再測定のぶれの1.6〜9.0倍あり、再測定だけでは説明できない。ただし人間の方向とは27中14しか合わず、関係の薄い特性にも広がる。
-   - 仮説: 出来事に基づく。予測: 変化の向きは出来事の内容で決まり、出来事なしや無関係な出来事では動かず、言い換えても向きが保たれる。どれかが崩れれば棄却。
-5. **差が大きいのは個人差か、戯画化か。** C13とC14が後者の危険を示す。
-   - 仮説: 個人差である。予測: 同じ特性水準の別人物どうしも区別でき、個人内の一貫性が保たれる。特性の群間差だけが広がり、群内差が縮めば棄却。
-6. **効果は基盤モデルを越えて残るか。**
-   - 仮説: 残る。予測: 2つ目のモデルで主要な対比の符号が一致する。C06のように逆転すれば、主張はそのモデルに限る。
+1. **Do explicit cognition, motivation and state change choices, or is there just more scaffolding?**
+   - Hypothesis A: the content of G1 works. Prediction: with word count and number of calls matched, the real G1 guesses the person's choices better than a sham G1 given another person's state or an unrelated state. If there is no difference, reject A.
+   - Hypothesis B: the amount of scaffolding works. Prediction: the sham G1 changes from B2 as much as the real G1.
+   - Hypothesis C: neither changes choices, only style (supported by 62/64 in C22). Prediction: even in scenes where choices split, the difference in the distribution of choices between G1 and B2 is below the smallest effect. If above it, reject.
+2. **Does a persona affect choices?** C01 is weak and unstable; C06 and C07 are examples where it works.
+   - Hypothesis: it works only when the trait words are nearly synonymous with an option. Prediction: if trait words are replaced with a history of behavior and overlap with words in the options is removed, the difference between B1 and B0 disappears. If a difference remains, reject.
+3. **After memory and persona, is there room for G1?** In C03, persona only 73.0%, both 77.7%.
+   - Hypothesis: there is almost no room. Prediction: if B2 is given the same information as text, the difference from G1 is below the smallest effect decided in advance. If above it, reject.
+4. **Is change through reflection based on events, or movement due to remeasurement or prompting?** In C04 the change is 1.6 to 9.0 times the variation on remeasurement, so remeasurement alone does not explain it. But it matches the human direction in only 14 of 27, and spreads to traits with little relation.
+   - Hypothesis: it is based on events. Prediction: the direction of change is decided by the content of the event, it does not move without an event or with an unrelated one, and the direction holds under rewording. If any of these fails, reject.
+5. **Is a large difference individual difference or caricature?** C13 and C14 show the danger of the latter.
+   - Hypothesis: it is individual difference. Prediction: different people with the same trait level can also be told apart, and within-person consistency is kept. If only the difference between trait groups widens and the difference within groups shrinks, reject.
+6. **Does the effect remain beyond the base model?**
+   - Hypothesis: it remains. Prediction: the signs of the main contrasts agree in a second model. If they reverse as in C06, limit the claim to that model.
 
-## 既存研究との差分
+## Difference from existing research
 
-**すでに近いことをした研究**
-- C03 HEART-Bench: 合成人物の選択で、記憶なし・記憶のみ・人物像のみ・両方を比較済み。**B1とB2の比較だけでは新しくない。** 「性格と価値観の人物像」を与える条件もあり、G1の動機と一部重なる。
-- C04 BFI-Adapt: 出来事→振り返り→性格の再測定を大規模に実施済み。出来事なし対照と場面の意思決定も含む。**「振り返りで性格が変わるか」だけでは新しくない。**
-- C01: ペルソナが自己報告を動かしても行動を動かしにくいことを、12モデルで示した。
-- C14: ペルソナの情報を層ごとに除く比較を実施済み。
-- C23 JPAF: 上限つきの性格更新と振り返りをすでに実装。ただし、それらを抜く比較はない。
-- C17: 属性のみから完全なペルソナに増やしても、正答率に有意差はなかった(0.746対0.748)。空のペルソナ(0.734)よりは有意に高いが、差は0.014。個人単位の相関は情報を足すと上がる。
-- C22 PMM: 基準、ペルソナ指示、明示的な性格・感情・状態を比較済みで、**B0・B1・G1の比較に最も近い**。中心の行動は64組中62組で同じだった。計算量はそろえておらず、抽出範囲では記憶だけの条件(B2)も確認できない。
+**Research that has already done something close**
+- C03 HEART-Bench: already compared no memory, memory only, persona only and both in the choices of synthetic people. **Comparing B1 and B2 alone is not new.** It also has a condition that gives "a profile of personality and values", which partly overlaps with the motivation in G1.
+- C04 BFI-Adapt: already carried out event → reflection → remeasurement of personality at large scale, including a control without events and decisions in scenes. **"Does reflection change personality?" alone is not new.**
+- C01: showed in 12 models that a persona moves self-report but hardly moves behavior.
+- C14: already compared personas with layers of information removed.
+- C23 JPAF: already implements bounded personality updates and reflection. But there is no comparison without them.
+- C17: increasing from attributes only to the full persona gave no significant difference in accuracy (0.746 against 0.748). It is significantly higher than the empty persona (0.734), but the difference is 0.014. The individual-level correlation rises with more information.
+- C22 PMM: already compared a baseline, persona instructions, and explicit personality, emotion and state, and is **the closest to the comparison of B0, B1 and G1**. The central behavior was the same in 62 of 64 pairs. The amount of computation was not matched, and in the extracted part a memory-only condition (B2) could not be confirmed either.
 
-**確認できた範囲で、この計画が足せること**
-- B0→B1→B2→G1→G2を、同じ基盤モデル・人物・選択課題で通して比べる。確認済みの文献には、この5条件をそろえたものはなかった。
-- 語数、呼び出し回数、状態の再提示をそろえた偽G1を置く。今回の抽出範囲では、これを統制したと読める研究はなかった(原文での確認が必要)。
-- 同じ問題を反復し、個人間の差を個人内のぶれと比べる。C03は1問1回答。
-- G2の更新が、後の行動選択を出来事に応じた向きに変えるかを見る。C04は質問紙が中心。
+**What this plan can add, as far as we could confirm**
+- Compare B0→B1→B2→G1→G2 throughout with the same base model, people and choice tasks. None of the literature checked had all 5 of these conditions.
+- Include a sham G1 matched for word count, number of calls and re-presentation of state. In the parts extracted this time, no study could be read as controlling this (this needs checking in the originals).
+- Repeat the same question and compare differences between people with variation within a person. C03 has one answer per question.
+- See whether G2's updates change later choices of action in the direction that fits the event. C04 centers on questionnaires.
 
-**言えないこと**
-- 「初めての比較」とは書かない。C22が近い比較をしており、C27〜C29も部品を足した比較をしている。MemoryForgeなどは未読。
-- 合成人物だけなので、人間の個人差を再現したとは言えない。
-- 5条件は要素が積み重なるだけなので、認知・動機・状態のどれが効いたかは、個別に抜く条件を足さない限り分からない。
+**What we cannot say**
+- We do not write "the first comparison". C22 makes a close comparison, and C27 to C29 also compare with components added. MemoryForge and others have not been read.
+- With synthetic people only, we cannot say that individual differences among people were reproduced.
+- The 5 conditions only add elements one after another, so which of cognition, motivation and state worked cannot be known unless conditions removing each are added.

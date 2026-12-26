@@ -1,17 +1,17 @@
-# ADR 0001: G1とG2の比較相手に、同じ情報の文章と偽の状態を加える
+# ADR 0001: Add text with the same information and a sham state to what G1 and G2 are compared with
 
-- 状態: 提案（2026-12-26）
-- 決めること: B0〜G2の5群だけで比べるか、対照を足すか。
+- Status: proposed (2026-12-26)
+- To decide: whether to compare only the 5 groups B0 to G2, or to add controls.
 
-**案**: 4群を足す。T1（G1と同じ情報を文章で渡す）、S1（無関係な履歴の状態）、G2S（無関係な分岐の振り返り）、G2N（振り返りなし）。
+**Proposal**: add 4 groups. T1 (passes the same information as G1 as text), S1 (a state from an unrelated history), G2S (reflection from an unrelated branch), G2N (no reflection).
 
-**理由**: 5群は中身を順に足すだけなので、G1が勝っても、知っている情報が多いせいか、文脈が長いせいか、検索漏れを補ったせいか分からない。状態を足した別の研究では、選んだ60場面で+32〜+67点の改善のうち、長さと費用をそろえた対照と比べて構造の寄与と言えたのは+15〜+32点で、別の評価では−5〜+5点だった（D06）。この対照は、関係する内容を構造なしで渡すもので、T1に近い。S1には同じ形の前例がない。
+**Reasons**: the 5 groups only add content one after another, so even if G1 wins we cannot tell whether it is because it knows more, because the context is longer, or because it made up for retrieval misses. In another study that added a state, of the improvement of +32 to +67 points on 60 selected scenes, only +15 to +32 points could be called the contribution of structure compared with a control matched for length and cost, and in another evaluation it was −5 to +5 points (D06). That control passes relevant content without structure and is close to T1. There is no precedent of the same form for S1.
 
-**代わりの案**:
-- 5群のまま進める。安いが、結果を解釈できない。
-- S1に別人の状態を入れる。最初の案だったが、反対の性格の手がかりが混ざってS1が不当に弱くなるためやめた。
-- 再提示だけの群と、履歴全文だけの群を分ける。何が効いたかは細かく分かるが、費用が増え、すべてに勝つ条件で検出力が落ちる。T1にまとめ、G1が勝った場合だけ後で分ける。
+**Alternatives**:
+- Go ahead with the 5 groups. Cheap, but the results cannot be interpreted.
+- Put another person's state into S1. This was the first idea, but we dropped it because cues of the opposite personality would get mixed in and make S1 unfairly weak.
+- Separate a group with only re-presentation and a group with only the full history. This shows in detail what worked, but costs rise, and power falls under the condition of beating all of them. We combine them into T1 and separate them later only if G1 wins.
 
-**不利な点**: 費用と実装が増える。T1はとても強い相手なので、G1が勝てない可能性が高まる。それでも、文章で足りるなら仕組みを作らない方がよい。
+**Disadvantages**: more cost and implementation. T1 is a very strong opponent, so it becomes more likely that G1 cannot win. Even so, if text is enough it is better not to build the mechanism.
 
-**見直す時**: 予備実験で、T1とG1の長さを±5%にそろえられない時。
+**When to reconsider**: if the pilot shows that the lengths of T1 and G1 cannot be matched within ±5%.

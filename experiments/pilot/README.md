@@ -1,44 +1,46 @@
-# 予備実験の準備
+# Preparation for the pilot
 
-APIを使わずにできる準備だけを入れている。**実際のモデルでの試験はまだ行っていない。** 手順は[実験手順](../../docs/research/EXPERIMENT_PROTOCOL.md)の7節。
+This contains only what can be prepared without using an API. **No trial with a real model has been run yet.** The procedure is section 7 of the [experiment protocol](../../docs/research/EXPERIMENT_PROTOCOL.md).
 
 ```
-python experiments/pilot/check.py   # 漏れ、長さ、模擬モデルでの確認（数秒）
+python experiments/pilot/check.py   # leak, length, check with a mock model (a few seconds)
 python -m pytest tests
 ```
 
-## 入っているもの
+## What is here
 
-| ファイル | 中身 | 作った担当 |
+| File | Content | Made by |
 |---|---|---|
-| `personas.json` | 架空の人物24組（48人）。特性は職場での行動だけで示す | AI（場面を見ていない） |
-| `scenes.json` | 場面32個。家と余暇の場面。`duration`は秒 | AI（人物とG1の規則を見ていない） |
-| `events.json` | 履歴に使う出来事、10種類×4文 | 場面と同じ担当 |
-| `keys.json` | 判定役2者が一致した場面の鍵。31個 | 下の判定から機械的に作成 |
-| `ratings.json` | 判定役2者の判定と指摘 | AI 2つ（Claude Opus、Claude Sonnet）。場面の特性を伏せ、並びを混ぜて渡した |
+| `personas.json` | 24 pairs of fictional people (48 people). Traits are shown only by behavior at work | AI (has not seen the scenes) |
+| `scenes.json` | 32 scenes. Scenes at home and in leisure. `duration` is in seconds | AI (has not seen the people or G1's rules) |
+| `events.json` | Events used in histories, 10 kinds x 4 texts | Same as the scenes |
+| `keys.json` | Keys for scenes on which the 2 raters agreed. 31 | Made mechanically from the judgments below |
+| `ratings.json` | Judgments and remarks by the 2 raters | 2 AIs (Claude Opus, Claude Sonnet). Given with the scene's trait hidden and the order shuffled |
 
-プログラムは`src/genome_lab/`。標準ライブラリだけを使い、通信する部分はない。
+The data is in Japanese; see the note in the [top-level README](../../README.md).
 
-## 作り直した点
+The program is in `src/genome_lab/`. It uses only the standard library and has no part that communicates.
 
-- 場面の初版は、別の判定役2者の鍵が32個すべてで一致した。ただし「手伝うのが唯一まともな答え」「低い側だけ『一人で』が続く」など、答えが見えやすいという指摘が多かった。28個を書き直し、新しい判定役2者に付け直させた。一致は31個。割れた`p-A6`は使わない。
-- 人物設定の初版は、選択肢との言葉の重なりだけで鍵を34.7%当てられた（偶然は25.0%、p=0.001）。行動の文を書き直し、25.4%（p=0.45）になった。
+## What was remade
 
-## 確かめたこと
+- In the first version of the scenes, the keys of 2 other raters agreed on all 32. But many remarks said the answer was easy to see, such as "helping is the only decent answer" and "only the low side keeps saying 'alone'". 28 were rewritten and given to new raters to key again. 31 agreed. `p-A6`, on which they split, is not used.
+- In the first version of the personas, word overlap with the options alone guessed 34.7% of keys (chance is 25.0%, p=0.001). The sentences on behavior were rewritten, giving 25.4% (p=0.45).
 
-- T1、S1、G1の入力の長さの差は、同じ試行どうしで最大1.3%。長さは文字数で数えた。
-- 模擬モデルに差を仕込んだ4つの例（差なし、人物設定だけが効く、G1が上、G1がS1にだけ勝つ）で、H2の判定が仕込んだとおりになった。
-- 記録からの再生、途中で切れた記録からの再開、費用が80%に達する前の停止。
-- 区間の当たり方: 人物と場面のばらつきを入れた600回の模擬で、95%区間が真の値を含む割合が93〜98.5%の範囲。
+## What was checked
 
-模擬モデルの結果は、プログラムが正しく動くことだけを示す。人格の仕組みに効果があるかは何も示さない。
+- The difference in input length among T1, S1 and G1 is at most 1.3% within the same trial. Length was counted in characters.
+- In 4 examples with differences planted in a mock model (no difference, only the persona works, G1 is above, G1 beats only S1), the H2 verdict came out as planted.
+- Replay from records, resuming from a record cut off partway, and stopping before the cost reaches 80%.
+- How often intervals are right: in 600 simulations with variation in people and scenes, the share of 95% intervals containing the true value ranged from 93 to 98.5%.
 
-## 残る弱点
+Results with the mock model show only that the program works correctly. They show nothing about whether the personality mechanism has an effect.
 
-- 誠実性の場面だけで見ると、言葉の重なりで34.5%当たる（p=0.046、4特性を別々に見た値）。書き直しの指示に使った語の一覧は場面から作ったので、この検査は独立した確認ではない。
-- 判定役も作った担当もClaude。一致率が高いのは、同じ思い込みを共有しているためかもしれない。人による抜き取り確認が望ましい。
-- 判定役は、届け物や片づけの場面で、まだ「模範的に見える」と指摘している。B0の選別で外れる可能性がある。
-- 選択肢の種類だけで鍵が91.9%当たる。特性と種類を直接結ぶ規則はG1に入れない。
-- 長さは実際のトークン数でそろえ直す必要がある（`run`の`count`に渡す）。3群をそろえるため、G1にも中立の文が入ることがある。
-- 分析は両方でまとめた頑健な区間だけ。手順の8節にある混合モデル、Holm補正、無関係な場面、H3の2つ目の履歴はまだない。
-- APIにつなぐ部分はない。費用の承認の後に作る。`tag`には群の名前が入るので、モデルに渡してはいけない。
+## Remaining weaknesses
+
+- For the conscientiousness scenes alone, word overlap guesses 34.5% (p=0.046, a value from looking at the 4 traits separately). The list of words used in the rewriting instructions was made from the scenes, so this check is not an independent confirmation.
+- Both the raters and the makers are Claude. The high agreement may come from sharing the same assumptions. A sample check by a person is desirable.
+- The raters still point out that the delivery and tidying scenes "look like the model answer". They may be removed in the selection with B0.
+- The kind of option alone guesses 91.9% of keys. Rules that directly link a trait to a kind are not put into G1.
+- Lengths need to be matched again with actual token counts (passed to `count` of `run`). To match the 3 groups, neutral text may go into G1 too.
+- The analysis has only robust intervals clustered on both. The mixed model, Holm correction, unrelated scenes and second history for H3 in section 8 of the protocol do not exist yet.
+- There is no part that connects to an API. It is made after the cost is approved. `tag` contains the name of the group, so it must not be passed to the model.
