@@ -1,58 +1,58 @@
-# 文献マップ（R0）
+# Literature map (R0)
 
-2026-12-26。延べ105件を4分野に分けて調べた。各文献の結果、限界、計画への含意は分野別のファイルにある。
+2026-12-26. 105 items in total were examined in 4 fields. The results and limits of each and what they imply for the plan are in the files for each field.
 
-| 分野 | ファイル | 主な問い |
+| Field | File | Main question |
 |---|---|---|
-| A 性格・価値・動機 | [A_personality_motivation.md](literature/A_personality_motivation.md) | 人の性格は行動にどれだけ出て、どれだけ変わるか |
-| B 認知・記憶・感情・関係 | [B_cognition_affect.md](literature/B_cognition_affect.md) | どの仕組みなら検証できるか |
-| C LLMの性格と測り方 | [C_llm_personality.md](literature/C_llm_personality.md) | 性格の指示は選択を変えるか |
-| D Agentの構成とOSS | [D_agent_architecture.md](literature/D_agent_architecture.md) | 記憶、振り返り、自発行動に何が効くか |
+| A Personality, values, motivation | [A_personality_motivation.md](literature/A_personality_motivation.md) | How much does human personality show in behavior, and how much does it change? |
+| B Cognition, memory, emotion, relationships | [B_cognition_affect.md](literature/B_cognition_affect.md) | Which mechanisms can be tested? |
+| C LLM personality and how to measure it | [C_llm_personality.md](literature/C_llm_personality.md) | Do personality instructions change choices? |
+| D Agent architecture and open-source software | [D_agent_architecture.md](literature/D_agent_architecture.md) | What works for memory, reflection and spontaneous behavior? |
 
-## 確認の程度
+## Degree of confirmation
 
-延べ105件（同じ文献を2分野で数えたものを含む）のうち、本文を開いたもの49件、要旨や要点だけ31件、書誌だけ1件、開けなかったもの20件。残る4件はC分野と重複する。
+Of the 105 in total (counting some literature in two fields), the body was opened for 49, only the abstract or key points for 31, only the bibliographic record for 1, and 20 could not be opened. The remaining 4 overlap with field C.
 
-- ページは要約する道具を通して読んだ。長い論文には末尾まで読んでいないものがある。**論文や公開資料に数値を引用する前に、原文と照合が要る。**
-- 「未確認」の20件には結果を書いていない。設計の根拠にも使わない。
-- 別の担当が、引用した主な点を原文と照合した。87項目が合い、13項目に軽い誤りがあって直した。19項目は原文を開けず、照合できていない。この19項目には、要旨や要約だけで一致を見たものを含む。
-- 査読前の論文（プレプリント）は、そう明記した。
+- Pages were read through a summarizing tool. Some long papers were not read to the end. **Before citing numbers in papers or public material, they must be checked against the original.**
+- For the 20 marked "unconfirmed", no results are written. They are not used as grounds for the design either.
+- Another role checked the main points cited against the originals. 87 items matched, and 13 had minor errors that were corrected. For 19 items the original could not be opened and they could not be checked. These 19 include items whose agreement was seen only in an abstract or summary.
+- Papers before peer review (preprints) are stated as such.
 
-## 計画を変えた発見
+## Findings that changed the plan
 
-1. **最も近い先行例は、ほぼ差なし。** 性格・感情・状態のモジュールを足したPMMと、ペルソナ指示だけの場合で、中心の行動は64組中62組で同じだった（C22、プレプリント）。計算量はそろえておらず、場面は16と少ない。G1が勝てない結果を、あらかじめありうるものとして扱う。
-2. **自己申告は行動の代わりにならない。** 人では、自己制御や共感など5領域で相関が平均0〜0.20（A04。ビッグファイブの値ではない）。LLMでも、性格の指示は自己申告を大きく動かし、行動への効果は小さく不安定（C01）。80モデルの観察でも有意な対応がない（C02）。
-3. **情報を増やしても選択の予測は良くならないことがある。** 米国の1,052人を模した研究では、詳しい自己報告を渡しても、報酬つきの経済的な選択の予測は改善しなかった（C15、査読前の第4版）。
-4. **足場だけでも結果は変わる。** 状態を足した研究では、選んだ60場面で+32〜+67点の改善があり、長さと費用をそろえた対照と比べて構造の寄与と言えたのは+15〜+32点（組ごとに25〜90%）。別の評価では−5〜+5点しかなかった（D06）。この対照は、質問に関係する内容を構造なしで渡すもので、計画のT1に近い。偽の状態（S1）には同じ形の前例がなく、この計画で足す。
-5. **人の性格は、出来事では少ししか動かない。** 7つの大規模調査、19万6千人で平均b=0.05（A14）。数十回の経験で性格が大きく変わる設計は、人らしい成長とは言えない。
-6. **振り返りは性格の回答を動かすが、出来事に対応するとは限らない。** 向きが分かる組み合わせで一致したのは27中14（C04）。
-7. **体力ゲージの根拠は弱い。** 使うと減る意志力の効果は、23研究室でd=0.04（A26）。休む選択は、ほかにしたいことの価値で説明する案を試す（A24、理論）。
+1. **The closest precedent shows almost no difference.** Between PMM, which adds modules for personality, emotion and state, and persona instructions alone, the central behavior was the same in 62 of 64 pairs (C22, preprint). The amount of computation was not matched, and there are only 16 scenes. We treat a result in which G1 cannot win as possible from the start.
+2. **Self-report is no substitute for behavior.** In people the correlation averages 0 to 0.20 across 5 domains such as self-control and empathy (A04; these are not Big Five values). In LLMs too, personality instructions move self-report greatly while their effect on behavior is small and unstable (C01). An observation of 80 models also finds no significant correspondence (C02).
+3. **More information does not always improve prediction of choices.** In a study simulating 1,052 people in the United States, passing detailed self-reports did not improve prediction of incentivized economic choices (C15, version 4, before peer review).
+4. **Scaffolding alone changes results.** In a study that added a state, there was an improvement of +32 to +67 points on 60 selected scenes, and compared with a control matched for length and cost, +15 to +32 points could be called the contribution of structure (25 to 90% depending on the pair). In another evaluation it was only −5 to +5 points (D06). That control passes content relevant to the question without structure and is close to T1 in the plan. There is no precedent of the same form for a sham state (S1); this plan adds it.
+5. **Human personality moves only a little with events.** Across 7 large surveys and 196,000 people, b=0.05 on average (A14). A design in which personality changes greatly after a few dozen experiences cannot be called human-like growth.
+6. **Reflection moves personality answers, but not necessarily in correspondence with events.** Of the combinations whose direction is known, 14 of 27 matched (C04).
+7. **The grounds for a stamina gauge are weak.** The effect of willpower that is used up was d=0.04 across 23 laboratories (A26). We try the idea of explaining the choice to rest by the value of other things one wants to do (A24, theory).
 
-## すでにある研究と、足せること
+## Research that already exists, and what we can add
 
-| 研究 | すでに調べたこと |
+| Study | What it already examined |
 |---|---|
-| HEART-Bench（C03） | 記憶なし、記憶だけ、人物像だけ、両方で、選択の一致を比較。最良モデルで人物像だけ73.0%、両方77.7% |
-| PMM（C22） | 基準、ペルソナ指示、性格・感情・状態のモジュールを比較 |
-| BFI-Adapt（C04） | 出来事の後の性格の変化を、出来事なしの対照つきで比較 |
-| JPAF（C23） | 上限つきの性格更新と振り返り。抜いた比較はない |
-| Evolving Agents（C27） | 感情、認知、成長の部品を抜いた比較。3体 |
-| PSYA（C29） | 感情・思考・行動の部品で、心理学実験の集団平均を再現 |
+| HEART-Bench (C03) | Compared agreement of choices with no memory, memory only, persona only, and both. In the best model, persona only 73.0%, both 77.7% |
+| PMM (C22) | Compared a baseline, persona instructions, and modules for personality, emotion and state |
+| BFI-Adapt (C04) | Compared personality change after events, with a no-event control |
+| JPAF (C23) | Bounded personality updates and reflection. No comparison with parts removed |
+| Evolving Agents (C27) | Comparison with components for emotion, cognition and growth removed. 3 agents |
+| PSYA (C29) | Reproduced group averages of psychology experiments with components for emotion, thought and behavior |
 
-確認した範囲では、同じ情報を文章で渡す群と、長さをそろえた偽の状態の両方を置いた比較は見つからなかった。見落としはありうるので、「初めて」とは書かない。
+Within what we checked, we found no comparison that has both a group given the same information as text and a sham state matched for length. We may have missed some, so we do not write "the first".
 
-## 構想文書に挙がった候補の確認結果
+## Results of checking the candidates named in the concept documents
 
-| 候補 | 結果 |
+| Candidate | Result |
 |---|---|
-| HEART-Bench（2605.30058） | 実在するプレプリント。11人、1問1回。データのライセンスは未確認のため、採用は保留 |
-| Do AI Personas Grow?（2608.06485） | 実在するプレプリント。出来事と言い換えの対照を手本にする |
-| On the Behavioral Traits of LLM Agents（2609.32776） | 実在するプレプリント。モデルの癖の研究で、人物設定の比較ではない |
-| Generative Agents（2304.03442） | 検索の式と振り返りの条件を参考にする。測ったのは「もっともらしさ」で、個体差ではない |
-| genagents（2411.10109） | 現在の版は題名と結果が変わっている。引用時は版を書く |
-| CoALA（2309.02427） | 査読済み（TMLR）。用語の整理に使う |
-| Letta | 旧サーバーは引退済み。現行はletta-code |
+| HEART-Bench (2605.30058) | A real preprint. 11 people, one answer per question. The license of the data is unconfirmed, so adoption is on hold |
+| Do AI Personas Grow? (2608.06485) | A real preprint. We take its controls for events and rewording as a model |
+| On the Behavioral Traits of LLM Agents (2609.32776) | A real preprint. A study of model quirks, not a comparison of personas |
+| Generative Agents (2304.03442) | We refer to its retrieval formula and conditions for reflection. What it measured is "believability", not individual differences |
+| genagents (2411.10109) | The current version has a different title and different results. State the version when citing |
+| CoALA (2309.02427) | Peer reviewed (TMLR). Used to organize terms |
+| Letta | The old server is retired. The current one is letta-code |
 
-## 次に読むもの
+## What to read next
 
-D13（2508.08726、動機の部品の比較）、B26（愛着の変化）、B29（同調の追試）、A02（場面ごとの型の原典）、B28（信頼）、MemoryForge（2608.00007）。日本語で性格が選択に出るかの証拠は見つかっていないため、日本語での予備実験を先に行う。
+D13 (2508.08726, comparison of motivation components), B26 (change in attachment), B29 (replication of conformity), A02 (original on patterns per situation), B28 (trust), MemoryForge (2608.00007). We have found no evidence on whether personality shows in choices in Japanese, so a pilot in Japanese comes first.

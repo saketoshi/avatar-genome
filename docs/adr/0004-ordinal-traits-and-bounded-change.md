@@ -1,16 +1,16 @@
-# ADR 0004: 特性は5段階で持ち、変化は出来事を根拠に1段階までとする
+# ADR 0004: Hold traits in 5 levels, and limit change to 1 level grounded in events
 
-- 状態: 提案（2026-12-26）
+- Status: proposed (2026-12-26)
 
-**案**: 特性は、低い・やや低い・中間・やや高い・高いの5段階と「不明」。`mixed`は中間として扱うが、元の表示を残す。更新は、異なる出来事が3件以上あり、1回につき1段階、初期値から通算1段階までとする。主に動かすのは好み、信念、目標とする。
+**Proposal**: traits have 5 levels, low, somewhat low, middle, somewhat high and high, plus "unknown". `mixed` is treated as middle, but the original label is kept. An update needs 3 or more different events, moves 1 level at a time, and stays within 1 level in total from the initial value. What moves is mainly preferences, beliefs and goals.
 
-**理由**:
-- 入力元のpersonality-insightが順序だけの判定を出しており、数値にすると根拠のない精度が生まれる。
-- 人の性格は、人生の出来事でも平均b=0.05ほどしか動かない（A14）。
-- LLMは、人で変化の向きが知られていない出来事でも、同じくらい性格の回答を変える（C04）。
+**Reasons**:
+- The input source, personality-insight, gives judgments that have order only; turning them into numbers creates precision without grounds.
+- Human personality moves only about b=0.05 on average even with life events (A14).
+- LLMs change their personality answers by about the same amount even for events whose direction of change is not known in people (C04).
 
-**不利な点**: 5段階では小さな変化が見えない。3件と1段階は仮の値で、文献から直接出た数字ではない。
+**Disadvantages**: with 5 levels, small changes cannot be seen. The 3 events and 1 level are provisional values, not numbers taken directly from the literature.
 
-**先行例**: JPAF（C23）は、固定の幅と閾値を持つ更新規則をすでに実装している。上限つき更新そのものは新しくない。
+**Precedent**: JPAF (C23) already implements update rules with a fixed step and threshold. Bounded updating itself is not new.
 
-**見直す時**: 試験Bで、行動は変わったのに特性の段階が動かない例が多い時。
+**When to reconsider**: when trial B has many cases where behavior changed but the trait level did not move.

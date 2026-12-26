@@ -1,21 +1,21 @@
-# ADR 0003: 状態遷移は純粋関数とし、小さな実験用プログラムを自作する
+# ADR 0003: Make the state transition a pure function and build a small experiment program ourselves
 
-- 状態: 提案（2026-12-26）
+- Status: proposed (2026-12-26)
 
-**案**: Genomeは`step(individual, input, seed, now)`という純粋関数とJSONの型だけを持つ。モデル呼び出しは外側が行う。R1の実験用プログラムは小さく自作し、既存の枠組みは比較対象にとどめる。
+**Proposal**: Genome has only the pure function `step(individual, input, seed, now)` and JSON types. Model calls are made outside. The experiment program for R1 is small and built by us, and existing frameworks are kept to comparison.
 
-| 候補 | ライセンス | 判断 |
+| Candidate | License | Decision |
 |---|---|---|
-| Concordia | Apache-2.0 | 次点。部品の付け外しがしやすい。R1の最初に半日ほど試し、全プロンプトとトークン数を記録でき、群の差を部品の有無だけで表せるなら採用に切り替える |
-| Generative Agents | Apache-2.0 | 検索の式だけ参考にする。古い構成で保守しにくい |
-| genagents | MIT | 比較だけ。実在の人への面接が元 |
-| Letta | Apache-2.0 | 使わない。旧サーバーは引退済み。現行のletta-codeは、余計な指示文の大部分を設定で外せる（[avatar-runtimeの調査](https://github.com/saketoshi/avatar-runtime/pull/1)）が、記憶欄の説明などが残り、群の差を足した部品だけに絞れない |
-| TinyTroupe | MIT | 人物のJSONと応答の保存方法を参考にする |
-| pyactr | GPL-3.0 | 組み込まない。必要な式は文献から書く |
-| Soar | BSD-2-Clause | 使わない。規則の手書きが要り、同じLLMでの比較から外れる |
+| Concordia | Apache-2.0 | Runner-up. Components are easy to attach and remove. Try it for about half a day at the start of R1, and switch to it if every prompt and token count can be recorded and the differences between groups can be expressed by the presence of components alone |
+| Generative Agents | Apache-2.0 | Refer only to the retrieval formula. Old structure, hard to maintain |
+| genagents | MIT | Comparison only. Based on interviews with real people |
+| Letta | Apache-2.0 | Not used. The old server is retired. In the current letta-code, settings can remove most of the unwanted instruction text ([avatar-runtime's survey](https://github.com/saketoshi/avatar-runtime/pull/1)), but descriptions of memory blocks and other text remain, so the differences between groups cannot be narrowed to the added components alone |
+| TinyTroupe | MIT | Refer to its persona JSON and how it saves responses |
+| pyactr | GPL-3.0 | Not incorporated. The formulas we need are written from the literature |
+| Soar | BSD-2-Clause | Not used. It needs hand-written rules and falls outside a comparison with the same LLM |
 
-ライセンスは2026-12-26に各GitHubのページで確認した。コードはまだ動かしていない。
+Licenses were checked on each GitHub page on 2026-12-26. The code has not been run yet.
 
-**理由**: 群の間の違いを、足した部品だけにしたい。大きな枠組みは独自の指示文を足し、それ自体が行動を変えうる（C02）。純粋関数なら、記録から再生でき、モデルも替えられる。
+**Reasons**: we want the only difference between groups to be the added component. Large frameworks add instruction text of their own, which can itself change behavior (C02). With a pure function we can replay from records and swap the model.
 
-**不利な点**: 自作の不具合が結果に混ざる。模擬モデルでの試験と、記録の再生試験をR1の必須にする。
+**Disadvantages**: faults in what we build get mixed into the results. Tests with a mock model and replay tests from records are mandatory in R1.

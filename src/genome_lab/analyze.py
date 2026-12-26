@@ -59,7 +59,7 @@ def verdict(contrasts):
     """Three-way verdict of the protocol over all controls of one hypothesis."""
     wins = all(c["low"] > 0 for c in contrasts)
     small = any(c["high"] < SMALLEST for c in contrasts)
-    return "差はあるが小さい" if wins and small else "支持" if wins else "意味のある差はない" if small else "不明"
+    return "real but small" if wins and small else "supported" if wins else "no meaningful difference" if small else "unclear"
 
 
 def report(results, keys):

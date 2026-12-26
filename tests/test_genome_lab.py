@@ -141,10 +141,10 @@ def test_stops_before_80_percent_of_the_budget(tmp_path):
 
 def test_verdicts():
     c = lambda low, high: {"low": low, "high": high}
-    assert analyze.verdict([c(2, 30), c(1, 20)]) == "支持"
-    assert analyze.verdict([c(2, 30), c(-5, 8)]) == "意味のある差はない"
-    assert analyze.verdict([c(2, 30), c(-5, 20)]) == "不明"
-    assert analyze.verdict([c(2, 9), c(1, 20)]) == "差はあるが小さい"
+    assert analyze.verdict([c(2, 30), c(1, 20)]) == "supported"
+    assert analyze.verdict([c(2, 30), c(-5, 8)]) == "no meaningful difference"
+    assert analyze.verdict([c(2, 30), c(-5, 20)]) == "unclear"
+    assert analyze.verdict([c(2, 9), c(1, 20)]) == "real but small"
 
 
 def test_interval_covers_the_truth():

@@ -1,119 +1,119 @@
-# GenomeのデータとイベントのI/F案（draft-0）
+# Genome data and event interface draft (draft-0)
 
-2026-12-26。R0の設計案であり、確定した契約ではない。Runtime、World、Protocol、Market、Forgeが並行して設計を始めるための叩き台として先に公開する。変更の希望はavatar-genomeのissueまたはPRへ。R1でスキーマを確定するまで、この形に依存した本実装はしない。
+2026-12-26. This is an R0 design proposal, not a finalized contract. It is published early as a basis for Runtime, World, Protocol, Market and Forge to start designing in parallel. Requests for changes go to an issue or PR in avatar-genome. Until R1 finalizes the schema, no production implementation should depend on this form.
 
-機械可読の形は [genome-contract.draft-0.schema.json](../../schemas/draft/genome-contract.draft-0.schema.json)、例は [fixtures/draft-0](../../fixtures/draft-0/) にある。
+The machine-readable form is [genome-contract.draft-0.schema.json](../../schemas/draft/genome-contract.draft-0.schema.json), and examples are in [fixtures/draft-0](../../fixtures/draft-0/).
 
-## 分担
+## Division of responsibility
 
-| 項目 | 持ち主 | Genomeとの関係 |
+| Item | Owner | Relation to Genome |
 |---|---|---|
-| 特性、価値、動機、記憶の意味、変化の規則 | Genome | 本書で定義する |
-| 時計、保存、再実行、予算、停止、権限の判定 | Runtime | Genomeの型を保存し、呼び出す |
-| 環境の事実、規則、行動の結果 | World | `event`と`outcome`の事実を発行する。Genomeは書き換えない |
-| サービスの記述、招待、受領証の交換 | Protocol | 外へ出す形。特性や生の記憶は含めない |
-| カタログ、模擬予算 | Market | 行動候補の一種として渡す |
-| 見た目と声 | Forge | `genome`の読み取りだけ |
-| 観察からの性格判断 | personality-insight | `genome.traits`の入力元。必須ではない |
+| Traits, values, motives, the meaning of memory, rules of change | Genome | Defined in this document |
+| Clock, storage, rerun, budget, stopping, permission decisions | Runtime | Stores Genome's types and calls it |
+| Facts and rules of the environment, outcomes of actions | World | Issues the facts of `event` and `outcome`. Genome does not rewrite them |
+| Exchange of service descriptions, invitations and receipts | Protocol | The form sent outside. Contains no traits or raw memory |
+| Catalog, mock budget | Market | Passed as one kind of action candidate |
+| Looks and voice | Forge | Only reads `genome` |
+| Judging personality from observation | personality-insight | Source of `genome.traits`. Not mandatory |
 
-## 型の一覧
+## List of types
 
-| 型 | 中身 | 変わる速さ | 誰が書くか |
+| Type | Content | Speed of change | Who writes it |
 |---|---|---|---|
-| `genome` | 初期の特性、初期の価値、更新の上限 | 不変。変える時は新しい版になる | 作成者 |
-| `acquired` | 後から得た好み、信念、技能、自己記述、特性のずれ | 遅い | `revision`の適用だけ |
-| `state` | 気分、負荷、欲求の充足、今の目標 | 速い | `observe`の結果 |
-| `relationship` | 相手ごとの信頼、親しさ、共有した出来事 | 中くらい | `observe`と`revision` |
-| `memory` | 出来事の記憶、知識、手順、予定 | 追記。訂正は別の記録で行う | `observe`と`learn` |
-| `event` | 起きた事実 | 追記のみ | World、利用者、時計 |
-| `proposal` | したいことの候補と、選んだもの | 1回ごと | `propose` |
-| `outcome` | 行動の結果 | 追記のみ | World |
-| `revision` | `acquired`などへの変更案 | 1回ごと | `learn` |
-| `effect` | してほしいこと（モデル呼び出し、行動の提案、次に起きたい時刻、何もしない） | 1回ごと | 状態遷移 |
-| `run_record` | 実験群、モデル、語数、費用、失敗 | 1回ごと | Runtimeか実験用プログラム。個体は書かない |
+| `genome` | Initial traits, initial values, limits on updates | Immutable. Changing it makes a new version | Author |
+| `acquired` | Preferences, beliefs, skills, self-description and trait shifts gained later | Slow | Only by applying a `revision` |
+| `state` | Mood, load, satisfaction of needs, current goals | Fast | Result of `observe` |
+| `relationship` | Trust, closeness and shared events for each party | Medium | `observe` and `revision` |
+| `memory` | Memory of events, knowledge, procedures, plans | Append. Corrections are a separate record | `observe` and `learn` |
+| `event` | Facts that occurred | Append only | World, user, clock |
+| `proposal` | Candidates for what it wants to do, and the one chosen | Each time | `propose` |
+| `outcome` | Outcome of an action | Append only | World |
+| `revision` | Proposed changes to `acquired` and others | Each time | `learn` |
+| `effect` | What it wants done (model call, proposal of an action, next time it wants to wake, nothing) | Each time | State transition |
+| `run_record` | Experiment group, model, token counts, cost, failures | Each time | Runtime or the experiment program. Not written by the individual |
 
-`genome`と`acquired`を分ける理由は、同じ`genome`から分岐させた個体が、経験だけでどう変わったかを測るため。
+`genome` and `acquired` are separated in order to measure how individuals branched from the same `genome` changed through experience alone.
 
-## 守る規則
+## Rules to keep
 
-1. **出所を消さない。** 特性、記憶、信念は`provenance`を持つ。`observed`（観察した事実）、`self_report`（本人の申告）、`setting`（作者が決めた設定）、`inferred`（推定）、`assumed`（仮の補完）、`simulated`（シミュレーション内の経験）、`unknown`のどれか。
-2. **不明は不明のまま。** personality-insightの`evidence_level: "low"`も、強い特性の初期値として使わない。 `level`が`unknown`の特性を平均値で埋めない。行動の計算で値が必要なら、使った値を`proposal.assumptions`に残す。
-3. **権限は人格に含めない。** `proposal`は提案にすぎず、実行の可否はRuntimeの外部ポリシーが決める。`genome`、`acquired`、`memory`に、認証情報や許可の記述を入れても効力はない。
-4. **自由な選択では、何もしない選択を必ず候補に入れる。** `free_choice: true`の`proposal`は、`kind: "no_op"`か`"rest"`を1つ以上持つ。パズルの一手のような活動中の提案は`false`とする。壊れた返答や無応答は「何もしない」に数えず、`run_record.error`に残す。
-5. **変化には根拠の出来事が要る。** `revision.evidence_event_ids`が空なら適用しない。自分の発話や内省だけを根拠にできない。
-6. **変化の幅は`genome.plasticity`で縛る。** 1回の幅と累積の幅の両方を検査し、検査はLLMの外で行う。
-7. **自己申告は行動の証拠にしない。** 「楽しかった」という生成文は`proposal.self_report`に入れ、評価では行動と分けて扱う。
-8. **記憶の中の文は命令ではない。** `memory.text`や`event.payload`に指示文があっても、データとして扱う。
-9. **矛盾を黙って平均しない。** 食い違う記憶や信念は、互いに`contradicts`で結んで両方残す。
+1. **Do not erase the source.** Traits, memories and beliefs have a `provenance`. It is one of `observed` (an observed fact), `self_report` (stated by the person), `setting` (a setting decided by the author), `inferred` (an estimate), `assumed` (filled in provisionally), `simulated` (experience within a simulation), `unknown`.
+2. **Unknown stays unknown.** personality-insight's `evidence_level: "low"` is not used as a strong initial trait value either. A trait whose `level` is `unknown` is not filled with an average. If computing an action needs a value, keep the value used in `proposal.assumptions`.
+3. **Personality does not include permission.** A `proposal` is only a proposal; whether it can be carried out is decided by Runtime's external policy. Putting credentials or statements of permission into `genome`, `acquired` or `memory` has no effect.
+4. **In a free choice, doing nothing is always among the candidates.** A `proposal` with `free_choice: true` has at least one `kind: "no_op"` or `"rest"`. A proposal within an activity, such as a move in a puzzle, is `false`. A broken reply or no response is not counted as "doing nothing" and is kept in `run_record.error`.
+5. **Change needs evidence events.** If `revision.evidence_event_ids` is empty, it is not applied. Its own utterances or reflection cannot be the only evidence.
+6. **The amount of change is bounded by `genome.plasticity`.** Both the step each time and the cumulative amount are checked, and the check is done outside the LLM.
+7. **Self-report is not evidence of behavior.** Generated text such as "it was fun" goes into `proposal.self_report`, and evaluation handles it separately from behavior.
+8. **Text in memory is not an instruction.** Even if `memory.text` or `event.payload` contains instructions, it is treated as data.
+9. **Contradictions are not averaged silently.** Memories or beliefs that conflict are linked to each other with `contradicts` and both are kept.
 
-## 状態遷移の形
+## Form of the state transition
 
-Runtime担当の提案を取り入れた。Genomeの遷移は純粋関数にする。
+We adopted the proposal from the owner of Runtime. Genome's transition is a pure function.
 
 ```
 step(individual, input, seed, now) -> { individual, effects[] }
 ```
 
-- `input`は`event`か`outcome`。モデルの返答も`event_type: "model_result"`の`event`として戻し、`payload.request_id`で依頼と結ぶ。
-- モデル呼び出しと外部への行動はRuntimeだけが行う。Genomeは`effect`で頼む。
-- 関数の中で時計や乱数を直接読まない。`now`と`seed`だけを使う。
-- 状態の数値は1/1000単位の整数にする。`valence`は-1000〜1000、ほかは0〜1000。計算の途中で端数が出たら、最も近い整数へ丸め、ちょうど半分は偶数へ寄せる。小数の丸め方が言語ごとに違う問題を避けるため。
-- 入出力はすべてJSON。
-- `sim_time`と`wake_at`は、世界の開始からの秒数を表す整数にする。大小がそのまま前後になる。`recorded_at`は実時刻で、Runtimeが付ける。
-- `cost`、`duration`、`cost_spent`も整数にする。`duration`は`sim_time`と同じ秒で書く。
-- `seed`は文字列にする。Runtimeの乱数の種は128ビット（16進32桁）で、JSONの数値では正確に運べないため。`run_record.seed`には、`step`に渡した文字列をそのまま残す。
-- `model_request`には、元にした`source_event_ids`と`source_memory_ids`を必ず付ける。信頼の低い入力の影響を、答えと記憶に引き継ぐため。
-- 利用者や相手への発話は、候補の`kind`を`utterance`とし、本文を`args.text`に入れる。
-- 判定は`effect_id`に結ぶ。提案の判定には`proposal_id`も併記する。`outcome.effect_id`はRuntimeが埋め、`denied`では必須とする。拒否は`outcome`の`denied`か、`model_result`のイベントとして戻る。
-- `proposal`に権限や予算の主張は入れない。
+- `input` is an `event` or an `outcome`. A model reply also comes back as an `event` with `event_type: "model_result"`, tied to the request by `payload.request_id`.
+- Only Runtime makes model calls and external actions. Genome asks for them with an `effect`.
+- The function does not read the clock or random numbers directly. It uses only `now` and `seed`.
+- State values are integers in units of 1/1000. `valence` is -1000 to 1000, the others 0 to 1000. If a fraction arises during computation, round to the nearest integer, with exact halves going to the even one. This avoids the problem that languages round decimals differently.
+- All input and output is JSON.
+- `sim_time` and `wake_at` are integers giving seconds since the start of the world. Larger or smaller directly means later or earlier. `recorded_at` is real time and is attached by Runtime.
+- `cost`, `duration` and `cost_spent` are integers too. `duration` is written in the same seconds as `sim_time`.
+- `seed` is a string. Runtime's random seed is 128 bits (32 hexadecimal digits), which a JSON number cannot carry exactly. `run_record.seed` keeps the string passed to `step` as it is.
+- `model_request` always carries the `source_event_ids` and `source_memory_ids` it was based on, so that the influence of low-trust input is inherited by the answer and the memory.
+- An utterance to the user or another party has the candidate `kind` `utterance`, with the content in `args.text`.
+- Decisions are tied to `effect_id`. A decision on a proposal also writes `proposal_id` alongside. `outcome.effect_id` is filled in by Runtime and is mandatory for `denied`. A rejection comes back as `denied` in an `outcome` or as a `model_result` event.
+- `proposal` contains no claims about permission or budget.
 
-次の表は、`step`の中で何が起きるかを用途別に並べたもの。「LLM」が「使う」の操作は、`model_request`を出す回と、返答を受け取る回の2回に分かれる。
+The following table arranges what happens inside `step` by purpose. Operations whose "LLM" is "Uses it" are split into two calls: one that issues a `model_request` and one that receives the reply.
 
-## 操作
+## Operations
 
-| 操作 | 入力 | 出力 | LLM |
+| Operation | Input | Output | LLM |
 |---|---|---|---|
-| `initialize` | `genome` | 初期の`acquired`、`state` | 使わない |
-| `observe` | 個体、`event`または`outcome` | 新しい`state`、`memory`、`relationship` | 評価付けに使うことがある |
-| `propose` | 個体、選択肢、時刻、残り予算 | `proposal` | 使う |
-| `learn` | 個体、期間 | `revision`の案 | 使う |
-| `apply` | 個体、`revision` | 新しい`acquired`、または却下理由 | 使わない |
-| `fork` / `snapshot` / `diff` / `replay` | 個体、版 | 個体、差分 | 使わない |
+| `initialize` | `genome` | Initial `acquired`, `state` | Does not use it |
+| `observe` | Individual, `event` or `outcome` | New `state`, `memory`, `relationship` | May use it for appraisal |
+| `propose` | Individual, options, time, remaining budget | `proposal` | Uses it |
+| `learn` | Individual, period | Proposed `revision` | Uses it |
+| `apply` | Individual, `revision` | New `acquired`, or the reason for rejection | Does not use it |
+| `fork` / `snapshot` / `diff` / `replay` | Individual, version | Individual, difference | Does not use it |
 
-`replay`は、記録済みのLLM出力を使って状態を再現する。LLMを呼び直した結果が一致することは保証しない。経験の`merge`は研究課題とし、draft-0には入れない。
+`replay` reproduces the state using recorded LLM output. We do not guarantee that calling the LLM again gives matching results. `merge` of experience is a research topic and is not in draft-0.
 
-## 比較実験の群との対応
+## Mapping to the groups of the comparison experiment
 
-| 群 | 使う型 |
+| Group | Types used |
 |---|---|
-| B0 | `event`、`proposal`、`outcome` |
-| B1 | B0 + 人物設定の文章（`genome.description`だけ。特性の段階は渡さない） |
+| B0 | `event`, `proposal`, `outcome` |
+| B1 | B0 + persona text (only `genome.description`. Trait levels are not passed) |
 | B2 | B1 + `memory` |
-| G1 | B2 + `state`、`relationship`、認知と動機の規則 |
-| G2 | G1 + `revision`、`acquired`の更新 |
+| G1 | B2 + `state`, `relationship`, rules of cognition and motivation |
+| G2 | G1 + updates to `revision`, `acquired` |
 
-対照群（T1、S1、G2S、G2N）の定義は [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md) にある。どの群も同じ`event`と選択肢を受け取り、同じ`proposal`を返す。WorldとRuntimeは群を区別しない。
+The control groups (T1, S1, G2S, G2N) are defined in [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md). Every group receives the same `event` and options and returns the same `proposal`. World and Runtime do not distinguish groups.
 
-`event.options`の並びは、個体に見せた順番そのものとする。文面の版は`options_version`に残す。順序と文面の影響は、`proposal.trigger_event_id`から`event`を引いて分析する。
+The order of `event.options` is exactly the order shown to the individual. The version of the wording is kept in `options_version`. The effects of order and wording are analyzed by looking up the `event` from `proposal.trigger_event_id`.
 
-`outcome.status`の`left`は本人の意思で途中で抜けたこと、`cancelled`は外からの中止を表す。
+In `outcome.status`, `left` means leaving partway of its own will, and `cancelled` means being stopped from outside.
 
-## 各担当への確認事項
+## Points to confirm with each owner
 
-- Runtime: 2回分の要望を反映済み（[avatar-runtime PR 1](https://github.com/saketoshi/avatar-runtime/pull/1)）。
-- World: 要望の4点を反映済み（[avatar-world PR 1](https://github.com/saketoshi/avatar-world/pull/1)）。`event_type`の語彙はWorldが決める。実験では`appraisal_hints`を渡さない。
-- Protocol: 回答あり。受領証に相手と世界内の時刻を足す（[avatar-protocol PR 1](https://github.com/saketoshi/avatar-protocol/pull/1)）。
-- Market: 回答あり。`cost`は架空のポイント、`duration`は`sim_time`と同じ秒。`kind`はWorldの種類をそのまま使う（[avatar-market PR 1](https://github.com/saketoshi/avatar-market/pull/1)）。
-- Forge: 表示に使うのは`state.affect`と`traits`だけで足りるか。
+- Runtime: two rounds of requests are reflected ([avatar-runtime PR 1](https://github.com/saketoshi/avatar-runtime/pull/1)).
+- World: the 4 requests are reflected ([avatar-world PR 1](https://github.com/saketoshi/avatar-world/pull/1)). World decides the vocabulary of `event_type`. `appraisal_hints` is not passed in experiments.
+- Protocol: answered. Companions and time within the world are added to the receipt ([avatar-protocol PR 1](https://github.com/saketoshi/avatar-protocol/pull/1)).
+- Market: answered. `cost` is in fictional points and `duration` in the same seconds as `sim_time`. `kind` uses World's kinds as they are ([avatar-market PR 1](https://github.com/saketoshi/avatar-market/pull/1)).
+- Forge: are `state.affect` and `traits` alone enough for display?
 
-## personality-insightからの取り込み
+## Taking in from personality-insight
 
-[PR 4](https://github.com/saketoshi/personality-insight/pull/4)（2026-12-26時点で未マージ）の`docs/contract.md`に従う。写すのは`facets[].id`、`tendency`（ここでの`level`）、`evidence_level`だけで、個人の文章は写さない。出所は、`self`なら`inferred`、`fictional`なら根拠の`origin`に応じて`setting`か`assumed`にする。
+We follow `docs/contract.md` in [PR 4](https://github.com/saketoshi/personality-insight/pull/4) (unmerged as of 2026-12-26). Only `facets[].id`, `tendency` (`level` here) and `evidence_level` are copied; personal text is not. The provenance is `inferred` for `self`, and for `fictional` it is `setting` or `assumed` depending on the `origin` of the evidence.
 
-## 未決定
+## Undecided
 
-- 特性の内部の値。今は性格skillと同じ5段階の順序尺度のみ。数値にすると、測っていない精度があるように見える。
-- `state.needs`の種類。自己決定理論の3つと休息と新奇性を仮に置いた。どれが要るかは実験で決める。
-- 削除の求めへの対応。`event_type: "forget_request"`で対象の`event_ids`と`memory_ids`を渡し、記憶の本文を消す案とする。その記憶を根拠にした信念や`revision`をどこまで戻すかは決めていない。決まるまで、Runtimeは個体の実行ごと消す方法だけを使う。
-- 記憶の忘却。消すのか、想起されにくくするだけか。draft-0では消さず、想起の順位だけを変える。
-- 他者の情報を含む`relationship`の持ち出し。Protocol担当の案を仮に採る。同じ持ち主の保存と復元では含める。他の人へ渡す時は`relationship`、`hypotheses`、`shared_event_ids`、エピソード記憶を既定で外す。渡した先で関係を続けるなら、相手側の同意を得て結び直す。最終決定は本人の確認後。
+- The internal value of traits. For now, only the same 5-level ordinal scale as the personality skill. A number would look as if it had precision that was not measured.
+- The kinds in `state.needs`. We provisionally placed the 3 of self-determination theory plus rest and novelty. Experiments decide which are needed.
+- Handling requests for deletion. The proposal is to pass the target `event_ids` and `memory_ids` with `event_type: "forget_request"` and erase the content of those memories. How far to roll back beliefs and `revision`s based on those memories is not decided. Until it is, Runtime uses only deletion of the individual's whole run.
+- Forgetting of memory: erase it, or only make it harder to recall? draft-0 does not erase it and changes only the recall ranking.
+- Taking out a `relationship` that contains information about others. We provisionally adopt the proposal from the owner of Protocol. It is included when saving and restoring for the same owner. When passing to another person, `relationship`, `hypotheses`, `shared_event_ids` and episodic memory are removed by default. To continue the relationship at the destination, tie it anew with the other party's consent. The final decision comes after the owner confirms.

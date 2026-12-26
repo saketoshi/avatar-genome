@@ -1,35 +1,37 @@
-# 本試験用の架空データ（案）
+# Fictional data for the main experiment (draft)
 
-試験A（H1、H2）に使う、架空の人物96人（48組）と場面95個。**実際のモデルでの試験はまだ行っていない。** 試す前に、場面だけを見せるB0での選別が要る。
+96 fictional people (48 pairs) and 95 scenes for trial A (H1, H2). **No trial with a real model has been run yet.** Before trying it, selection with B0, which is shown only the scene, is needed.
 
 ```
-python experiments/pilot/check.py experiments/main   # 約30秒
+python experiments/pilot/check.py experiments/main   # about 30 seconds
 ```
 
-| ファイル | 中身 |
+| File | Content |
 |---|---|
-| `personas.json`、`design.json` | 48組96人と、特性の割り当て表。組の2人は対象の特性だけが違う |
-| `scenes.json`、`keys.json` | 場面95個（開放性、誠実性、外向性が24個ずつ、協調性23個）と鍵。`duration`は秒 |
-| `events.json` | 出来事10種類×8文 |
-| `ratings.json` | 判定役2者（Claude OpusとClaude Sonnet）の判定 |
+| `personas.json`, `design.json` | 96 people in 48 pairs, and the table assigning traits. The 2 in a pair differ only in the target trait |
+| `scenes.json`, `keys.json` | 95 scenes (24 each for openness, conscientiousness and extraversion, 23 for agreeableness) and keys. `duration` is in seconds |
+| `events.json` | 10 kinds of event x 8 texts |
+| `ratings.json` | Judgments by 2 raters (Claude Opus and Claude Sonnet) |
 
-人物と場面は別々のAIが作り、互いに見せていない。鍵は、特性を伏せた判定役2者が一致したものだけを使う。予備実験の人物と場面は含まない。
+People and scenes were made by separate AIs that were not shown each other's work. Only keys on which the 2 raters, blind to the trait, agreed are used. People and scenes from the pilot are not included.
 
-## 確認用の場面
+The data is in Japanese; see the note in the [top-level README](../../README.md).
 
-このほかに、同じ候補から無作為に分けた確認用の場面が47個ある。G1の規則を作る担当に見せないため、このリポジトリには入れていない。
+## Scenes for confirmation
 
-## 確かめたこと
+Besides these, there are 47 scenes for confirmation, split off at random from the same candidates. They are not in this repository, so that whoever makes G1's rules does not see them.
 
-- 言葉の重なりだけで鍵を当てた割合は25.3%（偶然は25.1%、p=0.37）。外向性だけでは28.9%（p=0.019）で、少し残る。
-- T1・S1とG1の入力の長さの差は、同じ試行どうしで最大1.3%（文字数）。
-- 模擬モデルに差を仕込んだ4例で、H2の判定が仕込んだとおりになった。
+## What was checked
 
-## 弱点
+- The share of keys guessed from word overlap alone was 25.3% (chance is 25.1%, p=0.37). For extraversion alone it is 28.9% (p=0.019), so a little remains.
+- The difference in input length between T1/S1 and G1 is at most 1.3% within the same trial (in characters).
+- In 4 examples with differences planted in a mock model, the H2 verdict came out as planted.
 
-- 選択肢の種類（手伝う、人と会うなど）だけで鍵が70.0%当たる。扱いは[実験手順](../../docs/research/EXPERIMENT_PROTOCOL.md)の2節。
-- 種類は1つの選択肢を1人の担当が付けただけで、一致率がない。95場面のうち56場面では、同じ種類の選択肢が2つ以上ある。G1の単調さの計算は、その選択肢どうしを区別できない。
-- 人物の描き方が強い。別の判定役は48組すべてで対象の特性を当てた。どの群も特性差が天井に近いと、G1の上乗せを測れない。予備実験のB1で確かめる。
-- 言い換えで避けた語は、場面との重なりから選んだ。漏れの値は独立した確認ではない。
-- 作った担当も判定役もClaude。人による抜き取り確認はまだ。
-- 試験AのH3に使う2種類の履歴と、試験Bの分岐はまだない。
+## Weaknesses
+
+- The kind of option alone (help, meet people and so on) guesses 70.0% of keys. For how this is handled, see section 2 of the [experiment protocol](../../docs/research/EXPERIMENT_PROTOCOL.md).
+- Kinds were assigned by one person in charge per option, so there is no agreement rate. In 56 of the 95 scenes there are 2 or more options of the same kind. G1's computation of monotony cannot tell those options apart.
+- The people are drawn strongly. Another rater guessed the target trait in all 48 pairs. If the trait difference is near the ceiling in every group, what G1 adds cannot be measured. This is checked with B1 in the pilot.
+- The words avoided by rewording were chosen from overlap with the scenes. The leak value is not an independent check.
+- Both the makers and the raters are Claude. A sample check by a person has not been done yet.
+- The 2 kinds of history used for H3 in trial A and the branches for trial B do not exist yet.

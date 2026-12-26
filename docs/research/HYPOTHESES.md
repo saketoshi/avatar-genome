@@ -1,53 +1,53 @@
-# 仮説（R0案）
+# Hypotheses (R0 draft)
 
-2026-12-26。予備実験の前の案で、まだ事前登録していない。文献の番号は[文献マップ](literature_map.md)に対応する。
+2026-12-26. A draft before the pilot, not yet preregistered. Literature numbers correspond to the [literature map](literature_map.md).
 
-## 問い
+## The question
 
-同じ言語モデルで、人物設定の文章と記憶だけを渡す場合に比べ、認知・動機・状態を明示すると、性格の違いが**行動の選択**によりはっきり出るか。経験による変化は、その経験の内容に対応するか。
+With the same language model, compared with passing only persona text and memory, does making cognition, motivation and state explicit bring out differences in personality more clearly in the **choice of action**? Does change through experience correspond to the content of that experience?
 
-先行研究から見て、「差が出ない」は十分ありうる。最も近い先行例PMM（C22）では、性格・感情・状態のモジュールを足しても、ペルソナ指示だけの場合と中心の行動が64組中62組で同じだった。人の自己申告と行動の相関も、自己制御や共感など5領域で平均0〜0.20と低い（A04。ビッグファイブの値ではない）。
+Judging from prior work, "no difference" is quite possible. In the closest precedent, PMM (C22), adding modules for personality, emotion and state gave the same central behavior as persona instructions alone in 62 of 64 pairs. In people too, the correlation between self-report and behavior is low, averaging 0 to 0.20 across 5 domains such as self-control and empathy (A04; these are not Big Five values).
 
-## 確かめる仮説（本試験）
+## Hypotheses to test (main experiment)
 
-| ID | 仮説 | 支持する条件 | 支持できない時の別の説明 |
+| ID | Hypothesis | Condition for support | Other explanations if it cannot be supported |
 |---|---|---|---|
-| H1 | 性格を表す語と選択肢の語を重ねなくても、人物設定は選択を変える | B1の特性差が0より大きい | 設定が選択に届いていない。以後の比較は意味を失うため、課題を作り直す |
-| H2 | 認知・動機・状態を計算して渡すと、特性に沿った選択の差が広がる | G1の特性差が、T1とS1の**両方**より大きい | 同じ情報を文章で渡せば足りる、または足場が増えただけ |
-| H3 | 計算した状態は、直前の経験に応じた選択の切り替えを正しくする | G1の状態差が、T1とS1の両方より大きい | 履歴を全部読ませれば足りる |
-| H4 | 制約つきの振り返りは、出来事に対応した変化を生む | 反対の経験をした分岐どうしの差が、G2でG2SとG2Nの両方より大きい。かつ、無関係な場面と出来事なしの分岐は動かない | 文章が増えただけ、または出来事を覚えているだけ |
+| H1 | A persona changes choices even when words expressing personality do not overlap with words in the options | B1's trait difference is greater than 0 | The persona does not reach the choice. The later comparisons lose their meaning, so the task is rebuilt |
+| H2 | Computing and passing cognition, motivation and state widens the difference in trait-consistent choices | G1's trait difference is greater than **both** T1's and S1's | Passing the same information as text is enough, or there is just more scaffolding |
+| H3 | The computed state makes switching of choices according to recent experience more correct | G1's state difference is greater than both T1's and S1's | Having it read the whole history is enough |
+| H4 | Constrained reflection produces change that corresponds to events | The difference between branches with opposite experiences is greater in G2 than in both G2S and G2N. In addition, unrelated scenes and the branch with no events do not move | There is just more text, or it merely remembers the events |
 
-結論は「支持」「意味のある差はない」「不明」の3つに分ける。有意でないことを、差がない証拠にはしない。条件の詳細は実験手順の8節にある。
+Conclusions are one of three: "supported", "no meaningful difference" and "unclear". Non-significance is not taken as evidence of no difference. The conditions are detailed in section 8 of the protocol.
 
-記号の意味は[実験手順](EXPERIMENT_PROTOCOL.md)にある。
+The symbols are explained in the [experiment protocol](EXPERIMENT_PROTOCOL.md).
 
-## 対立する説明
+## Competing explanations
 
-| 説明 | 根拠 | 見分け方 |
+| Explanation | Grounds | How to tell |
 |---|---|---|
-| 足場や文脈が増えただけ | 選んだ60場面では、改善+32〜+67点のうち構造の寄与は+15〜+32点。別の評価では−5〜+5点（D06） | D06の対照に近いのは、同じ情報を文章で渡すT1。加えて、長さと呼び出し回数をそろえ、無関係な履歴の状態を入れたS1を置く |
-| 多くの情報を知っているだけ | G1だけが特性の段階を知っていると、それだけで勝てる | 同じ情報を文章で渡すT1 |
-| 記憶の検索漏れを補っただけ | 全文を読ませる方が事実の再生は高い例がある（D03） | T1に履歴の全文を入れる |
-| 人物設定を何度も見せただけ | 会話が進むと設定への忠実さが落ちる（C11、C12） | 1手だけの試験Aでは起きない。試験Cで再提示を比べる |
-| 設計者が書いた対応表の再現 | D2Aは性格の形容詞を欲求の値へ直接写している（D08） | 対応表を見ていない人が作った、対応表にない場面だけで判定 |
-| 誇張（戯画化） | ペルソナの情報を足すほど現実から離れた例（C14） | 差の大きさだけで優劣を決めない。個人内の揺れと、関係ない場面の差を並べて報告 |
-| モデル固有の癖 | 開放性の重みの符号がモデル間で逆（C06）。課題なしの行動はモデルで大きく違う（D09） | 別系統のモデルで符号を確認 |
-| もっともらしい語りだけが変わる | 人の研究でも、比較の頻度と関連したのは質問紙の情緒安定性だけで、潜在的な測度とは関連しなかった。行動は測っていない（A15） | 振り返りの文章を見せずに、後の選択だけで判定 |
+| There is just more scaffolding or context | On 60 selected scenes, structure contributed +15 to +32 points of an improvement of +32 to +67. In another evaluation, −5 to +5 points (D06) | The closest to D06's control is T1, which passes the same information as text. In addition there is S1, matched for length and number of calls and given the state of an unrelated history |
+| It just knows more information | If only G1 knows the trait levels, that alone could let it win | T1, which passes the same information as text |
+| It just makes up for memory retrieval misses | There is a case where reading the full text gives better recall of facts (D03) | Put the full history into T1 |
+| It was just shown the persona many times | Faithfulness to the persona falls as conversation goes on (C11, C12) | Does not arise in trial A, which is a single move. Trial C compares re-presentation |
+| It reproduces a lookup table written by the designer | D2A copies personality adjectives directly into need values (D08) | Judge only on scenes not in the table, made by someone who has not seen it |
+| Exaggeration (caricature) | A case where adding persona information moved it away from reality (C14) | Do not decide superiority by the size of the difference alone. Report within-person variation and differences on unrelated scenes alongside |
+| Quirks of a particular model | The sign of the weight of openness is opposite between models (C06). Behavior without a task differs greatly by model (D09) | Check the sign with a model of a different lineage |
+| Only plausible narration changes | In human research too, frequency of comparison was related only to emotional stability on a questionnaire, not to an implicit measure. Behavior was not measured (A15) | Judge only by later choices, without showing the reflection text |
 
-## 探索的に調べる仮説（結論には使わない）
+## Hypotheses to explore (not used for conclusions)
 
-| ID | 仮説 | 比べ方 |
+| ID | Hypothesis | How to compare |
 |---|---|---|
-| X1 | 休息は「疲れ」の蓄積でなく、他にしたいことの価値で決まる（A24。A26では枯渇の効果がほぼ0） | 作業量を固定し、代わりの活動の魅力だけを変える |
-| X2 | 好奇心は1つの性質でなく、課題ごとの方略（A22） | 3種の探索課題の相関。人の値（最も高かった1組の課題で.17と.23）を大きく超えたら一貫しすぎ |
-| X3 | 連想のつながりは、似たものを引く検索に対して上乗せがない（人の反応の速さを扱うB08からの類推） | 直接は似ていないが2段でつながる記憶が、選択に影響するか |
-| X4 | 気分の持ち越しは、平均と変動の大きさに対して上乗せがない（B23からの類推） | 同じ出来事を順序だけ変えて与える |
-| X5 | 変化の大半は時間とともに元へ戻る | 直後、中期、長期の3時点。変化の記録を外した条件も置く |
-| X6 | 個体差は平均より「この場面ならこうする」の型に出る | 未使用の場面の予測に、個体×場面の項が役立つか |
+| X1 | Rest is decided not by accumulating "fatigue" but by the value of other things one wants to do (A24. In A26 the effect of depletion is almost 0) | Fix the amount of work and change only how attractive the alternative activity is |
+| X2 | Curiosity is not one property but a strategy per task (A22) | Correlations among 3 kinds of exploration task. If far above human values (.17 and .23 for the highest pair of tasks), it is too consistent |
+| X3 | Associative links add nothing over search that retrieves similar items (by analogy with B08, which deals with human response speed) | Do memories that are not directly similar but linked in 2 steps affect choices? |
+| X4 | Carry-over of mood adds nothing over the mean and the size of variation (by analogy with B23) | Give the same events with only the order changed |
+| X5 | Most change goes back to the original over time | 3 points: just after, medium term, long term. Also include a condition with the record of change removed |
+| X6 | Individual differences appear less in averages than in the pattern of "in this situation, do this" | Does an individual x scene term help predict unused scenes? |
 
-## 主張しないこと
+## What we do not claim
 
-- 感情や意識があること。
-- 人の個人差を再現したこと。人との比較データを使わないため。
-- 差が大きいほど人間らしいこと。
-- 同様の比較が世界初であること。
+- That it has emotions or consciousness.
+- That it reproduces individual differences among people, because we use no data for comparison with people.
+- That a larger difference is more human-like.
+- That a comparison of this kind is the first in the world.

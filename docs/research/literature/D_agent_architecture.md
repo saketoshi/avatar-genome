@@ -1,182 +1,182 @@
-# D: LLMエージェントの構成・記憶・内省・自発行動・OSS
+# D: LLM agent architecture, memory, reflection, spontaneous behavior and open-source software
 
-作成 2026-12-26。
+Written 2026-12-26.
 
-**この版の限界(先に読むこと)**
-- 開けた論文は D01〜D10 の10本だけ。途中でWebFetchの共有上限(毎時100回)に達し、残りは開けなかった。目標の15〜22本には届いていない。
-- D11以降は **未確認**。検索結果に題名が出たこと、または依頼文で名前が挙がったことしか確かめていない。結果も数値も書いていない。根拠として引用しないこと。
-- 「本文」はPDFの先頭約10万字を小型モデルの抽出経由で読んだもの。末尾は未読。「要旨のみ」はarXivの要旨ページ。引用前に原文の表と照合が必要。
-- 近い先行研究の候補のうちD13が未読。**新規性は主張しない**。
+**Limits of this version (read first)**
+- Only 10 papers, D01 to D10, could be opened. Partway through, the shared WebFetch limit (100 per hour) was reached and the rest could not be opened. The target of 15 to 22 was not reached.
+- D11 onward are **unconfirmed**. We only confirmed that the title appeared in search results or that the name was given in the request. Neither results nor numbers are written. Do not cite them as grounds.
+- "Body" means that about the first 100,000 characters of the PDF were read through extraction by a small model. The end was not read. "Abstract only" is the arXiv abstract page. Check against the tables in the original before citing.
+- Among the candidates for close prior research, D13 has not been read. **We do not claim novelty**.
 
-## A. 開いて確認した論文
+## A. Papers opened and checked
 
-### [D01] Park ら (2023) Generative Agents: Interactive Simulacra of Human Behavior
-- 掲載先と状態: arXiv 2304.03442(会議掲載の有無は今回の抽出では未確認)
+### [D01] Park et al. (2023) Generative Agents: Interactive Simulacra of Human Behavior
+- Venue and status: arXiv 2304.03442 (whether it was published at a conference was not confirmed in this extraction)
 - URL: https://arxiv.org/pdf/2304.03442
-- 確認: 本文(末尾約2万字は未読)
-- 主な結果:
-  - 検索スコアは recency・importance・relevance を各[0,1]に正規化した和で、重みはすべて1。recencyの減衰は0.995(ゲーム内1時間ごと)、importanceはLLMが1〜10で採点、relevanceは埋め込みのコサイン類似度。
-  - 内省は直近イベントの重要度合計が150を超えると起動(1日2〜3回程度)。直近100件から問いを3つ作る。
-  - 評価者100人。TrueSkill μは、完全版29.89、内省なし26.88、内省・計画なし25.64、クラウドワーカー22.95、記憶・計画・内省なし21.21。最後の条件と完全版の差は d=8.16。
-- 限界・反対の証拠: 測ったのは「信じられるか」という人の評価で、行動選択の個人差ではない。条件は順に取り除く形なので、記憶だけの効果や交互作用は分からない。検索失敗、記憶の脚色、過度の協調が報告されている。動機・感情モジュールの条件はない。
-- この計画への含意: B2の検索と、G2の内省起動の既定値に使えるが、「もっともらしさの向上」を「個人差の発現」の証拠にしてはいけない。
+- Checked: body (about the last 20,000 characters not read)
+- Main results:
+  - The retrieval score is the sum of recency, importance and relevance, each normalized to [0,1], with all weights 1. The decay of recency is 0.995 (per in-game hour), importance is scored 1 to 10 by the LLM, and relevance is the cosine similarity of embeddings.
+  - Reflection starts when the total importance of recent events exceeds 150 (about 2 to 3 times a day). It makes 3 questions from the latest 100 records.
+  - 100 raters. TrueSkill μ was 29.89 for the full version, 26.88 without reflection, 25.64 without reflection and planning, 22.95 for crowdworkers and 21.21 without memory, planning and reflection. The difference between the last condition and the full version is d=8.16.
+- Limits and contrary evidence: what was measured is people's rating of "believability", not individual differences in choice of action. Conditions remove things in sequence, so the effect of memory alone and interactions are unknown. Retrieval failures, embellishment of memories and excessive cooperation are reported. There is no condition for motivation or emotion modules.
+- Implication for this plan: usable for B2's retrieval and as defaults for starting reflection in G2, but "more believable" must not be taken as evidence that "individual differences appeared".
 
 ### [D02] Sumers, Yao, Narasimhan, Griffiths (2023/2024) Cognitive Architectures for Language Agents (CoALA)
-- 掲載先と状態: TMLR(v3がcamera-ready)、査読済み
+- Venue and status: TMLR (v3 is camera-ready), peer reviewed
 - URL: https://arxiv.org/abs/2309.02427
-- 確認: 要旨のみ
-- 主な結果: 記憶モジュール、内部・外部の行動空間、意思決定手順でエージェントを整理する枠組み。実験数値はない。
-- 限界・反対の証拠: 整理の枠組みであり、モジュール追加が行動を変える証拠ではない。
-- この計画への含意: 各群の差を「どの記憶を読み、どの内部行動が増えたか」で書く共通語彙に使う。
+- Checked: abstract only
+- Main results: a framework that organizes agents by memory modules, internal and external action spaces and decision procedures. No experimental numbers.
+- Limits and contrary evidence: an organizing framework, not evidence that adding modules changes behavior.
+- Implication for this plan: use it as shared vocabulary to write the differences between groups as "which memory is read and which internal actions were added".
 
 ### [D03] Pollertlam, Kornsuwannawit (2026) Beyond the Context Window: A Cost-Performance Analysis of Fact-Based Memory vs. Long-Context LLMs for Persistent Agents
-- 掲載先と状態: arXiv 2603.04814、プレプリント
+- Venue and status: arXiv 2603.04814, preprint
 - URL: https://arxiv.org/abs/2603.04814
-- 確認: 要旨のみ
-- 主な結果: 事実の再生は、LongMemEvalとLoCoMoで全文投入(GPT-5-mini)がMem0型の記憶より高い。PersonaMemv2では記憶型も競争力がある。文脈10万トークンでは約10ターンで記憶型のほうが安くなる。
-- 限界・反対の証拠: 正答率の具体値は要旨になく未確認。測定は質問応答で、行動選択ではない。
-- この計画への含意: B2には「履歴全文投入」の対照が要る。なければG1の効果とB2の検索漏れを区別できない。
+- Checked: abstract only
+- Main results: for recall of facts, putting in the full text (GPT-5-mini) scores higher than Mem0-style memory on LongMemEval and LoCoMo. On PersonaMemv2 the memory style is also competitive. With a context of 100,000 tokens, the memory style becomes cheaper after about 10 turns.
+- Limits and contrary evidence: exact accuracy values are not in the abstract and are unconfirmed. The measurement is question answering, not choice of action.
+- Implication for this plan: B2 needs a control that "puts in the full history". Without it, the effect of G1 cannot be told apart from B2's retrieval misses.
 
 ### [D04] Zhou, Han (2025) A Simple Yet Strong Baseline for Long-Term Conversational Memory of LLM Agents
-- 掲載先と状態: arXiv 2511.17208 v2、プレプリント
+- Venue and status: arXiv 2511.17208 v2, preprint
 - URL: https://arxiv.org/abs/2511.17208
-- 確認: 要旨のみ
-- 主な結果: 会話を出典ターン付きの自己完結した文に分け、密検索とLLMによる絞り込みで引く。LoCoMoとLongMemEval_Sで強い比較手法と同等以上、文脈はずっと短い。要旨に数値はない。
-- 限界・反対の証拠: グラフ伝播は任意の追加要素で、それ自体の上乗せは要旨からは分からない。
-- この計画への含意: 出典ターン付きの出来事単位は、G2の「出来事に根拠を持つ変化」を検証する記録形式として使える。
+- Checked: abstract only
+- Main results: splits conversation into self-contained sentences with their source turns, and looks them up with dense retrieval and filtering by an LLM. On LoCoMo and LongMemEval_S it equals or beats strong baselines with a much shorter context. The abstract has no numbers.
+- Limits and contrary evidence: graph propagation is an optional addition, and what it adds by itself is unknown from the abstract.
+- Implication for this plan: event units with source turns can be used as a record form for verifying "change grounded in events" in G2.
 
-### [D05] Fu ら (2026) Can LLM Agents Organize Their Own Memory? (SoMem)
-- 掲載先と状態: arXiv 2611.11929、プレプリント(2026-11-10)
+### [D05] Fu et al. (2026) Can LLM Agents Organize Their Own Memory? (SoMem)
+- Venue and status: arXiv 2611.11929, preprint (2026-11-10)
 - URL: https://arxiv.org/abs/2611.11929
-- 確認: 要旨のみ
-- 主な結果: エージェントが自分でリンク付き文書に記憶を整理し、要約は元のやり取りに戻れる。最強の比較手法との差は、LoCoMo +2.66、BEAM-100K +3.10、LongMemEval-S +2.00(パーセントポイント)。
-- 限界・反対の証拠: 差は2〜3ポイントと小さい。有意差や全文投入との比較は要旨では未確認。
-- この計画への含意: 記憶の工夫で得られる差は小さい可能性があり、B2は単純な構成で固定してよい。
+- Checked: abstract only
+- Main results: the agent organizes memory itself into linked documents, and summaries can be traced back to the original exchange. The differences from the strongest baseline are LoCoMo +2.66, BEAM-100K +3.10 and LongMemEval-S +2.00 (percentage points).
+- Limits and contrary evidence: the differences are small, 2 to 3 points. Significance and comparison with the full text are unconfirmed from the abstract.
+- Implication for this plan: the difference gained by refining memory may be small, so B2 may be fixed in a simple form.
 
-### [D06] Fan ら (2026) Can Agent Memory Systems Track Evolving State? (StateMemBench / StateMem)
-- 掲載先と状態: arXiv 2608.19652、プレプリント(2026-08-21)
+### [D06] Fan et al. (2026) Can Agent Memory Systems Track Evolving State? (StateMemBench / StateMem)
+- Venue and status: arXiv 2608.19652, preprint (2026-08-21)
 - URL: https://arxiv.org/abs/2608.19652
-- 確認: 要旨のみ
-- 主な結果: 234の複数セッション場面で、既存の記憶・検索・全文投入はいずれも「今の状態」を答えるのが苦手。StateMemは最強の比較手法に対し0.205→0.363(DeepSeek-V4-Flash)、最強の記憶システムに対し0.149→0.233(Qwen-3.5-9B)。選んだ60場面で6つの基盤に被せると+32〜+67ポイント。長さと費用をそろえた対照では、そのうち+15〜+32ポイントが状態構造の寄与。この対照は、質問に関係する内容を構造なしで抜き出すもの。表の12組から計算すると、改善のうち構造の寄与は25〜90%で、モデルによって大きく違う。
-- 限界・反対の証拠: ここでの「状態」は事実・制約・決定であり、気分や動機ではない。同じ基盤の全文投入はこの評価では上回る(0.363対0.149、0.233対0.149)が、再生型の評価(LongMemEval、LoCoMo)では「競争力がある」にとどまる。LongMemEvalのDeepSeekでは構造の寄与は−5〜+5ポイント。改善後も絶対値は低い。
-- この計画への含意: **G1の利得は「文脈が増えただけ」でも生じうる。長さをそろえ、同じ情報を文章で渡す対照(T1)が要る。** 無関係な状態を渡す対照(S1)はこの論文の対照とは違い、計画側で足すもの。
+- Checked: abstract only
+- Main results: in 234 multi-session scenes, existing memory, retrieval and full text all have trouble answering "the current state". StateMem goes 0.205→0.363 against the strongest baseline (DeepSeek-V4-Flash) and 0.149→0.233 against the strongest memory system (Qwen-3.5-9B). Placed on top of 6 bases on 60 selected scenes, it adds +32 to +67 points. In a control matched for length and cost, +15 to +32 points of that are the contribution of the state structure. This control extracts content relevant to the question without structure. Computed from the 12 pairs in the table, the contribution of structure is 25 to 90% of the improvement and differs greatly by model.
+- Limits and contrary evidence: "state" here is facts, constraints and decisions, not mood or motivation. It beats the full text on the same base in this evaluation (0.363 against 0.149, 0.233 against 0.149), but in recall-type evaluations (LongMemEval, LoCoMo) it is only "competitive". On LongMemEval with DeepSeek the contribution of structure is −5 to +5 points. Absolute values are low even after improvement.
+- Implication for this plan: **a gain in G1 can arise just from "more context". A control (T1) is needed that is matched for length and passes the same information as text.** A control that passes an unrelated state (S1) differs from this paper's control and is something the plan adds.
 
-### [D07] Xiong ら (2025) How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior
-- 掲載先と状態: arXiv 2505.16067 v2、プレプリント(掲載先の記載なし)
+### [D07] Xiong et al. (2025) How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior
+- Venue and status: arXiv 2505.16067 v2, preprint (no venue stated)
 - URL: https://arxiv.org/abs/2505.16067
-- 確認: 要旨のみ(数値なし)
-- 主な結果: 課題が検索された記憶に似ていると、出力もその記憶に似る。誤った経験は累積して後の成績を下げ、正しく見える経験が害になることもある。
-- 限界・反対の証拠: 課題遂行での知見で、性格の一貫性への一般化は未検証。
-- この計画への含意: B2の「一貫した個性」は過去行動の模倣だけで生じうるので、記憶と似ていない新しい場面で個人差を測る。
+- Checked: abstract only (no numbers)
+- Main results: when a task resembles a retrieved memory, the output also resembles that memory. Wrong experiences accumulate and lower later performance, and experiences that look right can also do harm.
+- Limits and contrary evidence: findings on task performance; generalization to consistency of personality is not verified.
+- Implication for this plan: a "consistent personality" in B2 can arise just from imitating past behavior, so measure individual differences in new scenes that do not resemble memories.
 
-### [D08] Wang ら (2025) Simulating Human-Like Daily Activities with Desire-Driven Autonomy (D2A)
-- 掲載先と状態: ICLR 2025、査読済み
+### [D08] Wang et al. (2025) Simulating Human-Like Daily Activities with Desire-Driven Autonomy (D2A)
+- Venue and status: ICLR 2025, peer reviewed
 - URL: https://arxiv.org/pdf/2412.06435
-- 確認: 本文(末尾約2万字は未読)
-- 主な結果:
-  - 屋内11次元の欲求(空腹、社会的つながりなど)で活動を自分で選ぶ。基盤はLLaMA3.1-70B。
-  - GPT-4oの一対比較での勝率は、屋内で対ReAct 0.85、対LLMob 0.72、対BabyAGI 0.66。屋外で1.0、0.71、0.65。
-  - 判定者と人の一致は、人の合意が高い組で100%、中程度80%、難しい組66.7%。
-  - 取り除き実験: 欲求値の言葉による説明を外すと充足が遅くなる。計画の幅は5が1より良い。Concordiaの多段計画を足すとわずかに悪化。
-- 限界・反対の証拠: 性格は「extremely sociable」等の形容詞を欲求の期待値と減衰率(2.0/1.5/1.0/0.5 毎時)に直接写したもので、個人差は設計者が入れている。抽出した範囲では、人格のみ・記憶・動機・内省を段階的に比べた条件は見当たらない。減衰は線形、次元は経験則(著者自身の限界)。
-- この計画への含意: G1の動機部品の第一候補だが、写像で埋め込んだ差の再確認にならないよう、同じ特性文を持つB1/B2との比較と、写像を入れ替えた対照が必要。
+- Checked: body (about the last 20,000 characters not read)
+- Main results:
+  - Chooses activities itself from 11 dimensions of desire indoors (hunger, social connection and so on). The base is LLaMA3.1-70B.
+  - Win rates in pairwise comparison by GPT-4o were, indoors, 0.85 against ReAct, 0.72 against LLMob and 0.66 against BabyAGI. Outdoors, 1.0, 0.71 and 0.65.
+  - Agreement between judge and people was 100% for pairs with high human agreement, 80% for medium and 66.7% for hard pairs.
+  - Ablation: removing the verbal description of desire values slows satisfaction. A planning width of 5 is better than 1. Adding Concordia's multi-step planning makes it slightly worse.
+- Limits and contrary evidence: personality copies adjectives such as "extremely sociable" directly into expected values and decay rates of desires (2.0/1.5/1.0/0.5 per hour), so individual differences are put in by the designers. In the part extracted, no conditions comparing persona only, memory, motivation and reflection step by step were found. Decay is linear and the dimensions are rules of thumb (limits stated by the authors themselves).
+- Implication for this plan: the first candidate for G1's motivation component, but so that it does not just reconfirm differences embedded by the mapping, comparison with B1/B2 that have the same trait text and a control with the mapping swapped are needed.
 
 ### [D09] Szeider (2025) What Do LLM Agents Do When Left Alone? Evidence of Spontaneous Meta-Cognitive Patterns
-- 掲載先と状態: arXiv 2509.21224、プレプリント
+- Venue and status: arXiv 2509.21224, preprint
 - URL: https://arxiv.org/abs/2509.21224
-- 確認: 要旨のみ
-- 主な結果: 課題なしの連続実行を6モデル・計18回。複数周期の制作、自己の認知過程の探究、自己の本性の概念化という3つの型に分かれ、傾向はモデルごとに強く異なった。毎回同じ型になるモデルもあった。
-- 限界・反対の証拠: 18回と少ない。性格の異なる人物を設定した比較ではない。
-- この計画への含意: **自発行動は基盤モデルの癖に支配されうる。** B0の無課題実行を必ず測り、可能なら2つ以上の基盤モデルで再現を見る。
+- Checked: abstract only
+- Main results: 18 continuous runs without a task, over 6 models. They split into 3 patterns, multi-cycle production, inquiry into its own cognitive processes, and conceptualizing its own nature, and the tendency differed strongly by model. Some models took the same pattern every time.
+- Limits and contrary evidence: only 18 runs. Not a comparison with people of different personalities set up.
+- Implication for this plan: **spontaneous behavior may be dominated by quirks of the base model.** Always measure B0 without a task, and if possible look for reproduction in 2 or more base models.
 
-### [D10] Huang ら (2024) Large Language Models Cannot Self-Correct Reasoning Yet
-- 掲載先と状態: ICLR 2024、査読済み
+### [D10] Huang et al. (2024) Large Language Models Cannot Self-Correct Reasoning Yet
+- Venue and status: ICLR 2024, peer reviewed
 - URL: https://arxiv.org/abs/2310.01798
-- 確認: 要旨のみ(正答率の数値は未確認)
-- 主な結果: 外部の手がかりなしの自己修正では推論の誤りを直せず、修正後に悪化することもある。
-- 限界・反対の証拠: 正解のある推論課題の話で、正解のない性格更新に直接は当てはまらない。
-- この計画への含意: G2の内省は、記録された出来事と結果を必ず入力し、「出来事なしの内省」を対照に置く。
+- Checked: abstract only (accuracy numbers unconfirmed)
+- Main results: self-correction without outside cues cannot fix reasoning errors, and results sometimes get worse after correction.
+- Limits and contrary evidence: about reasoning tasks with right answers; it does not apply directly to updating personality, which has none.
+- Implication for this plan: always feed recorded events and outcomes into G2's reflection, and include "reflection without events" as a control.
 
-## B. 最も近い先行研究の候補
+## B. Candidates for the closest prior research
 
-最初の調査では題名だけだった。D13はまだ未読。
+In the first survey only titles were known. D13 has still not been read.
 
-### [D11] 著者未確認 (2026) Towards Human-Like Interaction: A Structured Psychological Computation Framework for Persistent Personality, Dynamic Affect, and Experiential Learning
-- この後に本文を確認した。内容は[C_llm_personality.md](C_llm_personality.md)のC22を見る。
+### [D11] Authors unconfirmed (2026) Towards Human-Like Interaction: A Structured Psychological Computation Framework for Persistent Personality, Dynamic Affect, and Experiential Learning
+- The body was checked after this. For the content see C22 in [C_llm_personality.md](C_llm_personality.md).
 
-### [D12] 著者未確認 (2026) Structured Personality Control and Adaptation for LLM Agents
-- この後に本文を確認した。内容は[C_llm_personality.md](C_llm_personality.md)のC23を見る。
+### [D12] Authors unconfirmed (2026) Structured Personality Control and Adaptation for LLM Agents
+- The body was checked after this. For the content see C23 in [C_llm_personality.md](C_llm_personality.md).
 
-### [D13] 著者未確認 (2025) Simulating Generative Social Agents via Theory-Informed Workflow Design
-- 掲載先と状態: arXiv 2508.08726、査読状況は未確認 · URL: https://arxiv.org/html/2508.08726v1 · 確認: 未確認
-- 主な結果: 未確認 · 限界: 未確認
-- この計画への含意: 動機に関する取り除き実験の検索で最上位に出たため、動機モジュールの条件があるかを確認する。
+### [D13] Authors unconfirmed (2025) Simulating Generative Social Agents via Theory-Informed Workflow Design
+- Venue and status: arXiv 2508.08726, peer review status unconfirmed · URL: https://arxiv.org/html/2508.08726v1 · Checked: unconfirmed
+- Main results: unconfirmed · Limits: unconfirmed
+- Implication for this plan: it came first in a search for ablations of motivation, so check whether it has a condition for a motivation module.
 
-### [D14] 著者未確認 (2026) HEART-Bench: Do LLMs Make Persona-Consistent Decisions?
-- この後に本文を確認した。内容は[C_llm_personality.md](C_llm_personality.md)のC03を見る。
+### [D14] Authors unconfirmed (2026) HEART-Bench: Do LLMs Make Persona-Consistent Decisions?
+- The body was checked after this. For the content see C03 in [C_llm_personality.md](C_llm_personality.md).
 
-### [D15] 著者未確認 (2025) Simulating Human Behavior with the Psychological-mechanism Agent: Integrating Feeling, Thought, and Action
-- この後に本文を確認した。内容は[C_llm_personality.md](C_llm_personality.md)のC29を見る。
+### [D15] Authors unconfirmed (2025) Simulating Human Behavior with the Psychological-mechanism Agent: Integrating Feeling, Thought, and Action
+- The body was checked after this. For the content see C29 in [C_llm_personality.md](C_llm_personality.md).
 
-## C. その他の未確認文献
+## C. Other unconfirmed literature
 
-すべて **未確認**(本文も要旨も開いていない)。
+All **unconfirmed** (neither body nor abstract opened).
 
-| ID | 題名 | URL | 読む理由 |
+| ID | Title | URL | Why read it |
 |---|---|---|---|
-| D16 | MicroVerse: An Instrument for Measuring Self-Authored Identity Drift in Long-Horizon Multi-Agent Language-Model Simulations | https://arxiv.org/pdf/2608.15844 | 自分で書いた自己像の変質の測り方(G2) |
-| D17 | Sentipolis: Emotion-Aware Agents for Social Simulations | https://arxiv.org/html/2601.18027 | 感情モジュールの効果(G1) |
-| D18(C28で確認済み) | PsychoAgent: An Affect-Sensitive Cognitive Architecture for Conflict-Aware Memory in LLM Agents | https://arxiv.org/pdf/2608.07438 | 感情と記憶の結合(G1) |
-| D19(C27で確認済み) | Evolving Agents: Interactive Simulation of Dynamic and Diverse Human Personalities | https://arxiv.org/pdf/2404.02718 | 性格変化の先行例(G2) |
-| D20 | Emergi-PersonaOS: A Persona Agent Operating System for Situational Adaptation and Controllable Evolution | https://arxiv.org/pdf/2609.27417 | 制御された変化(G2) |
-| D21 | Personality-Driven Decision-Making in LLM-Based Autonomous Agents | https://arxiv.org/pdf/2504.00727 | B1だけで選択が変わるか |
-| D22 | RAG vs. GraphRAG: A Systematic Evaluation and Key Insights | https://arxiv.org/abs/2502.11371 | グラフ型記憶と通常検索の比較 |
-| D23 | Proactive Conversational Agents with Inner Thoughts | https://arxiv.org/abs/2501.00383v2 | 自発的な発話 |
-| D24 | We audited LoCoMo: 6.4% of the answer key is wrong and the judge accepts up to 63% of intentionally…(ブログ。数値は題名の文言で、検証していない) | https://penfieldlabs.substack.com/p/we-audited-locomo-64-of-the-answer | LoCoMo批判 |
-| D25 | ConvoMem Benchmark: Why Your First 150 Conversations Don't Need RAG | https://arxiv.org/html/2511.10523v1 | 短い履歴での全文投入 |
-| D26 | Honest Lying: Understanding Memory Confabulation in Reflexive Agents | https://icml.cc/virtual/2026/78008 | 内省による作話(G2の害) |
+| D16 | MicroVerse: An Instrument for Measuring Self-Authored Identity Drift in Long-Horizon Multi-Agent Language-Model Simulations | https://arxiv.org/pdf/2608.15844 | How to measure drift of a self-image written by the agent itself (G2) |
+| D17 | Sentipolis: Emotion-Aware Agents for Social Simulations | https://arxiv.org/html/2601.18027 | Effect of an emotion module (G1) |
+| D18 (checked in C28) | PsychoAgent: An Affect-Sensitive Cognitive Architecture for Conflict-Aware Memory in LLM Agents | https://arxiv.org/pdf/2608.07438 | Coupling of emotion and memory (G1) |
+| D19 (checked in C27) | Evolving Agents: Interactive Simulation of Dynamic and Diverse Human Personalities | https://arxiv.org/pdf/2404.02718 | Precedent for personality change (G2) |
+| D20 | Emergi-PersonaOS: A Persona Agent Operating System for Situational Adaptation and Controllable Evolution | https://arxiv.org/pdf/2609.27417 | Controlled change (G2) |
+| D21 | Personality-Driven Decision-Making in LLM-Based Autonomous Agents | https://arxiv.org/pdf/2504.00727 | Whether B1 alone changes choices |
+| D22 | RAG vs. GraphRAG: A Systematic Evaluation and Key Insights | https://arxiv.org/abs/2502.11371 | Comparison of graph memory and ordinary retrieval |
+| D23 | Proactive Conversational Agents with Inner Thoughts | https://arxiv.org/abs/2501.00383v2 | Spontaneous utterances |
+| D24 | We audited LoCoMo: 6.4% of the answer key is wrong and the judge accepts up to 63% of intentionally… (blog; the numbers are the wording of the title and were not verified) | https://penfieldlabs.substack.com/p/we-audited-locomo-64-of-the-answer | Criticism of LoCoMo |
+| D25 | ConvoMem Benchmark: Why Your First 150 Conversations Don't Need RAG | https://arxiv.org/html/2511.10523v1 | Full text for short histories |
+| D26 | Honest Lying: Understanding Memory Confabulation in Reflexive Agents | https://icml.cc/virtual/2026/78008 | Confabulation through reflection (harm in G2) |
 
-取得を試みて開けなかった既知の文献: Humanoid Agents(2310.05418)、Reflexion(2303.11366)、HippoRAG 2(2502.14802)、LongMemEval(2410.10813)、Sleep-time Compute(2504.13171)。LoCoMoの原論文は試していない。
-連想・グラフ記憶とsleep-time computeの節は、開いた一次資料がないため**空白**。グラフ型が通常検索に勝つとも負けるとも、この文書からは言えない。
+Known literature that we tried to fetch and could not open: Humanoid Agents (2310.05418), Reflexion (2303.11366), HippoRAG 2 (2502.14802), LongMemEval (2410.10813), Sleep-time Compute (2504.13171). The original LoCoMo paper was not tried.
+The sections on associative and graph memory and on sleep-time compute are **blank**, because no primary source was opened. From this document we cannot say whether the graph style wins or loses against ordinary retrieval.
 
-## OSS
+## Open-source software
 
-GitHubの各ページ(保存コピー、2026-09-30〜12-18取得)で確認。最終コミット日とリリース日は大半がページに出ず、リリース一覧とPyPIも上限で開けなかったため **未確認**。「採否」は筆者の判断で、コードは実行していない。
+Checked on each GitHub page (saved copies fetched 2026-09-30 to 12-18). The dates of the last commit and release mostly do not appear on the page, and release lists and PyPI could not be opened because of the limit, so they are **unconfirmed**. "Decision" is the author's judgment, and the code has not been run.
 
-| 対象 | ライセンス | 最終リリース・活動 | 再利用できるもの | 採否と理由 |
+| Item | License | Last release and activity | What can be reused | Decision and reason |
 |---|---|---|---|---|
-| joonspk-research/generative_agents | Apache-2.0(画像素材の条件は記載なし) | リリース表示なし、31コミット。日付未確認 | 検索・内省の実装、Smallville環境 | **比較のみ**。Python 3.9.12で検証された旧構成で費用も高い。式と閾値だけ自前で再実装 |
-| StanfordHCI/genagents | MIT | リリース表示なし、13コミット。日付未確認 | エージェントの記憶・応答の実装 | **比較のみ**。実在者の面接に基づく1,000人超のデータは非公開で、架空人物限定の方針とも合わない。GSS由来の公開分も実在調査が元なので使わない |
-| letta-ai/letta | Apache-2.0 | 旧V1サーバーは`archive`ブランチへ退役、現行はletta-code。日付未確認 | 記憶ブロックの考え方 | **不採用**。旧版への依存は避ける |
-| letta-ai/letta-code | Apache-2.0 | 日付未確認 | gitで追跡する記憶(MemFS)、`/sleeptime`、定期起動 | **比較のみ**。自分の文脈を書き換えるので、群間の条件統制が崩れる。gitで差分を残す発想は借りる |
-| letta-ai/sleep-time-compute | MIT | 4コミット。日付未確認 | GSM/AIME用の実験スクリプト | **不採用**。数学課題の再現用で性格研究の部品ではない |
-| a16z-infra/ai-town | MIT | リリース表示なし、1,147コミット。日付未確認 | 画面付きの町(Convex、PixiJS) | **不採用(R0)**。表示用の要素が多い。後のデモ候補 |
-| camel-ai/oasis | Apache-2.0 | 2026-08-19に依存更新の告知。版は未確認 | SNS環境、23種の行動、最大100万体 | **比較のみ**。集団規模向けで、個人内の仕組みの検証には過大 |
-| google-deepmind/concordia | Apache-2.0 | 版と日付は未確認 | 部品の付け外し、進行役と人物の分離、同時・非同期の進行 | **採用候補(第一)**。B0〜G2を部品の有無で表せる。D08もConcordiaの計画部品を比較に使用。小さな試作で費用と記録の取りやすさを見て決める |
-| microsoft/TinyTroupe | MIT | mainは0.9.0(2026-12-26に確認。日付の記載なし) | 人物のJSON仕様、API応答のキャッシュ、費用記録、t検定・KS検定での検証 | **比較のみ**。仕様形式とキャッシュ方式は参考にする。APIが頻繁に変わると明記 |
-| mem0ai/mem0 | Apache-2.0 | 版と日付は未確認 | 追記のみの抽出、意味・BM25・固有名の併用検索 | **比較のみ**。公表値(LoCoMo 92.5、LongMemEval 94.4)は自社の有料基盤のもので、OSS版では同じ数値にならないと明記。D03も参照 |
-| jakdot/pyactr | GPL-3.0 | 日付未確認 | ACT-Rの記号・準記号過程 | **比較のみ**。GPLなので本体に組み込まず、必要な式は文献から自前で実装 |
-| SoarGroup/Soar | BSD-2-Clause | 9.6.5への言及あり、最新版は未確認 | 認知アーキテクチャ、Python等の接続 | **不採用(R0)**。規則の手書きが要り、同一LLMでの部品比較から外れる |
-| ACT-R本体(Lisp) | 未確認 | 未確認 | 未確認 | **保留**。公式配布元を開いていない |
+| joonspk-research/generative_agents | Apache-2.0 (terms for image assets not stated) | No release shown, 31 commits. Date unconfirmed | Implementation of retrieval and reflection, the Smallville environment | **Comparison only**. An old structure verified on Python 3.9.12, and costly. Reimplement only the formulas and thresholds |
+| StanfordHCI/genagents | MIT | No release shown, 13 commits. Date unconfirmed | Implementation of agent memory and responses | **Comparison only**. The data on more than 1,000 people, based on interviews with real people, is not public and does not fit the policy of using only fictional people. The public part derived from the GSS is not used either, because it comes from a real survey |
+| letta-ai/letta | Apache-2.0 | The old V1 server is retired to the `archive` branch; the current one is letta-code. Date unconfirmed | The idea of memory blocks | **Not adopted**. Avoid depending on the old version |
+| letta-ai/letta-code | Apache-2.0 | Date unconfirmed | Memory tracked with git (MemFS), `/sleeptime`, scheduled starts | **Comparison only**. It rewrites its own context, so control of conditions between groups breaks down. Borrow the idea of keeping differences in git |
+| letta-ai/sleep-time-compute | MIT | 4 commits. Date unconfirmed | Experiment scripts for GSM/AIME | **Not adopted**. For reproducing math tasks, not a component for personality research |
+| a16z-infra/ai-town | MIT | No release shown, 1,147 commits. Date unconfirmed | A town with a screen (Convex, PixiJS) | **Not adopted (R0)**. Many elements are for display. A candidate for a later demo |
+| camel-ai/oasis | Apache-2.0 | Notice of a dependency update on 2026-08-19. Version unconfirmed | Social media environment, 23 kinds of action, up to 1 million agents | **Comparison only**. Made for group scale and too large for testing mechanisms within an individual |
+| google-deepmind/concordia | Apache-2.0 | Version and date unconfirmed | Attaching and removing components, separation of game master and people, simultaneous and asynchronous progress | **Candidate for adoption (first)**. B0 to G2 can be expressed by the presence of components. D08 also used Concordia's planning component in its comparison. Decide after a small trial, looking at cost and how easily records can be taken |
+| microsoft/TinyTroupe | MIT | main is 0.9.0 (checked on 2026-12-26; no date stated) | JSON specification of people, cache of API responses, cost records, verification with t and KS tests | **Comparison only**. Refer to its specification format and caching. It states that the API changes often |
+| mem0ai/mem0 | Apache-2.0 | Version and date unconfirmed | Append-only extraction, combined search by meaning, BM25 and proper names | **Comparison only**. It states that the published values (LoCoMo 92.5, LongMemEval 94.4) are from its own paid platform and that the OSS version will not give the same numbers. See D03 too |
+| jakdot/pyactr | GPL-3.0 | Date unconfirmed | ACT-R's symbolic and subsymbolic processes | **Comparison only**. Because of the GPL it is not built into the main program, and the formulas needed are implemented ourselves from the literature |
+| SoarGroup/Soar | BSD-2-Clause | Mentions 9.6.5; latest version unconfirmed | Cognitive architecture, connections to Python and others | **Not adopted (R0)**. Rules must be written by hand, and it falls outside a comparison of components with the same LLM |
+| ACT-R itself (Lisp) | Unconfirmed | Unconfirmed | Unconfirmed | **On hold**. The official distribution site was not opened |
 
-## 争点
+## Open questions
 
-予測は筆者の提案。数値の閾値は予備実験のばらつきを見て事前登録で確定する。
+The predictions are the author's proposals. Numerical thresholds are settled in the preregistration after seeing the variation in the pilot.
 
-1. **H1 明示的な状態が行動の差を生む** 対 **H1' 文脈が増えただけ**(D06、D08)
-   - 予測: H1が正しければ、G1は、長さと費用をそろえた無関係または他人の状態を入れた対照より、人物間の選択の差(人物内のばらつきに対する比)が大きい。差の信頼区間が0を含めばH1を支持しない。
-2. **H2 個人差は設計者が埋め込んだ写像の再現にすぎない**(D08)
-   - 予測: H2が正しければ、写像から計算した選択の予測でG1の人物差がほぼ説明され、写像を書いていない場面では差がB2と同程度まで消える。未記述の場面でもG1がB2を上回ればH2は退けられる。
-3. **H3 個性の一貫性は記憶の模倣で足りる**(D07)
-   - 予測: H3が正しければ、B2とG1の差は過去と似た場面でも新しい場面でも出ない。新しい場面でだけG1が上回れば退けられる。
-4. **H4 記憶の効果は検索方式ではなく、情報が入っているかで決まる**(D03、D05)
-   - 予測: H4が正しければ、履歴全文投入のB2と検索型のB2で選択の分布は変わらない。全文投入でG1の優位が消えるなら、G1の効果は検索漏れの補填だったことになる。
-5. **H5 内省は出来事に根拠を持つ変化を生む** 対 **H5' 内省は出来事と無関係に流される**(D01、D10)
-   - 予測: H5が正しければ、出来事を入れ替えると更新の向きも変わり、出来事なしの内省では更新がほぼ0になる。出来事なしでも同程度に動く、または向きが出来事と対応しないなら退けられる。
-6. **H6 自発行動は人物ではなく基盤モデルの癖で決まる**(D09)
-   - 予測: H6が正しければ、無課題での行動の種類は、人物設定よりモデルの違いで多く説明される。G1で人物の説明分がモデルの説明分を上回れば退けられる。
+1. **H1 an explicit state produces differences in behavior** against **H1' there is just more context** (D06, D08)
+   - Prediction: if H1 is right, G1 shows larger differences in choice between people (relative to variation within a person) than a control given an unrelated state or another person's state, matched for length and cost. If the confidence interval of the difference includes 0, H1 is not supported.
+2. **H2 individual differences are only a reproduction of the mapping embedded by the designer** (D08)
+   - Prediction: if H2 is right, differences between people in G1 are almost explained by choices predicted from the mapping, and in scenes for which no mapping was written the difference falls to about B2's level. If G1 beats B2 in undescribed scenes too, H2 is rejected.
+3. **H3 imitation of memory is enough for consistency of personality** (D07)
+   - Prediction: if H3 is right, no difference between B2 and G1 appears either in scenes similar to the past or in new ones. If G1 is ahead only in new scenes, it is rejected.
+4. **H4 the effect of memory is decided not by the retrieval method but by whether the information is there** (D03, D05)
+   - Prediction: if H4 is right, the distribution of choices does not change between B2 with the full history and B2 with retrieval. If G1's advantage disappears with the full text, G1's effect was making up for retrieval misses.
+5. **H5 reflection produces change grounded in events** against **H5' reflection drifts regardless of events** (D01, D10)
+   - Prediction: if H5 is right, swapping events changes the direction of updates too, and reflection without events gives almost 0 updates. If it moves as much without events, or the direction does not correspond to events, it is rejected.
+6. **H6 spontaneous behavior is decided not by the person but by quirks of the base model** (D09)
+   - Prediction: if H6 is right, the kinds of behavior without a task are explained more by differences between models than by the persona. If in G1 the share explained by the person exceeds the share explained by the model, it is rejected.
 
-### 計画への変更提案
-- 対照群を3つ追加: (a) 長さと費用をそろえた偽状態、(b) 履歴全文投入のB2、(c) 出来事なし、または出来事を入れ替えた内省。
-- 主要指標は「もっともらしさ」の評価ではなく、同じ場面での選択の人物間差と人物内再現性にする。
-- D13を読むまで、群構成の凍結をしない。新規性は主張しない。
+### Proposed changes to the plan
+- Add 3 control groups: (a) a sham state matched for length and cost, (b) B2 with the full history, (c) reflection without events or with events swapped.
+- Make the main metric not a rating of "believability" but the difference between people and the within-person reproducibility of choices in the same scene.
+- Do not freeze the composition of groups until D13 is read. Do not claim novelty.
