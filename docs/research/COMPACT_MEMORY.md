@@ -23,6 +23,7 @@ First number: the two histories used while building the methods. Second: two hel
 - **Search by meaning is the first candidate.** It used multilingual-e5-small, a 118 MB model that runs on this machine without a network call. Users ask in other words than they first used, and matching characters misses that.
 - **Small pieces beat whole conversations.** Searching for one exchange (a user turn and its reply) found more than searching for whole sessions at every size below 6,000. MemOps [1] reports the opposite for turns against sessions in English, with no such limit on length.
 - **Mixing the two searches did not help** up to 3,000 tokens.
+- **One byte per number is enough.** Storing each embedding in 384 bytes found the same number of answers as 4 bytes at 1,000, 1,500 and 2,000 tokens, and one fewer at 500 (80 questions, development histories). 10,000 exchanges then take about 4 MB.
 - Even with search by meaning, 7% of changed facts at 2,000 tokens came with the old value only. Such a block invites a wrong answer.
 
 This is an upper limit. A model can still misread the block, prefer the old value or make something up.

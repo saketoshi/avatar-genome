@@ -1,7 +1,7 @@
 """Ask a small local model the questions, with each memory method inside the same token limit.
 
 Run: python experiments/compact-memory/answer.py MODEL.gguf E5_FOLDER OUT.jsonl STAGE [HISTORY.json...]
-STAGE: write (notes and summaries) or a method name. The journal makes every stage resumable, and report.py replays it.
+STAGE: write (notes), write_summary or a method name. The journal makes every stage resumable, and report.py replays it.
 """
 import json
 import sys
@@ -103,13 +103,15 @@ def prompt(h, memory, question):
 
 def main(gguf, e5, out, stage, *paths):
     from local_model import Local
-    from meaning import meaning
-    scorer = meaning(e5)
+    from meaning import meaning_apart
+    scorer = meaning_apart(e5)
     model = Local(gguf, context=16384 if stage == "full" else 4096)
     journal = Journal(out, MODEL_ID)
     for h in load(paths):
         if stage == "write":
             print(h["id"], len(notes(journal, lambda p, t: model(p, t, 160), h, purged(h))), "notes", flush=True)
+            continue
+        if stage == "write_summary":
             print(h["id"], model.count(summary(journal, lambda p, t: model(p, t, SUMMARY), h, purged(h))), "summary tokens", flush=True)
             continue
         for q in asked(h):

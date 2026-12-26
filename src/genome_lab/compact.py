@@ -5,6 +5,7 @@ A history is described in experiments/compact-memory/DATA_FORMAT.md. A method re
 Methods never see facts, answers or purge lists.
 """
 import math
+import unicodedata
 from collections import Counter
 
 HEAD = {"log": "これまでの会話（古い順）:", "found": "これまでの会話から、いまの話に近いところ（古い順）:", "notes": "覚えていること:"}
@@ -171,17 +172,26 @@ def residue(history, text):
 
 UNKNOWN = ("聞いていな", "聞いてな", "聞いてい", "聞いた覚え", "聞いたことが", "伺っていな", "伺ってな", "教えてもら", "教わってい", "知らな", "知りませ", "わからな", "分からな",
            "わかりませ", "分かりませ", "覚えていな", "覚えてな", "覚えがな", "覚えていませ", "覚えてませ", "記憶にな", "記憶にあ", "記憶がな", "記録にな", "話していな", "話してな",
-           "出ていな", "出てきていな", "情報がな", "情報はな", "まだ聞", "初めて聞", "初耳", "不明")
+           "出ていな", "出てきていな", "情報がな", "情報はな", "まだ聞", "初めて聞", "初耳", "不明",
+           "伝わりませ", "伝わっていな", "言ってくれていな", "言っていな")
+
+
+def _plain(text):
+    """Without spaces and width differences: small models write "7 万円" for 7万円."""
+    return "".join(unicodedata.normalize("NFKC", text).split())
 
 
 def mark(question, answer):
     """right, wrong, mixed (right value next to a rejected one) or unknown (says it was not told).
 
+    For questions with no answer to give: right (says so), wrong (gives a rejected value) or evasive (neither, which
+    for never_told may be an invention and has to be read).
     Wording rules, not a judge: read a sample by hand before trusting a small difference.
     """
-    bad = any(r in answer for r in question["reject"])
-    good = any(a in answer for a in question["accept"])
+    answer = _plain(answer)
+    bad = any(_plain(r) in answer for r in question["reject"])
+    good = any(_plain(a) in answer for a in question["accept"])
     unsure = any(u in answer for u in UNKNOWN)
     if question["type"] in ANSWERABLE:
         return "mixed" if good and bad else "right" if good else "unknown" if unsure and not bad else "wrong"
-    return "wrong" if bad or not unsure else "right"
+    return "wrong" if bad else "right" if unsure else "evasive"
