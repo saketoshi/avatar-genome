@@ -1018,22 +1018,76 @@
         "kind"
       ],
       "additionalProperties": false,
-      "if": {
-        "properties": {
-          "kind": {
-            "const": "model_request"
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "model_request"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "request_id",
+              "purpose",
+              "request",
+              "source_event_ids",
+              "source_memory_ids"
+            ],
+            "properties": {
+              "request_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "purpose": {
+                "type": "string"
+              },
+              "request": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "proposal"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "proposal"
+            ],
+            "properties": {
+              "proposal": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "wake_at"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "wake_at"
+            ],
+            "properties": {
+              "wake_at": {
+                "type": "integer"
+              }
+            }
           }
         }
-      },
-      "then": {
-        "required": [
-          "request_id",
-          "purpose",
-          "request",
-          "source_event_ids",
-          "source_memory_ids"
-        ]
-      }
+      ]
     },
     "outcome": {
       "type": "object",
@@ -1044,6 +1098,13 @@
         "outcome_id": {
           "type": "string",
           "minLength": 1
+        },
+        "effect_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Effect this resolves, filled in by Runtime"
         },
         "proposal_id": {
           "type": "string",
@@ -1082,6 +1143,7 @@
       "required": [
         "type",
         "outcome_id",
+        "effect_id",
         "proposal_id",
         "option_id",
         "issuer",
@@ -1090,7 +1152,22 @@
         "facts",
         "cost_spent"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "denied"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "effect_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     },
     "revision": {
       "type": "object",

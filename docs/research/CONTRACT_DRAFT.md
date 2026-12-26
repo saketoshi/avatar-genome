@@ -63,7 +63,7 @@ step(individual, input, seed, now) -> { individual, effects[] }
 - `cost`、`duration`、`cost_spent`も整数にする。
 - `model_request`には、元にした`source_event_ids`と`source_memory_ids`を必ず付ける。信頼の低い入力の影響を、答えと記憶に引き継ぐため。
 - 利用者や相手への発話は、候補の`kind`を`utterance`とし、本文を`args.text`に入れる。
-- 判定は`effect_id`に結ぶ。提案の判定には`proposal_id`も併記する。拒否は`outcome`の`denied`か、`model_result`のイベントとして戻る。
+- 判定は`effect_id`に結ぶ。提案の判定には`proposal_id`も併記する。`outcome.effect_id`はRuntimeが埋め、`denied`では必須とする。拒否は`outcome`の`denied`か、`model_result`のイベントとして戻る。
 - `proposal`に権限や予算の主張は入れない。
 
 次の表は、`step`の中で何が起きるかを用途別に並べたもの。「LLM」が「使う」の操作は、`model_request`を出す回と、返答を受け取る回の2回に分かれる。
